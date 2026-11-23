@@ -72,7 +72,7 @@ Joyally writting、Joyally Design 和 Joyally image 可分别独立完成写作�
 | [joyally-stop](skills/engineering/joyally-stop/SKILL.md) | 完成相同的实现、证明与复查，但保留 commit、push 和外部交付决定 |
 | [tauri-skills](skills/engineering/tauri-skills/SKILL.md) | Tauri 2 安全边界与 Node.js sidecar |
 | [browser-performance-audit](skills/engineering/browser-performance-audit/SKILL.md) | 加载、资源与长会话性能审查 |
-| [macos-app-develop](skills/engineering/macos-app-develop/SKILL.md) | 原生 macOS、SwiftUI 与 Instruments 工作流（含许可改编） |
+| [joyally-macos](skills/engineering/joyally-macos/SKILL.md) | 原生 macOS、SwiftUI 与 Instruments 工作流（含许可改编） |
 
 ### Design
 
