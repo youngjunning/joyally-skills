@@ -90,10 +90,10 @@
     "path": "skills/design/joyally-video"
   },
   {
-    "name": "joyally-theme-creation",
+    "name": "joyally-theme",
     "category": "design",
     "summary": "从参考素材制作有结构差异的主题，完成语义 token、自有组件与同内容验收",
-    "path": "skills/design/joyally-theme-creation"
+    "path": "skills/design/joyally-theme"
   },
   {
     "name": "joyally-macos",
