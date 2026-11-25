@@ -1,0 +1,66 @@
+{
+  "name": "Joyally Design 小可风格主题样本",
+  "direction": "xiaoke-style",
+  "theme": "xiaoke-style",
+  "version": "1.0.0",
+  "format": "semantic-value-sample",
+  "seed": {
+    "paper": "#F5F2EC",
+    "ink": "#24211F",
+    "gold": "#927449",
+    "stone": "#C8C3B9",
+    "camellia": "#E8E3DA"
+  },
+  "semantic": {
+    "light": {
+      "background": "#F5F2EC",
+      "surface": "#FFFDFA",
+      "surfaceStrong": "#FFFFFF",
+      "surfaceMuted": "#EBE7DF",
+      "text": "#24211F",
+      "textSecondary": "#625D55",
+      "textTertiary": "#625D55",
+      "primary": "#24211F",
+      "primaryHover": "#403A34",
+      "primaryAction": "#24211F",
+      "onPrimaryAction": "#FFFDFA",
+      "primaryContainer": "#E8E0D2",
+      "onPrimaryContainer": "#24211F",
+      "success": "#28684C",
+      "warning": "#87510D",
+      "error": "#A23842",
+      "info": "#305F80",
+      "border": "#C8C3B9",
+      "focus": "#806238"
+    },
+    "dark": {
+      "background": "#1B1A18",
+      "surface": "#292723",
+      "surfaceStrong": "#34312B",
+      "surfaceMuted": "#37342F",
+      "text": "#F4F0E8",
+      "textSecondary": "#D0C6B8",
+      "textTertiary": "#D0C6B8",
+      "primary": "#E0C99E",
+      "primaryHover": "#F0DCB6",
+      "primaryAction": "#E0C99E",
+      "onPrimaryAction": "#1B1A18",
+      "primaryContainer": "#4B4031",
+      "onPrimaryContainer": "#F4F0E8",
+      "success": "#8ACCA8",
+      "warning": "#E8BC74",
+      "error": "#F1A4AA",
+      "info": "#9AC4E0",
+      "border": "#756D60",
+      "focus": "#E0C99E"
+    }
+  },
+  "component": {
+    "headingWeight": 550,
+    "bodyWeight": 400,
+    "outlineWidth": "1px",
+    "cornerRadius": "12px",
+    "focusWidth": "2px",
+    "texture": "one-fashion-image-and-subtle-paper-on-display-surfaces-only"
+  }
+}
