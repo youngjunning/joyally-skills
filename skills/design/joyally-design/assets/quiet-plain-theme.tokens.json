@@ -1,0 +1,66 @@
+{
+  "name": "Joyally Design 素境主题样本",
+  "direction": "quiet-plain",
+  "theme": "quiet-plain",
+  "version": "1.0.0",
+  "format": "semantic-value-sample",
+  "seed": {
+    "paper": "#F5F2EA",
+    "ink": "#303731",
+    "moss": "#385D4A",
+    "wood": "#8D745E",
+    "stone": "#C9C3B6"
+  },
+  "semantic": {
+    "light": {
+      "background": "#F5F2EA",
+      "surface": "#FFFDF8",
+      "surfaceStrong": "#FFFFFF",
+      "surfaceMuted": "#E9E5DB",
+      "text": "#303731",
+      "textSecondary": "#58665C",
+      "textTertiary": "#58665C",
+      "primary": "#385D4A",
+      "primaryHover": "#294A39",
+      "primaryAction": "#385D4A",
+      "onPrimaryAction": "#FFFDF8",
+      "primaryContainer": "#DFE7DD",
+      "onPrimaryContainer": "#294A39",
+      "success": "#315B3B",
+      "warning": "#865711",
+      "error": "#A33F36",
+      "info": "#355D6A",
+      "border": "#C9C3B6",
+      "focus": "#385D4A"
+    },
+    "dark": {
+      "background": "#1B211D",
+      "surface": "#282F29",
+      "surfaceStrong": "#303A32",
+      "surfaceMuted": "#344037",
+      "text": "#F3F0E8",
+      "textSecondary": "#C4CEC2",
+      "textTertiary": "#C4CEC2",
+      "primary": "#ACD1B4",
+      "primaryHover": "#D1E7D3",
+      "primaryAction": "#ACD1B4",
+      "onPrimaryAction": "#1B2A20",
+      "primaryContainer": "#3D5545",
+      "onPrimaryContainer": "#F3F0E8",
+      "success": "#B9DEBD",
+      "warning": "#F1CB86",
+      "error": "#F2A59D",
+      "info": "#A9D4DE",
+      "border": "#576257",
+      "focus": "#ACD1B4"
+    }
+  },
+  "component": {
+    "headingWeight": 500,
+    "bodyWeight": 400,
+    "outlineWidth": "1px",
+    "cornerRadius": "3px",
+    "focusWidth": "2px",
+    "texture": "paper-on-display-surfaces-only"
+  }
+}
