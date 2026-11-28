@@ -1,8 +1,8 @@
 # Joyally Writing
 
-A general-purpose Codex writing skill for Chinese and English prose. Persistent publishing work has two top-level modes: **Blog** and **Book**.
+A general-purpose Codex writing skill for Chinese and English prose. The entrypoint chooses one of four deliverable shapes: **Article**, **Book**, **Spoken script**, or **Report**; other bounded prose work uses the shared workflow. Each shape loads only its relevant reference and acceptance gates.
 
-It can work independently or cooperate with Joyally Design and Joyally image. A combined task keeps one overall lead: this skill owns the reader, facts, argument, narrative, and approved copy; Joyally Design owns visual direction, composition, layout, brand adaptation, interaction, and design acceptance; Joyally image owns pixel production, identity continuity, and technical image QA. An image task can keep Joyally image as its overall lead while Joyally Design leads its design phase. On first use, the skill recommends any missing companions once as optional installations without blocking the task.
+It can work independently or cooperate with Joyally Design and Joyally Image. A combined task keeps one overall lead: this skill owns the reader, facts, argument, narrative, and approved copy; Joyally Design owns visual direction and layout; Joyally Image owns image production and technical image QA.
 
 It activates when the user asks for a writing deliverable, continuation, rewrite, polish, or editorial review. Natural requests such as “写一篇文章” are sufficient. Routine coding, explanations, progress replies, incidental documentation updates, automatic maintenance, and questions about the skill do not activate its writing workflow.
 
@@ -14,7 +14,7 @@ Its **Comic article** shape owns prose, fact checks, approved dialogue and label
 
 Its [Picture book](references/picture-book.md) workflow owns story, exact copy, page count including requested covers, edition contract, package validation, and delivery. `joyally-design` owns visual direction, page composition, typography, print templates, and design acceptance. `joyally-image` is the illustration and image-edit provider for pixel production, identity continuity, and technical image QA. Cover and interior templates are recorded independently; changing the page count also updates visible folios and packaged filenames.
 
-Proposals, reports, technical documentation, product copy, speeches, and short copy continue to use the shared writing workflow; they are utility deliverables rather than a third publishing mode. All paths start from audience, purpose, evidence, and structure, test reasoning when needed, apply an optional named voice profile, and review clarity and natural wording.
+Proposals, product copy, titles, and short copy use the shared workflow. Spoken scripts use [spoken-script](references/spoken-script.md); meeting reports use [weekly-meeting-report](references/weekly-meeting-report.md) or [monthly-report](references/monthly-report.md). All paths start from audience, purpose, evidence, and structure, then remove wording that adds no distinct information or action.
 
 The first bundled profile is **紫升风格**, distilled from the author's public writing on `blog.zisheng.pro`. The profile system is extensible: each future voice lives in its own reference and is selected explicitly rather than becoming a global default.
 

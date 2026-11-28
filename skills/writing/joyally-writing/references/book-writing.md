@@ -165,3 +165,16 @@ For a substantial book task, maintain these fields in the project state or reque
 - 版权门禁：`PASS` | `NEEDS_REVIEW` | `BLOCK` with ledger path, checker result, and unresolved item count
 
 Only `PASS` across the applicable continuity, publishing-apparatus, similarity, and copyright gates can support “publish-ready”, “可出版”, or equivalent language. Surface unresolved or blocking states when they affect the requested handoff.
+
+## Release gates
+
+Before calling a public or commercial manuscript publish-ready, complete continuity, rights, similarity, and applicable publisher checks. Run the local similarity scan before the copyright check:
+
+```bash
+python scripts/check_book_similarity.py <manuscript-path> --ledger <copyright-ledger.json> --report <similarity-report.json>
+python scripts/check_book_copyright.py <manuscript-path> --ledger <copyright-ledger.json>
+```
+
+For mainland-China publication with Wanfang selected, also run `python scripts/check_wanfang_similarity.py verify <manuscript-path> --evidence <wanfang-evidence.json>`. For public or commercial release, require reviewed Codex web discovery and any publisher-mandated external similarity report. Treat `NEEDS_REVIEW`, missing external checks, invalid report evidence, and missing rights evidence as blocking. These checks record a process; they are not legal guarantees.
+
+For a publisher-facing or publish-ready Book artifact, create evidence with `python scripts/check_book_publishing.py <manuscript-path> --write-template <publishing-evidence.json>`, then run `python scripts/check_book_publishing.py <manuscript-path> --evidence <publishing-evidence.json> --report <publishing-report.json>`. The checker cannot replace copyediting, publisher approval, citation review, rights review, or print and ebook proof inspection.
