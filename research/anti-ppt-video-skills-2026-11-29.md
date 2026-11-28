@@ -20,3 +20,7 @@
 `joyally-video`原先已经负责总控、分镜、分层和短样，但“PPT味”反馈缺少一条可执行的诊断路由：究竟是大字卡、静态整图、两态淡变、无cue运动、素材质感，还是导出故障。`hyperframes-animation`提供动作配方与运行时约束，无法单独决定历史地图中哪件物体应改变、该变化有什么史料依据。故本次强化总入口的诊断与交接合同，在[运动叙事质检](../skills/design/joyally-video/references/motion-quality-gate.md)中给每类失败一个返回环节，并以真实短样复看关闭反馈。
 
 这些是方法上的交叉启发，不宣称十个 Skill 的实际成片质量已被比较，也不宣称本次文档改动已改善某条视频。下一次视频制作要通过同文短样和目标播放器的观看比较验证。
+
+## 动画制作层补充（2026-11-29）
+
+前一轮落地的是失败诊断和专项交接，尚未把运动设计落实到节拍和姿态。因此在[动画制作与复看](../skills/design/joyally-video/references/animation-direction.md)补入：可追踪主体的状态变化、连续节拍表、进入／中间／完成姿态、资产门槛、框架交接与带音轨复看。这分别吸收了上表中`ai-motion-director`的运动命题与beat、`video-director`的cue／完成点／停顿、`directing-cinematic-storyboards`的镜头与静态姿态区分、`motion-graphic`和`dsh-motion`的实际帧复看。比例、评分、固定秒数和具体引擎并未照搬；本轮仍只验证Skill文本，尚无新成片观看证据。
