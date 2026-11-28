@@ -31,10 +31,10 @@ metadata:
 | 音乐方向、创作、编曲或音乐评审 | joyally-music：音乐素材与许可；素材获取复用媒体专项 |
 | HyperFrames媒体获取 | media-use：本地可渲染素材与来源；已有素材无需重新获取 |
 | HyperFrames制作或重渲染 | 先读hyperframes，hyperframes-core／hyperframes-cli负责时间线、媒体接入与实际渲染 |
-| 镜头运动的意图、路径与质检是主要难点 | joyally-motion交付镜头运动编排和分层要求；本技能保留导演判断与短样结论 |
-| HyperFrames动画、镜头或转场实现 | hyperframes-animation按已定编排实现动作和相机，先查hyperframes-registry再手写命名效果；画素材仍交image |
+| 视频镜头运动的意图、路径、分层与质检 | 本技能制定镜头运动合同并验收短样；按需读运动叙事质检，不转交产品动效 Skill |
+| HyperFrames动画、镜头或转场实现 | hyperframes-animation按本技能的镜头合同实现动作和相机，先查hyperframes-registry再手写命名效果；画素材仍交image |
 | HyperFrames已接入的音乐／旁白混音 | hyperframes-audio：增益、淡变、让位与效果；最终音轨另验 |
-| 用户指定其他制作框架 | 沿用其现有工作流，运动编排按需交joyally-motion；不强制迁移 |
+| 用户指定其他制作框架 | 本技能仍负责视频镜头与视听验收，动画实现沿用该框架的专项或项目工作流；不强制迁移 |
 | 从参考视频提取证据 | joyally-media：实际读到的内容／时间点；复刻或样式专项按请求匹配 |
 
 本流程不授予子Agent、云端上传、发布或付费调用权限。独立代码复查按当前工程规则；它不能替代观众视听验收。
