@@ -14,6 +14,8 @@ For a structured handoff, make the reader able to answer five questions in order
 
 Answer the question in the first sentence. If the strongest evidence only supports a partial result, say so there. Give every material claim one home: verdict, supporting evidence, or receipt. A direct answer need not invent a baseline, gap, or next step. A user correction takes precedence over a previously planned answer.
 
+Before sending a weekly, monthly, or task report, remove any sentence whose deletion would leave the reader with the same result, evidence, decision, and next action. A required field may remain empty or marked unknown when the format demands it; do not pad it with process narration. Keep a factual limitation beside the claim it narrows, once. Summaries state the judgment; the body supplies only evidence or consequences not already stated; receipts carry delivery metadata rather than a third retelling.
+
 ## Visible final-answer design
 
 ### Summary
@@ -73,29 +75,15 @@ Acceptance cases:
 ## Complete example
 
 ```markdown
-**摘要：** 目录滚动高亮已恢复，Chromium 用户的 6 个标题均能正确切换；实现和 Chromium 验收已完成，可以交接，但 Safari 尚未验收，不能声称跨浏览器完成。
+**摘要：** 目录高亮在 Chromium 的 6 个标题上均正确；Safari 尚未验收。
 
 ---
 
-**目标与用户价值**
-
-目标是让长文读者在滚动时始终知道当前位置，同时不改变现有路由和文章数据结构。
-
-**结果与差距**
-
-Chromium 下 6/6 个标题切换正确；路由和数据结构未变。Safari 仍缺少同路径验收，因此当前完成的是单浏览器修复，不是跨浏览器交付。
-
-**判断与证据**
-
-激活区间单元测试通过，Chromium 逐段滚动实测通过。现有证据只覆盖 Chromium；WebKit 的 sticky/scroll 行为差异仍是未知边界。
-
-**下一步**
-
-发布 Owner 在合并前完成 Safari 的 6 个标题逐段滚动验收；6/6 正确切换即关闭该项，否则回到激活区间计算继续修复。通过后，把“Chromium + Safari 6/6”作为后续目录改动的回归基线。
+激活区间单元测试和 Chromium 逐段滚动实测通过。发布 Owner 合并前需在 Safari 逐段检查同样 6 个标题；全部正确后才能称跨浏览器验收通过。
 
 ---
 
-**蒸馏：** 新增“跨 Chromium 与 Safari 均为 6/6”作为后续目录改动的验收基线。<br>
+**蒸馏：** 无新增。<br>
 使用技能：joyally-answer（先判断用户结果与证据，再组织交付结论）；joy-git（核对提交与推送状态）。
 
 ---

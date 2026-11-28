@@ -113,6 +113,8 @@ Review the whole piece for patterns that sentence-level edits cannot fix:
 - signposted conclusions such as “综上所述”“最后总结一下”;
 - internal editing or repository narration that the target reader does not need.
 
+For spoken scripts, read only the lines the audience will hear. A character's question must reveal a real uncertainty or change the next action; remove questions whose only job is to cue the narrator's prepared answer. Put map precision, source limits, and production decisions in captions or research notes unless the listener needs a specific qualification to understand the event. For weekly and monthly reports, test each sentence against the reader's decision: result, measured evidence, change from baseline, cause, risk, or next action. Keep a qualification once at the claim it bounds; delete a second explanation of the same boundary.
+
 Also inventory metaphor families across the whole document. Product-owned names such as a branded UI label may stay, but narrator-added metaphors should not shift repeatedly among magic, mining, finance, medicine, combat, and manufacturing unless each one explains a distinct mechanism. Prefer one useful framing and plain engineering language elsewhere. Distinguish a metaphor that misstates a mechanism from one whose appeal is a matter of taste: explain the factual mismatch in the former; preserve author-approved voice or leave an optional suggestion in the latter. A model's confidence is not evidence of the author's intended meaning.
 
 Keep one useful metaphor or framing when it clarifies a mechanism. Remove or define invented labels. End with the next decision, observable milestone, operating boundary, or implication rather than a generic uplift.
@@ -155,6 +157,7 @@ Before delivery, ask:
 
 - Can the first section be understood without a long preface?
 - Does each section add a new fact, mechanism, comparison, decision, or boundary?
+- If this sentence disappears, does the reader lose a distinct fact, judgment, or action? If not, remove it; if it is a required qualification, attach it once to the claim it limits.
 - Can every broad claim be tied to a person, source, sample, date, or observed result?
 - Are shipped, tested, gray, planned, and stable states kept separate?
 - Did any “不是……而是……” or self-posed question survive only because it is genuinely necessary?

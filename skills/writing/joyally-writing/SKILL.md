@@ -176,6 +176,7 @@ Keep this reasoning visible in analytical work and mostly implicit in personal, 
 
 - Start with substance instead of announcing the topic's importance.
 - Keep editorial process out of reader-facing prose. Omit statements about chapter aggregation, source-file splits, migration history, maintenance copies, publication workflow, or where content is maintained, unless that fact changes the reader's decision or operation. Put such information only in an explicit editor handoff, never in the document body by default.
+- For spoken scripts and periodic reports, draft the listener-facing or reader-facing text separately from production notes and evidence notes. Give each paragraph one job: add a fact, cause, consequence, decision, or necessary qualification. If deleting it changes none of those, cut it; if it repeats an earlier job, combine them at the stronger occurrence. Preserve material uncertainty in the closest relevant sentence or an appropriate source note, not as recurring self-explanation.
 - Give claims an actor, object, mechanism, example, source, or consequence.
 - Draft for first-pass comprehension using [reading load](references/deslop.md#gate-f--first-pass-comprehension): make relationships explicit before shortening sentences.
 - Check whether each personal pronoun performs real work. In Chinese exposition, remove a recoverable pronoun, use an imperative for a direct procedure, or replace a vague third person with the exact role or system. Keep first person for verified experience, accountability, method, or disclosed judgment; keep second person for deliberate reader address; keep third person only with a clear antecedent.
@@ -194,7 +195,7 @@ Review the draft through six lenses:
 1. **Accuracy:** every factual claim matches the source or is clearly marked as inference.
 2. **Logic:** key terms stay stable; premises support conclusions; scope, modality, causality, and necessary/sufficient conditions are not confused.
 3. **Argument:** evidence and warrants are relevant and sufficient; alternatives and counterpressure materially affect the conclusion.
-4. **Structure:** each section advances the piece and appears in the right place.
+4. **Structure:** each section advances the piece and appears in the right place; a removal pass leaves no paragraph that merely announces, restates, or defends the next one.
 5. **Voice:** tone, pronoun use, and register fit the author, audience, genre, and selected profile; recognizable traits appear without copied catchphrases, invented experience, repetitive narrator-centered framing, or accidental chatty exposition.
 6. **Usability:** the reader can find the decision, instruction, or key information quickly.
 
