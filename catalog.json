@@ -18,10 +18,10 @@
     "summary": "自动归档真实界面操作的关键截图，按任务检索；演示素材先脱敏复核再分享"
   },
   {
-    "name": "joyally-report",
+    "name": "joyally-answer",
     "category": "engineering",
-    "path": "skills/engineering/joyally-report",
-    "summary": "默认用于工作进度、测试、排障、评审和交付回复，无需点名，按事情大小调整篇幅"
+    "path": "skills/engineering/joyally-answer",
+    "summary": "先回答用户问题，再按阿里巴巴公开价值观核对客户价值、证据、变化、基线与责任闭环"
   },
   {
     "name": "joyally-writing",
