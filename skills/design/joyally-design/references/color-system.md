@@ -22,6 +22,8 @@
 - **状态**：success、warning、error、info 的含义跨主题和模式保持稳定；颜色必须配合文字、图标或形状，不单独传达结果。
 - **遮罩**：`overlay` / scrim / backdrop 是弹窗后的压暗层，不是 surface，也不是把整个容器降低 opacity。遮罩透明度在最终合成背景上验收。
 
+操作按钮先按用户将执行的动作分配颜色，再映射到当前主题。同一组按钮中，退出应用、停止运行等结束性动作需要与继续、打开等操作明显区分；适合用主题内的琥珀、橙或棕等暖色配对呈现文字、底色或边框。普通退出不等同于不可逆删除，不自动使用 error 红色或危险确认。返回、关闭临时面板等低风险导航也不因名称相近而套用退出样式。逐项核对按钮文案、图标、默认／hover／pressed／focus／disabled 状态与实际背景对比度，确保含义不只靠颜色传达。
+
 ## 双模式角色
 
 light 与 dark 是两套完整语义映射，不是把同一十六进制反相。每套模式至少交付 background、surface、surfaceMuted、surfaceElevated、text、textSecondary、border、borderStrong、primaryAction、onPrimaryAction、primaryContainer、onPrimaryContainer、四种状态色、focus、disabledSurface、disabledText 和 overlay。
