@@ -21,6 +21,8 @@ Do not assume an image-service key also authorizes or connects a 3D service. Use
 
 ## Reference and model development
 
+When a user has approved a design, first read [reference-to-model likeness](character-likeness.md). The approved image is an identity constraint, not permission to substitute a vaguely similar stock avatar. Resolve the likeness study before production rigging or speech rendering.
+
 1. Establish the design in a front and three-quarter head view, neutral and smiling, before detailed modeling. These are reference images, not completion of the model task. An existing approved model can be inspected directly instead.
 2. For image-to-3D, prepare a separate full-body A-pose or suitable T-pose: complete silhouette, clear arm/torso and leg separation, diffuse even light, plain background, no cropped limbs or carried objects. A cinematic bust portrait is unsuitable as a rig-ready full-body input. Use `joyally-image`'s current image route for references; upstream Meshy image-provider defaults do not override it.
 3. Save the raw mesh, textured mesh, rigged candidate and provider task receipts separately. Inspect topology, actual scale, vertex/joint weights, separate eyes/inner mouth where needed, texture references, material color space and alpha.
