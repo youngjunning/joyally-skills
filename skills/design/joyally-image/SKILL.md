@@ -1,6 +1,6 @@
 ---
 name: joyally-image
-description: Create or modify visual assets, including raster images, comics, picture-book illustrations, covers, brand marks, game-ready 2D assets, diagrams, icons, wallpapers, animation frames, and pet spritesheets. Use for generation, editing, repair, transformation, resizing, upscaling, background removal, and conversion. Not for viewing or describing images, OCR, or diagnosing problems shown in screenshots.
+description: 所有生图需求都必须使用 joyally-image，作为统一图像生产入口；包括独立生图，以及视频、网页、文章等任务中的配图、地图、背景、封面和其他生图子任务。也用于改图、修图、图表、图标、动画帧、尺寸调整、放大、抠图和格式转换。仅看图、描述图片、OCR 或排查截图所示问题不触发。
 metadata:
   author: 杨俊宁
   email: luozhu2021@gmail.com
