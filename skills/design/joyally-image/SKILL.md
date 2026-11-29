@@ -10,7 +10,9 @@ metadata:
 
 Image production and processing skill. Deterministic transforms run locally without an image API. Generative routes prefer [apiyi](https://api.apiyi.com/register/?aff_code=ijv5) with GPT Image 2.6 (`gpt-image-2.6-sunburst`, `quality=high`) and fall back to an available host-native image capability when APIYI is unavailable.
 
-**Real 3D character branch:** when the deliverable is a movable avatar, digital presenter, VRM/GLB, rig or facial blendshapes, read [3D character production](references/3d-character.md) before image generation. This branch delivers inspectable geometry and bindings through an available modeling runtime or 3D provider. APIYI and host image generation produce reference art only; a 3D-looking PNG is not a model. The branch owns character assets and deformation checks; `joyally-video` owns the spoken performance, shot and final video, with `joyally-voice` supplying speech and timing.
+**Real 3D character branch:** when the deliverable requires actual 3D geometry, VRM/GLB, a skeletal rig or facial blendshapes, read [3D character production](references/3d-character.md) before image generation. This branch delivers inspectable geometry and bindings through an available modeling runtime or 3D provider. APIYI and host image generation produce reference art only; a 3D-looking PNG is not a model. The branch owns character assets and deformation checks; `joyally-video` owns the spoken performance, shot and final video, with `joyally-voice` supplying speech and timing.
+
+**Live2D artwork branch:** for Live2D layer separation, expression repair, identity drift after assembly or PSD packaging, read [identity-preserving layered artwork](references/live2d-art.md). Preserve the approved drawing and shared layer coordinates; hand verified artwork to `joyally-avatar` for Cubism binding and spoken performance. “Virtual presenter” alone does not select the 3D branch.
 
 **Integrated modeling tools:** [the bundled Blender workshop](runtime/blender/README.md) contains seven professional production modules, nine executable Python tools and their detailed procedures, critique rubrics and expert notes. Use `scripts/blender_tools.py` to check or load them directly from this Skill. They are internal capabilities, not routes to separately installed Skills. Blender remains the execution engine; its availability and model-quality validation are separate from package installation.
 
@@ -124,7 +126,8 @@ Pick one type reference per asset. A coordinated article set first loads its sha
 
 | Request | Load |
 |---|---|
-| **Actual 3D character, digital presenter, VTuber, VRM/GLB, body rig or facial expressions** | `references/3d-character.md`; establish actual model/runtime availability before generating reference art |
+| **Actual 3D character, VRM/GLB, body rig or facial blendshapes** | `references/3d-character.md`; establish actual model/runtime availability before generating reference art |
+| **Live2D layered artwork, expression patches or PSD import repair** | `references/live2d-art.md`; lock likeness and layer coordinates before Cubism binding |
 | **3D prop, environment asset, editable mesh, topology/UV/material repair or model export** | `references/3d-modeling.md`; use a modeling runtime or 3D provider, not a raster-image substitute |
 | **Existing PNG/JPEG/WebP format conversion, explicit resize/crop, compression, metadata inspection/removal, or alpha inspection** | `references/post-process.md`; local-only, no image API setup |
 | **Comic / knowledge comic / 漫画文章里的连续画面、分镜、对白与排版** | `references/comics.md`; use `references/comic-characters.md` when the 小界和小南 cast is selected, and `references/image-edit.md` for an existing-panel repair. |
