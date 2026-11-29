@@ -31,6 +31,8 @@ python3 scripts/link-skills.py --dest ~/.codex/skills
 
 已有同名安装时脚本默认停止；明确需要替换时加 `--replace`，旧内容会先移入本机备份目录。其他 Agent 可显式指定其技能目录，例如 `--dest ~/.claude/skills`。同一个 Agent 使用一种安装方式，避免重复加载。
 
+使用上面的 `--dest ~/.codex/skills` 安装时，脚本还会在用户级 `~/.codex/AGENTS.md`（或 `$CODEX_HOME/AGENTS.md`）加入 `joyally-answer` 的最终回复规则；`--dry-run` 只预览，重复安装不会重复写入，已有等效规则会原样保留。若已有不明确的同名规则，脚本会在修改前停止并要求人工确认。安装到其他 Agent 的技能目录不会修改 Codex 配置。`npx skills add` 不运行本仓库的安装脚本，使用该方式时需自行配置 `AGENTS.md`。
+
 ## 按问题找技能
 
 | 你要解决的问题 | 从这里开始 |
