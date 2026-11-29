@@ -1,0 +1,314 @@
+{
+  "source": "https://github.com/scenario-labs/skills",
+  "commit": "3c4d18cd0be2e5280a5accebfeef9ddc98b9a15b",
+  "license": "MIT",
+  "license_sha256": "26f54ae8c2f3d1fb0e3f810a599e6fb51852d1f176b97578961826be3bb98cef",
+  "files": [
+    {
+      "path": "scenario-blender-expert/workflow.md",
+      "source_path": "skills/dcc/blender/scenario-blender-expert/SKILL.md",
+      "source_sha256": "089491d0a656b3097762a250ee2eeea590cc5e9f489c9819411277d676cf1ddd",
+      "sha256": "5d15f277138778d2ad7233f05c01f04c223ccd5718877f66bd9675d98a635c44",
+      "adapted": true
+    },
+    {
+      "path": "scenario-blender-expert/references/blender-5.2-deltas.md",
+      "source_path": "skills/dcc/blender/scenario-blender-expert/references/blender-5.2-deltas.md",
+      "source_sha256": "a62d17344b968501b46f333ddc9badb8ebdb6c8a23cc1be32c07aff0d85d909d",
+      "sha256": "a62d17344b968501b46f333ddc9badb8ebdb6c8a23cc1be32c07aff0d85d909d",
+      "adapted": false
+    },
+    {
+      "path": "scenario-blender-expert/references/bpy-reliability.md",
+      "source_path": "skills/dcc/blender/scenario-blender-expert/references/bpy-reliability.md",
+      "source_sha256": "d5b138c58fc66fe6bb1709cfd1748d5ceb959bd8e7b34460e4ca9a622af698f9",
+      "sha256": "d5b138c58fc66fe6bb1709cfd1748d5ceb959bd8e7b34460e4ca9a622af698f9",
+      "adapted": false
+    },
+    {
+      "path": "scenario-blender-expert/scripts/bx_audit.py",
+      "source_path": "skills/dcc/blender/scenario-blender-expert/scripts/bx_audit.py",
+      "source_sha256": "f04532d53a337e21f26b794735747f3e949256b8583b5b32469f77c53d22eaab",
+      "sha256": "f04532d53a337e21f26b794735747f3e949256b8583b5b32469f77c53d22eaab",
+      "adapted": false
+    },
+    {
+      "path": "scenario-blender-expert/scripts/bx_gui.py",
+      "source_path": "skills/dcc/blender/scenario-blender-expert/scripts/bx_gui.py",
+      "source_sha256": "d5c020f27d2714f7f773da30cfa190017be453a621bb45f1eccececa3a33d60c",
+      "sha256": "d5c020f27d2714f7f773da30cfa190017be453a621bb45f1eccececa3a33d60c",
+      "adapted": false
+    },
+    {
+      "path": "scenario-blender-expert/scripts/bx_review.py",
+      "source_path": "skills/dcc/blender/scenario-blender-expert/scripts/bx_review.py",
+      "source_sha256": "5b274739b2a8ed26b3fe144e0d6ed15e51aee8e52b2852b51d5f6f464e939106",
+      "sha256": "5b274739b2a8ed26b3fe144e0d6ed15e51aee8e52b2852b51d5f6f464e939106",
+      "adapted": false
+    },
+    {
+      "path": "scenario-blender-hair/workflow.md",
+      "source_path": "skills/dcc/blender/scenario-blender-hair/SKILL.md",
+      "source_sha256": "2cb34c57d4b8cb4f6e8154e5d337a308ecb66df52cab4b16ba49e9a26caf5e3b",
+      "sha256": "bae53739a7f66c12d83a22b43cac03114f09dd1bbc8fcc39f568de0722bbeff9",
+      "adapted": true
+    },
+    {
+      "path": "scenario-blender-hair/references/critique.md",
+      "source_path": "skills/dcc/blender/scenario-blender-hair/references/critique.md",
+      "source_sha256": "6703f13c42b9d072b886aa8ee7e9dd9834b829b842cf893c2e0ddaa4b970fdaf",
+      "sha256": "6703f13c42b9d072b886aa8ee7e9dd9834b829b842cf893c2e0ddaa4b970fdaf",
+      "adapted": false
+    },
+    {
+      "path": "scenario-blender-hair/references/expert-notes.md",
+      "source_path": "skills/dcc/blender/scenario-blender-hair/references/expert-notes.md",
+      "source_sha256": "079a90ef257d0664c47c6d3266825367fd38e6a5516c84bf2a2943cf89a49889",
+      "sha256": "079a90ef257d0664c47c6d3266825367fd38e6a5516c84bf2a2943cf89a49889",
+      "adapted": false
+    },
+    {
+      "path": "scenario-blender-hair/references/procedures.md",
+      "source_path": "skills/dcc/blender/scenario-blender-hair/references/procedures.md",
+      "source_sha256": "17d1ea9ef1758d81f4f22178c4990f1b1f56e16a3d813097b76504147870ebfd",
+      "sha256": "17d1ea9ef1758d81f4f22178c4990f1b1f56e16a3d813097b76504147870ebfd",
+      "adapted": false
+    },
+    {
+      "path": "scenario-blender-hair/references/sources.md",
+      "source_path": "skills/dcc/blender/scenario-blender-hair/references/sources.md",
+      "source_sha256": "9aab7622c80322128b9727c2c7d5d1385d8f560e1b5da2e3fc4caedfc8fa0fc6",
+      "sha256": "9aab7622c80322128b9727c2c7d5d1385d8f560e1b5da2e3fc4caedfc8fa0fc6",
+      "adapted": false
+    },
+    {
+      "path": "scenario-blender-hair/scripts/bx_hair.py",
+      "source_path": "skills/dcc/blender/scenario-blender-hair/scripts/bx_hair.py",
+      "source_sha256": "903ab71cc8ad4a45b90fa1c639f981a6c9ddbc29c91627296675e5d203e22512",
+      "sha256": "903ab71cc8ad4a45b90fa1c639f981a6c9ddbc29c91627296675e5d203e22512",
+      "adapted": false
+    },
+    {
+      "path": "scenario-blender-retopology/workflow.md",
+      "source_path": "skills/dcc/blender/scenario-blender-retopology/SKILL.md",
+      "source_sha256": "2578f4de892cd107df8aefa8892ccf1b348a1720a6ae2e9798b6ae0120362f08",
+      "sha256": "29034a8e112cb052ee8aa604161fa0897ba0b010dd99e128798c4df10db1d0a0",
+      "adapted": true
+    },
+    {
+      "path": "scenario-blender-retopology/references/critique.md",
+      "source_path": "skills/dcc/blender/scenario-blender-retopology/references/critique.md",
+      "source_sha256": "95fa8d3c6be6e760521f904f34e3db63690c1afaad8759b31ea6922bd7ed0ad1",
+      "sha256": "95fa8d3c6be6e760521f904f34e3db63690c1afaad8759b31ea6922bd7ed0ad1",
+      "adapted": false
+    },
+    {
+      "path": "scenario-blender-retopology/references/expert-notes.md",
+      "source_path": "skills/dcc/blender/scenario-blender-retopology/references/expert-notes.md",
+      "source_sha256": "3d89481d68b64c49839ecde97fc87fabce224381de493e399500892fdfcd8b31",
+      "sha256": "3d89481d68b64c49839ecde97fc87fabce224381de493e399500892fdfcd8b31",
+      "adapted": false
+    },
+    {
+      "path": "scenario-blender-retopology/references/procedures.md",
+      "source_path": "skills/dcc/blender/scenario-blender-retopology/references/procedures.md",
+      "source_sha256": "0350751a8985e3606c2287ae0f1aea3c21790f62617c190e5b4d449dc9736b97",
+      "sha256": "0350751a8985e3606c2287ae0f1aea3c21790f62617c190e5b4d449dc9736b97",
+      "adapted": false
+    },
+    {
+      "path": "scenario-blender-retopology/references/sources.md",
+      "source_path": "skills/dcc/blender/scenario-blender-retopology/references/sources.md",
+      "source_sha256": "cf814b8cf4ac66328681b8e2ab7ef2468ec3ddbdb25c7c8105920c915511c446",
+      "sha256": "cf814b8cf4ac66328681b8e2ab7ef2468ec3ddbdb25c7c8105920c915511c446",
+      "adapted": false
+    },
+    {
+      "path": "scenario-blender-retopology/scripts/bx_retopo.py",
+      "source_path": "skills/dcc/blender/scenario-blender-retopology/scripts/bx_retopo.py",
+      "source_sha256": "81bc2063c7c9ebe69c80b54041d1b70ce7c2fd47538a1d475cc0943f785f3266",
+      "sha256": "81bc2063c7c9ebe69c80b54041d1b70ce7c2fd47538a1d475cc0943f785f3266",
+      "adapted": false
+    },
+    {
+      "path": "scenario-blender-rigging/workflow.md",
+      "source_path": "skills/dcc/blender/scenario-blender-rigging/SKILL.md",
+      "source_sha256": "63b4522bffd878d4333577392880c72b2a786cb5f99b13ebe272bffccb548344",
+      "sha256": "db5005889db4ffd3e3e3958325f77257fd6636810535dd0e60844b60f4bfc719",
+      "adapted": true
+    },
+    {
+      "path": "scenario-blender-rigging/references/critique.md",
+      "source_path": "skills/dcc/blender/scenario-blender-rigging/references/critique.md",
+      "source_sha256": "14d80242fb02573aaf70b8377c13a6986bdd365a4dae494bca1fab35a5ddc3f4",
+      "sha256": "14d80242fb02573aaf70b8377c13a6986bdd365a4dae494bca1fab35a5ddc3f4",
+      "adapted": false
+    },
+    {
+      "path": "scenario-blender-rigging/references/expert-notes.md",
+      "source_path": "skills/dcc/blender/scenario-blender-rigging/references/expert-notes.md",
+      "source_sha256": "c7169124cf98ee027682cf9f36040329365ab984896c741696639497cf8bb58e",
+      "sha256": "c7169124cf98ee027682cf9f36040329365ab984896c741696639497cf8bb58e",
+      "adapted": false
+    },
+    {
+      "path": "scenario-blender-rigging/references/face-shapes.md",
+      "source_path": "skills/dcc/blender/scenario-blender-rigging/references/face-shapes.md",
+      "source_sha256": "2f178f59ecd83f99c2b6173e16d2a41e82d208b941bf41149062f101246f196c",
+      "sha256": "2f178f59ecd83f99c2b6173e16d2a41e82d208b941bf41149062f101246f196c",
+      "adapted": false
+    },
+    {
+      "path": "scenario-blender-rigging/references/procedures.md",
+      "source_path": "skills/dcc/blender/scenario-blender-rigging/references/procedures.md",
+      "source_sha256": "a5ff877aa9fb9c38901935029f89a4c491c1bc18a7c87471fa99f60b93159314",
+      "sha256": "a5ff877aa9fb9c38901935029f89a4c491c1bc18a7c87471fa99f60b93159314",
+      "adapted": false
+    },
+    {
+      "path": "scenario-blender-rigging/references/sources.md",
+      "source_path": "skills/dcc/blender/scenario-blender-rigging/references/sources.md",
+      "source_sha256": "2f5dedda8d34476e9a9b71e1b7bac69b653c3613f87a575edaa7660b8d7270ac",
+      "sha256": "2f5dedda8d34476e9a9b71e1b7bac69b653c3613f87a575edaa7660b8d7270ac",
+      "adapted": false
+    },
+    {
+      "path": "scenario-blender-rigging/scripts/bx_rig.py",
+      "source_path": "skills/dcc/blender/scenario-blender-rigging/scripts/bx_rig.py",
+      "source_sha256": "75ed7b74caf5005843e68aa79e3439c406e000b8d648cb4c68b95c47ddd4959b",
+      "sha256": "75ed7b74caf5005843e68aa79e3439c406e000b8d648cb4c68b95c47ddd4959b",
+      "adapted": false
+    },
+    {
+      "path": "scenario-blender-sculpting/workflow.md",
+      "source_path": "skills/dcc/blender/scenario-blender-sculpting/SKILL.md",
+      "source_sha256": "7ac5f27f2ddd320f38f9d47993eedaa8f0e5988b0004ef64ea7d1e188bbdb699",
+      "sha256": "58fd781b0ec5f0a109649a7806a0d55892482442bd2ec6524520763576c5c34f",
+      "adapted": true
+    },
+    {
+      "path": "scenario-blender-sculpting/references/critique.md",
+      "source_path": "skills/dcc/blender/scenario-blender-sculpting/references/critique.md",
+      "source_sha256": "4289b53500cf6d20998276280c397132dd9b7532e4327796f5ec5c7698c4a2ef",
+      "sha256": "4289b53500cf6d20998276280c397132dd9b7532e4327796f5ec5c7698c4a2ef",
+      "adapted": false
+    },
+    {
+      "path": "scenario-blender-sculpting/references/expert-notes.md",
+      "source_path": "skills/dcc/blender/scenario-blender-sculpting/references/expert-notes.md",
+      "source_sha256": "5d53505160bf048186e63f35cecc25800fd0389da10f094469a5c21028d599b5",
+      "sha256": "5d53505160bf048186e63f35cecc25800fd0389da10f094469a5c21028d599b5",
+      "adapted": false
+    },
+    {
+      "path": "scenario-blender-sculpting/references/procedures.md",
+      "source_path": "skills/dcc/blender/scenario-blender-sculpting/references/procedures.md",
+      "source_sha256": "ea32ebb2682a90389fa760e76a6a52403a539b0af42c3e4cbddf948a0fcf4c6b",
+      "sha256": "ea32ebb2682a90389fa760e76a6a52403a539b0af42c3e4cbddf948a0fcf4c6b",
+      "adapted": false
+    },
+    {
+      "path": "scenario-blender-sculpting/references/sources.md",
+      "source_path": "skills/dcc/blender/scenario-blender-sculpting/references/sources.md",
+      "source_sha256": "a845b86bed121bf1f3c6c1c771b28f0198c1da8e2ea715d345f9dafa2fbcd7ed",
+      "sha256": "a845b86bed121bf1f3c6c1c771b28f0198c1da8e2ea715d345f9dafa2fbcd7ed",
+      "adapted": false
+    },
+    {
+      "path": "scenario-blender-sculpting/scripts/bx_sculpt.py",
+      "source_path": "skills/dcc/blender/scenario-blender-sculpting/scripts/bx_sculpt.py",
+      "source_sha256": "3921f0a2fde493be94ae0c454d3e5cafc1433e0dc5be08adc6763d78a3d4f603",
+      "sha256": "3921f0a2fde493be94ae0c454d3e5cafc1433e0dc5be08adc6763d78a3d4f603",
+      "adapted": false
+    },
+    {
+      "path": "scenario-blender-texturing-shading/workflow.md",
+      "source_path": "skills/dcc/blender/scenario-blender-texturing-shading/SKILL.md",
+      "source_sha256": "a178cdb8cee1e0406d0eacd577aa9fcc3bce5766abcf8fba274f55b8c4aebe3a",
+      "sha256": "9c57f390f78c140e244f72d59d6215370bbfd929a2cddc9ba04d74e4abf578ce",
+      "adapted": true
+    },
+    {
+      "path": "scenario-blender-texturing-shading/references/critique.md",
+      "source_path": "skills/dcc/blender/scenario-blender-texturing-shading/references/critique.md",
+      "source_sha256": "454eb32ef7e93f0fc1434b98f47a108539de8b1846696ccfd096322e7f33845c",
+      "sha256": "454eb32ef7e93f0fc1434b98f47a108539de8b1846696ccfd096322e7f33845c",
+      "adapted": false
+    },
+    {
+      "path": "scenario-blender-texturing-shading/references/expert-notes.md",
+      "source_path": "skills/dcc/blender/scenario-blender-texturing-shading/references/expert-notes.md",
+      "source_sha256": "d03e0b14a3dc3904ec8e540ce8e6aa64154295fe01127d39df1597bb3fa900b7",
+      "sha256": "d03e0b14a3dc3904ec8e540ce8e6aa64154295fe01127d39df1597bb3fa900b7",
+      "adapted": false
+    },
+    {
+      "path": "scenario-blender-texturing-shading/references/procedures.md",
+      "source_path": "skills/dcc/blender/scenario-blender-texturing-shading/references/procedures.md",
+      "source_sha256": "9d28a48e59f7917d88a0749d18a2a71b2e7dbf5730fc3777613383143a8c7c9f",
+      "sha256": "9d28a48e59f7917d88a0749d18a2a71b2e7dbf5730fc3777613383143a8c7c9f",
+      "adapted": false
+    },
+    {
+      "path": "scenario-blender-texturing-shading/references/sources.md",
+      "source_path": "skills/dcc/blender/scenario-blender-texturing-shading/references/sources.md",
+      "source_sha256": "56470f26b9d060ff6081c62364bb9795347c99c16277a3d5a2f5571c3ea32c82",
+      "sha256": "56470f26b9d060ff6081c62364bb9795347c99c16277a3d5a2f5571c3ea32c82",
+      "adapted": false
+    },
+    {
+      "path": "scenario-blender-texturing-shading/scripts/bx_materials.py",
+      "source_path": "skills/dcc/blender/scenario-blender-texturing-shading/scripts/bx_materials.py",
+      "source_sha256": "15877d81bea8d2c95e1393b7c6ce8c96182fdb1a8d26dfa6bfbaf2d88886e72b",
+      "sha256": "15877d81bea8d2c95e1393b7c6ce8c96182fdb1a8d26dfa6bfbaf2d88886e72b",
+      "adapted": false
+    },
+    {
+      "path": "scenario-blender-uv-baking/workflow.md",
+      "source_path": "skills/dcc/blender/scenario-blender-uv-baking/SKILL.md",
+      "source_sha256": "46896959cd9220989eae6ec253c19c8733d5dd587011ccda7f75ddd11a288a61",
+      "sha256": "ac2ef3a22141a6dd14d599fc6cbc3f185bc8ef4bab68e6d1ddfff3518279563f",
+      "adapted": true
+    },
+    {
+      "path": "scenario-blender-uv-baking/references/critique.md",
+      "source_path": "skills/dcc/blender/scenario-blender-uv-baking/references/critique.md",
+      "source_sha256": "d056073cab49930d4029878ee04e4c33fbbd382311893e8cba8ee905f59fa5c9",
+      "sha256": "d056073cab49930d4029878ee04e4c33fbbd382311893e8cba8ee905f59fa5c9",
+      "adapted": false
+    },
+    {
+      "path": "scenario-blender-uv-baking/references/expert-notes.md",
+      "source_path": "skills/dcc/blender/scenario-blender-uv-baking/references/expert-notes.md",
+      "source_sha256": "d3d9ee3e33a5e6ce1faff9cbb99bbf9032b5e63159e899fae9bf61f07df80b03",
+      "sha256": "d3d9ee3e33a5e6ce1faff9cbb99bbf9032b5e63159e899fae9bf61f07df80b03",
+      "adapted": false
+    },
+    {
+      "path": "scenario-blender-uv-baking/references/procedures.md",
+      "source_path": "skills/dcc/blender/scenario-blender-uv-baking/references/procedures.md",
+      "source_sha256": "e11de11d218bdad29230c87a724dc58ab17b50cb2f9c4d2d897b29d57c3a890a",
+      "sha256": "e11de11d218bdad29230c87a724dc58ab17b50cb2f9c4d2d897b29d57c3a890a",
+      "adapted": false
+    },
+    {
+      "path": "scenario-blender-uv-baking/references/sources.md",
+      "source_path": "skills/dcc/blender/scenario-blender-uv-baking/references/sources.md",
+      "source_sha256": "0003089cb12c626b0a4fb85a49222917f4beebda7b67ad85872c1ec11f2ae7b8",
+      "sha256": "0003089cb12c626b0a4fb85a49222917f4beebda7b67ad85872c1ec11f2ae7b8",
+      "adapted": false
+    },
+    {
+      "path": "scenario-blender-uv-baking/scripts/bx_uvbake.py",
+      "source_path": "skills/dcc/blender/scenario-blender-uv-baking/scripts/bx_uvbake.py",
+      "source_sha256": "fea0c2ebaf3a82897e28750afdea613d96949ca0dc018db8c3f88bb023a04451",
+      "sha256": "fea0c2ebaf3a82897e28750afdea613d96949ca0dc018db8c3f88bb023a04451",
+      "adapted": false
+    }
+  ],
+  "validation": {
+    "source_review": "imports, runtime paths, dependencies and process/file operations inspected",
+    "local_blender_execution": "not_run_no_blender_runtime",
+    "upstream_tests": "not_executed"
+  }
+}

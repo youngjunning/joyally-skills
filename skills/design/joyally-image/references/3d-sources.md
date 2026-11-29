@@ -1,10 +1,10 @@
 # Professional 3D Skill integration
 
-Reviewed 2026-11-29. These are source-maintained Skills, inspected for concrete workflows and evidence. “Professional” here describes production coverage, not certification or a guarantee of this host's output quality. Integration means adapting selected methods into Joyally's asset contract, production sequence and checks. It does not install every upstream Skill, execute its tests, or import its default visual style.
+Reviewed 2026-11-29. These are source-maintained Skills, inspected for concrete workflows and evidence. “Professional” here describes production coverage, not certification or a guarantee of this host's output quality. The seven Blender modules below are fully embedded as local tools and internal manuals under `runtime/blender`, without separate Skill installation or dispatch. Integration does not mean upstream tests ran locally or that their default visual style was adopted.
 
 ## Blender production foundation
 
-Source: [Scenario Blender Skills](https://github.com/scenario-labs/skills/tree/3c4d18cd0be2e5280a5accebfeef9ddc98b9a15b/skills/dcc/blender), fixed commit `3c4d18cd0be2e5280a5accebfeef9ddc98b9a15b`, MIT. Inspected the seven Skill entrypoints below and the root license. The upstream provides domain toolkits, expert references and test records; those records are upstream evidence, not tests run by Joyally. Its Blender 5.2 assumptions and Scenario-specific MCP calls require host adaptation.
+Source: [Scenario Blender Skills](https://github.com/scenario-labs/skills/tree/3c4d18cd0be2e5280a5accebfeef9ddc98b9a15b/skills/dcc/blender), fixed commit `3c4d18cd0be2e5280a5accebfeef9ddc98b9a15b`, MIT. Embedded 43 files: nine Python tools, seven adapted workflow manuals and 27 detailed references. Inspected tool imports, local dependency paths and process/file operations; retained source and packaged hashes in [UPSTREAM.json](../runtime/blender/UPSTREAM.json). The upstream provides test records, but they are upstream evidence, not tests run by Joyally. Its Blender 5.2 assumptions require runtime validation; Scenario-specific dispatch/install instructions were removed from the internal workflow entrypoints.
 
 | Upstream Skill | Integrated behavior | Joyally destination |
 |---|---|---|
@@ -18,7 +18,7 @@ Source: [Scenario Blender Skills](https://github.com/scenario-labs/skills/tree/3
 
 Keep thresholds conditional on the actual asset and runtime. Do not import sample face counts, head proportions, bake distances, universal material values or an upstream character's aesthetics as global requirements. Do not adopt blanket claims that normal maps and displacement can never coexist: avoid double-counting the same relief, but choose channels by frequency and target renderer. Likewise, engine comparisons do not make one engine universally authoritative.
 
-When an upstream helper is needed, first read that pinned module's procedures, code, dependencies and license, then verify it against the installed Blender version on a disposable task asset. The `bx_*` modules are **not bundled** here; do not call them as installed functions or silently install their MCP/paid providers. Current Joyally executable support is `scripts/audit_character.py` for declared glTF/VRM structure.
+Use `scripts/blender_tools.py` to check the complete local package and load a domain inside Blender. All nine `bx_*` tools and their mutual dependencies are bundled; read the corresponding internal procedures and verify the operation against the installed Blender version on a disposable task asset. No external Skill, Scenario service or paid provider is required for these local tools. Rigify, optional OpenVDB branches and Blender Essentials assets are runtime dependencies, described in the [workshop contract](../runtime/blender/README.md). The separate `scripts/audit_character.py` checks declared glTF/VRM structure without Blender.
 
 ## Generation and avatar-specific sources
 
