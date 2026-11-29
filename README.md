@@ -46,6 +46,7 @@ python3 scripts/link-skills.py --dest ~/.codex/skills
 | 统一设计、制作 HTML 报告、HTML PPT 或交互图表 | [Joyally Design](skills/design/joyally-design/SKILL.md) |
 | 设计、实现或评审 Web、产品界面与实时交互动效 | [Joyally Motion](skills/design/joyally-motion/SKILL.md) |
 | 制作或整改视频，统筹脚本、美术、动画与音频，以短样和成片视听验收驱动交付 | [Joyally Video](skills/design/joyally-video/SKILL.md) |
+| 制作口播数字人或虚拟主播，让角色随配音自然说话并输出可合成人物层 | [Joyally Avatar](skills/design/joyally-avatar/SKILL.md) |
 | 录音、配音、人声修复、TTS、声音克隆、音色转换或转写对齐 | [Joyally Voice](skills/design/joyally-voice/SKILL.md) |
 | 作曲、写歌、音乐生成、歌声合成、分轨、混音或母带 | [Joyally Music](skills/design/joyally-music/SKILL.md) |
 | 为产品制作或重做整套主题，避免只换配色 | [Joyally 主题制作](skills/design/joyally-theme/SKILL.md) |
@@ -81,6 +82,7 @@ Joyally Writing、Joyally Design 和 Joyally image 可分别独立完成写作�
 | [Joyally Design](skills/design/joyally-design/SKILL.md) | 跨平台界面、HTML 交付、可探索图表与图像设计，主导视觉方向、构图、版式、交互与设计验收 |
 | [Joyally Motion](skills/design/joyally-motion/SKILL.md) | Web 与产品界面动效、交互角色、实时 2D/3D 与物理效果的意图、选型、实现和验收 |
 | [Joyally Video](skills/design/joyally-video/SKILL.md) | 视频总流程：专项交接、组合短样确认、成片实际音轨与观看验收、可追溯交付 |
+| [Joyally Avatar](skills/design/joyally-avatar/SKILL.md) | 口播数字人的口型、表情、视线与手势；复用角色和声音，交付可合成人物层及真实声画短样 |
 | [Joyally Voice](skills/design/joyally-voice/SKILL.md) | 人声录制、修复、合成、配音、克隆、音色转换、转写对齐与授权验收 |
 | [Joyally Music](skills/design/joyally-music/SKILL.md) | 音乐创作、生成、歌声合成、分轨、音频转 MIDI、混音与母带验收 |
 | [Joyally 主题制作](skills/design/joyally-theme/SKILL.md) | 从参考素材提炼构图与交互，设计有区分度的布局、自有组件和语义 token |

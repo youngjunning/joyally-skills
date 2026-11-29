@@ -1,5 +1,11 @@
 [
   {
+    "name": "joyally-avatar",
+    "category": "design",
+    "path": "skills/design/joyally-avatar",
+    "summary": "口播数字人与虚拟主播：角色和声音接入、口型表情与手势编排、透明人物层及同步验收"
+  },
+  {
     "name": "joyally-arch",
     "category": "engineering",
     "path": "skills/engineering/joyally-arch",
