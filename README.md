@@ -41,7 +41,7 @@ python3 scripts/link-skills.py --dest ~/.codex/skills
 | 设计、实现、运行或治理测试与 AI/Agent evals，判断证据能否挡住真实回归 | [joy-test](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-test) |
 | 判断 Git 改动是否应自动提交和推送，并安全收尾 | [JoyStack joy-git](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-git) |
 | 让独立 reviewer 自动复查、修正并复验实质代码改动 | [JoyStack joy-loop](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-loop) |
-| 生成图像、漫画或静态架构图片 | [Joyally image](skills/design/joyally-image/SKILL.md) |
+| 生成图像、漫画、静态架构图片或真实 3D 资产 | [Joyally image](skills/design/joyally-image/SKILL.md) |
 | 自动留存关键操作截图、找回写作素材或制作脱敏演示 | [Joyally Spotlight](skills/design/joyally-spotlight/SKILL.md) |
 | 统一设计、制作 HTML 报告、HTML PPT 或交互图表 | [Joyally Design](skills/design/joyally-design/SKILL.md) |
 | 设计、实现或评审 Web、产品界面与实时交互动效 | [Joyally Motion](skills/design/joyally-motion/SKILL.md) |
@@ -76,7 +76,7 @@ Joyally Writing、Joyally Design 和 Joyally image 可分别独立完成写作�
 
 | 技能 | 用途 |
 | --- | --- |
-| [Joyally image](skills/design/joyally-image/SKILL.md) | 栅格图像的像素生成与编辑、漫画制作、身份连续性与图像技术验收 |
+| [Joyally image](skills/design/joyally-image/SKILL.md) | 图像与漫画制作、真实 3D 建模、角色拓扑材质与骨骼脸部绑定、资产验收 |
 | [Joyally Spotlight](skills/design/joyally-spotlight/SKILL.md) | 关键操作截图私有归档与检索；真实演示素材扫描、遮盖与成品复核 |
 | [Joyally Design](skills/design/joyally-design/SKILL.md) | 跨平台界面、HTML 交付、可探索图表与图像设计，主导视觉方向、构图、版式、交互与设计验收 |
 | [Joyally Motion](skills/design/joyally-motion/SKILL.md) | Web 与产品界面动效、交互角色、实时 2D/3D 与物理效果的意图、选型、实现和验收 |

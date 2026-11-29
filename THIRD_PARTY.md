@@ -19,4 +19,6 @@
 | joyally-test（已迁入 JoyStack joy-test） | 原有质量治理分支参考 [Marcello Curto 的 Test Quality Audit](https://github.com/marcellocurto/skills/tree/main/skills/test-quality-audit) 的审查目标；扩展能力融合的 10 个 Agent Skill、固定版本与 MIT、Apache-2.0、CC BY-SA 4.0 边界见[来源复核](https://github.com/youngjunning/joystack/blob/main/skills/engineering/joy-test/references/source-review.md)。全部流程独立编写，未复制无许可原文或上游脚本 |
 | joyally-arch | 渐进式架构分支参考 [Tobi1chi/arch-grower](https://github.com/Tobi1chi/arch-grower)（MIT）的局部切片、待定/储备状态、Walking Skeleton、稳定子图折叠与失败路径学习；流程独立编写，未复制上游 CLI、图 schema、脚本或强制交互策略 |
 
+Joyally Image 的真实 3D 路线另见 [专业 Skill 融合来源](skills/design/joyally-image/references/3d-sources.md)：固定版本的 Scenario Blender 七项专项采用其 MIT 方法并保留许可证；Meshy、VRoid/VRM 与 Three.js 来源按各自能力范围参考。上游建模脚本、模型、MCP 和付费服务未随本技能安装，本地结构检查器独立实现。
+
 仓库管理方式参考 Matt Pocock 的 [skills](https://github.com/mattpocock/skills)。本仓库的管理脚本单独实现。
