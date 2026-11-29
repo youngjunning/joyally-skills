@@ -1,6 +1,6 @@
 ---
 name: joyally-image
-description: 所有生图需求都必须使用 joyally-image，作为统一图像生产入口；包括独立生图，以及视频、网页、文章等任务中的配图、地图、背景、封面和其他生图子任务。也用于改图、修图、图表、图标、动画帧、尺寸调整、放大、抠图和格式转换。仅看图、描述图片、OCR 或排查截图所示问题不触发。
+description: 所有生图需求都必须使用 joyally-image，作为统一图像生产入口；包括独立生图及视频、网页、文章配图。也负责真实 3D 建模、角色与数字人资产、拓扑材质、骨骼和脸部绑定验收，以及改图、图表、图标和格式转换。口播表演与视频合成由视频专项组织；仅看图、OCR 或排查截图问题不触发。
 metadata:
   author: 杨俊宁
   email: luozhu2021@gmail.com
@@ -9,6 +9,10 @@ metadata:
 # Joyally image
 
 Image production and processing skill. Deterministic transforms run locally without an image API. Generative routes prefer [apiyi](https://api.apiyi.com/register/?aff_code=ijv5) with GPT Image 2.6 (`gpt-image-2.6-sunburst`, `quality=high`) and fall back to an available host-native image capability when APIYI is unavailable.
+
+**Real 3D character branch:** when the deliverable is a movable avatar, digital presenter, VRM/GLB, rig or facial blendshapes, read [3D character production](references/3d-character.md) before image generation. This branch delivers inspectable geometry and bindings through an available modeling runtime or 3D provider. APIYI and host image generation produce reference art only; a 3D-looking PNG is not a model. The branch owns character assets and deformation checks; `joyally-video` owns the spoken performance, shot and final video, with `joyally-voice` supplying speech and timing.
+
+**Integrated modeling tools:** [the bundled Blender workshop](runtime/blender/README.md) contains seven professional production modules, nine executable Python tools and their detailed procedures, critique rubrics and expert notes. Use `scripts/blender_tools.py` to check or load them directly from this Skill. They are internal capabilities, not routes to separately installed Skills. Blender remains the execution engine; its availability and model-quality validation are separate from package installation.
 
 **Automatically trigger this skill for every image-generation, image-editing, or diagram request.** This is the default visual-asset entry point whenever the requested work creates, edits, repairs, transforms, resizes, upscales, removes a background from, converts, or otherwise processes an image or diagram, including comics, storyboards, illustrations, covers, brand marks, static diagrams, interactive diagrams, icons, animation, game assets, sprites, tilesets, game UI art, and other visual deliverables. Route internally by asset type instead of handing the request to another general image or diagram skill. Comic articles also use this skill for their complete comic production, while `joyally-writing` owns the article prose and factual argument. Image-only edits that must preserve a supplied design use the image-edit route.
 
@@ -21,7 +25,7 @@ Image production and processing skill. Deterministic transforms run locally with
 Joyally image, `joyally-writing`, and `joyally-design` are independent skills that can cooperate. Use only this skill for a self-contained image request. Combine two or three skills only when the final deliverable genuinely crosses their domains of prose, an interactive or layout container, and raster artwork.
 
 - A combined task has exactly one lead skill, selected by the final deliverable. The lead owns decomposition, assembly, whole-deliverable acceptance, and delivery. Supporting skills return bounded sub-artifacts and do not re-plan the task.
-- This skill owns pixel production, character and identity continuity, generation or editing, image formats, and technical image QA. `joyally-writing` owns audience, factual claims, argument, narrative structure, exact copy, and citations. `joyally-design` owns visual direction, composition rules, information hierarchy, layout and typography, brand adaptation, interaction, visual tokens, component states, and design acceptance.
+- This skill owns pixel production, real 3D asset modeling and bindings, character and identity continuity, generation or editing, asset formats, and technical asset QA. `joyally-writing` owns audience, factual claims, argument, narrative structure, exact copy, and citations. `joyally-design` owns visual direction, composition rules, information hierarchy, layout and typography, brand adaptation, interaction, visual tokens, component states, and design acceptance. `joyally-motion` owns live product interaction and runtime motion; `joyally-video` owns video performance and editing. Both can consume this Skill's tested 3D assets.
 - Cross-domain changes return to the owner. This skill renders only approved copy and semantic relationships; it does not rewrite the surrounding article, alter factual labels to fit, or redesign an interactive container. If copy or container constraints block the image, return the exact spatial or visual constraint and wait for a revised brief.
 - Every handoff states purpose and audience, locked content, allowed variation, dimensions or format, must-preserve elements, and acceptance conditions. Return the image, editable or deterministic source when required, and image-specific validation evidence to the lead.
 
@@ -35,7 +39,7 @@ Joyally Image is not a shelf of generation features. Every asset travels through
 
 1. **Asset contract** — identify the consumer, placement, target platform, dimensions, format, alpha requirement, semantic invariants and acceptance conditions.
 2. **Type routing** — select exactly one asset route and its reference: narrative illustration, text-heavy KV, deterministic static knowledge map, interactive diagram, icon family, game package, wallpaper, animation, pet atlas or identity-preserving edit.
-3. **Pixel production** — use local deterministic tooling when supplied pixels plus explicit parameters fully determine the result. Use a model only for visual variables that require semantic generation or judgment: composition, material, lighting, camera, scene, subject, missing content or atmosphere.
+3. **Asset production** — use local deterministic tooling when supplied assets plus explicit parameters fully determine the result. Use generation for visual variables that require semantic synthesis. Raster routes produce pixels; real 3D routes produce geometry, materials and required deformation controls through modeling tools.
 4. **Deterministic completion** — move exact text, numbers, relationships, arrow direction, identity locks, frame order, alpha, native packaging and other non-negotiable semantics out of the model into HTML/CSS/SVG, locked raster layers or type-specific tooling.
 5. **Package and acceptance** — deliver final files, metadata and required deterministic sources; then verify at real reading size, target background, runtime or import surface. A successful image API response proves only that a file exists.
 
@@ -67,6 +71,8 @@ npx skills add youngjunning/joyally-skills --skill joyally-writing -g
 ---
 
 ## Quick Start
+
+For actual 3D models, follow `references/3d-character.md` for characters and `references/3d-modeling.md` for props, environments or mesh repair. These routes bypass the raster-only setup below. The structural inspector uses Python's standard library; image references alone use the normal image-generation setup.
 
 1. Before any credential check, classify each requested asset as exactly one route:
    - **Local-only:** supplied pixels plus explicit parameters fully determine the output. This includes PNG/JPEG/WebP conversion, explicit resize or crop geometry, compression, metadata inspection or removal, alpha inspection, integer nearest-neighbor scaling, and edge-connected removal of an explicitly identified flat background.
@@ -118,6 +124,8 @@ Pick one type reference per asset. A coordinated article set first loads its sha
 
 | Request | Load |
 |---|---|
+| **Actual 3D character, digital presenter, VTuber, VRM/GLB, body rig or facial expressions** | `references/3d-character.md`; establish actual model/runtime availability before generating reference art |
+| **3D prop, environment asset, editable mesh, topology/UV/material repair or model export** | `references/3d-modeling.md`; use a modeling runtime or 3D provider, not a raster-image substitute |
 | **Existing PNG/JPEG/WebP format conversion, explicit resize/crop, compression, metadata inspection/removal, or alpha inspection** | `references/post-process.md`; local-only, no image API setup |
 | **Comic / knowledge comic / 漫画文章里的连续画面、分镜、对白与排版** | `references/comics.md`; use `references/comic-characters.md` when the 小界和小南 cast is selected, and `references/image-edit.md` for an existing-panel repair. |
 | **Picture-book illustration or repair / 绘本插画 / recurring characters** | `references/picture-book.md`; use `references/image-edit.md` for existing art. Route complete-book planning and delivery to `joyally-writing`. |

@@ -28,6 +28,7 @@ metadata:
 | 视觉方向、构图、信息层级 | joyally-design：分层画面和美术标准；可渲染不等于审美达标 |
 | 插画、地图、人物／道具或动画帧 | joyally-image：生成或绘制可复用素材，准确关系与标签由确定性层承担 |
 | 人声、TTS、克隆、表演、对齐 | joyally-voice：干声、身份与表演证据；配乐不塞进人声生成器 |
+| 口播数字人／虚拟主播 | joyally-avatar：接收角色资产与最终干声，制作口型、表情、视线与手势，交回可合成人物层和同步短样；本技能保留全片镜头与剪辑决策 |
 | 音乐方向、创作、编曲或音乐评审 | joyally-music：音乐素材与许可；素材获取复用媒体专项 |
 | HyperFrames媒体获取 | media-use：本地可渲染素材与来源；已有素材无需重新获取 |
 | HyperFrames制作或重渲染 | 先读hyperframes，hyperframes-core／hyperframes-cli负责时间线、媒体接入与实际渲染 |
