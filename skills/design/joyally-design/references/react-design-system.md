@@ -141,6 +141,7 @@ Choose the mode at the surface or component boundary. Do not mix compact and pre
 ## Iconography and imagery contract
 
 1. Functional icons prioritize accessible names, stable geometry, and predictable alignment; their state must not depend on decorative artwork.
+   In Joyally Design React Web interfaces, use `lucide-react` for standard functional icons. Choose one size and stroke width for each control family, keep the action label when meaning is not obvious, and render the icon component in the UI instead of a Unicode symbol or emoji. When an existing product or selected theme supplies its own coherent icon set (such as Looseleaf ink icons), follow that established set.
 2. Branded or illustrative icons use culturally grounded subjects only when the subject explains the object or action; use the joyally-image workflow for new artwork.
 3. Do not use generated artwork to replace a standard affordance such as close, search, menu, chevron, play, or retry.
 4. Artwork has a bounded size budget and must not push title, label, or evidence content out of alignment.
