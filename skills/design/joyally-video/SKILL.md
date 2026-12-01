@@ -40,6 +40,8 @@ metadata:
 
 需要为某种画风或镜头能力寻找代码动画实现、现有工具明显不足时，读[代码动画画风索引](references/code-animation-index.md)筛选候选。索引用于发现项目，不授予安装、替换工程或使用素材的许可。
 
+需要在 Python、Motion Canvas、Three.js、Blender 之间选择画面实现，或镜头需要真实 3D 遮挡、地形、材质与运镜时，读[视频画面工具选型与 Blender 交接](references/visual-tool-routing.md)。先用代表镜头验证可见收益，再接入当前时间线；工具名单不等于本机已安装或本片已采用。
+
 本流程不授予子Agent、云端上传、发布或付费调用权限。独立代码复查按当前工程规则；它不能替代观众视听验收。
 
 ## 1. 先定叙事与镜头
