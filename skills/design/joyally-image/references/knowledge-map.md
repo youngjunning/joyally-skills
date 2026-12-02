@@ -39,6 +39,10 @@ For an article longer than about 2,000 Chinese characters, perform a full illust
 
 Treat whitespace as part of the information architecture, not leftover canvas. Before styling:
 
+#### Vertical chain fit gate
+
+For a four-to-six-node vertical chain in an article, check its height at the article's actual reading width before upload. Prefer a compact composition (roughly height/width at or below `0.7` for a five-node chain) while keeping labels readable. Give each card transition a visible connector gutter of at least `40px`. Start the shaft `8–12px` beyond the source card; stop the arrow tip `14–24px` before the target card. Set SVG marker units explicitly to `userSpaceOnUse` for an `8–11px` arrowhead so stroke width cannot silently enlarge it. Inspect the raster both at full size and at the article's rendered width; each transition must show a distinct shaft, tip, and clear gaps at both cards. If these cannot fit, shorten card copy or split the figure.
+
 #### Horizontal breathing-room gate
 
 For left-to-right architecture diagrams, budget horizontal whitespace before assigning card widths. Passing a generic rectangle-overlap check is not enough.
