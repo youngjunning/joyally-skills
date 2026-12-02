@@ -19,7 +19,7 @@ If an identity reference mentioned by the user is unavailable as a local path or
 When the edit target is a poster, timeline, architecture diagram, knowledge map, or other layered visual and the requested change affects only text or diagram semantics:
 
 1. Keep the approved character/background raster as a locked layer.
-2. Edit the native HTML/CSS/SVG/text overlay deterministically when available.
+2. Route diagram semantics and native HTML/CSS/SVG/text overlay edits to `joyally-charts`; retain the approved raster as a locked layer.
 3. Re-render and compare the locked region with the approved source before final encoding.
 4. Use the image edits endpoint only when the requested pixel change cannot be isolated with the native source.
 

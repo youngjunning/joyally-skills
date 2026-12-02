@@ -1,30 +1,15 @@
 #!/usr/bin/env node
-
 import { spawnSync } from 'node:child_process';
-import { dirname, join, resolve } from 'node:path';
+import { existsSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const skillRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const cli = join(skillRoot, 'runtime/diagram/bin/archify.mjs');
-const args = process.argv.slice(2);
-
-if (args.length === 0) {
-  console.error('Usage: joyally-diagram.mjs <validate|deliver|visual-check|doctor|demo|...> [options]');
-  process.exit(1);
+const chartsEntry = resolve(dirname(fileURLToPath(import.meta.url)), '../../joyally-charts/scripts/joyally-diagram.mjs');
+if (!existsSync(chartsEntry)) {
+  console.error('Diagram commands moved to joyally-charts. Install joyally-charts and use its scripts/joyally-diagram.mjs.');
+  process.exit(2);
 }
-
-const result = spawnSync(process.execPath, [cli, ...args], {
-  cwd: process.cwd(),
-  env: {
-    ...process.env,
-    ARCHIFY_UPDATE_CHECK_DISABLED: '1',
-  },
-  stdio: 'inherit',
-});
-
-if (result.error) {
-  console.error(`Unable to run Joyally Image interactive diagrams: ${result.error.message}`);
-  process.exit(1);
-}
-
+console.error('[deprecated] Use joyally-charts/scripts/joyally-diagram.mjs.');
+const result = spawnSync(process.execPath, [chartsEntry, ...process.argv.slice(2)], { cwd: process.cwd(), env: process.env, stdio: 'inherit' });
+if (result.error) console.error(result.error.message);
 process.exit(result.status ?? 1);

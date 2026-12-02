@@ -43,9 +43,10 @@ python3 scripts/link-skills.py --dest ~/.codex/skills
 | 设计、实现、运行或治理测试与 AI/Agent evals，判断证据能否挡住真实回归 | [joy-test](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-test) |
 | 判断 Git 改动是否应自动提交和推送，并安全收尾 | [JoyStack joy-git](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-git) |
 | 让独立 reviewer 自动复查、修正并复验实质代码改动 | [JoyStack joy-loop](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-loop) |
-| 生成图像、漫画、静态架构图片或真实 3D 资产 | [Joyally image](skills/design/joyally-image/SKILL.md) |
+| 生成图像、漫画或真实 3D 资产 | [Joyally image](skills/design/joyally-image/SKILL.md) |
+| 制作数据图表、架构图、流程图或交互图 | [Joyally Charts](skills/design/joyally-charts/SKILL.md) |
 | 自动留存关键操作截图、找回写作素材或制作脱敏演示 | [Joyally Spotlight](skills/design/joyally-spotlight/SKILL.md) |
-| 统一设计、制作 HTML 报告、HTML PPT 或交互图表 | [Joyally Design](skills/design/joyally-design/SKILL.md) |
+| 统一设计、制作 HTML 报告或 HTML PPT | [Joyally Design](skills/design/joyally-design/SKILL.md) |
 | 设计、实现或评审 Web、产品界面与实时交互动效 | [Joyally Motion](skills/design/joyally-motion/SKILL.md) |
 | 制作或整改视频，统筹脚本、美术、动画与音频，以短样和成片视听验收驱动交付 | [Joyally Video](skills/design/joyally-video/SKILL.md) |
 | 制作 Live2D 或 3D 口播主播，让角色随配音说话并输出可合成人物层 | [Joyally Avatar](skills/design/joyally-avatar/SKILL.md) |
@@ -80,8 +81,9 @@ Joyally Writing、Joyally Design 和 Joyally image 可分别独立完成写作�
 | 技能 | 用途 |
 | --- | --- |
 | [Joyally image](skills/design/joyally-image/SKILL.md) | 图像与漫画制作、真实 3D 建模、角色拓扑材质与骨骼脸部绑定、资产验收 |
+| [Joyally Charts](skills/design/joyally-charts/SKILL.md) | 数据图表与结构化图示的选型、制作、运行时和逐图验收 |
 | [Joyally Spotlight](skills/design/joyally-spotlight/SKILL.md) | 关键操作截图私有归档与检索；真实演示素材扫描、遮盖与成品复核 |
-| [Joyally Design](skills/design/joyally-design/SKILL.md) | 跨平台界面、HTML 交付、可探索图表与图像设计，主导视觉方向、构图、版式、交互与设计验收 |
+| [Joyally Design](skills/design/joyally-design/SKILL.md) | 跨平台界面和 HTML 交付，主导视觉方向、构图、版式、交互与设计验收 |
 | [Joyally Motion](skills/design/joyally-motion/SKILL.md) | Web 与产品界面动效、交互角色、实时 2D/3D 与物理效果的意图、选型、实现和验收 |
 | [Joyally Video](skills/design/joyally-video/SKILL.md) | 视频总流程：专项交接、组合短样确认、成片实际音轨与观看验收、可追溯交付 |
 | [Joyally Avatar](skills/design/joyally-avatar/SKILL.md) | Live2D 分层绑定与模型包检查、3D 角色接入、配音驱动的口型表情与手势，交付人物层及带声短样 |
@@ -111,7 +113,7 @@ Joyally Writing、Joyally Design 和 Joyally image 可分别独立完成写作�
 | [distill-me](https://github.com/youngjunning/distill-me) | 用零部署本地工作台整理材料与草稿，栏目可自由取舍 |
 | [distill-zisheng](https://github.com/youngjunning/distill-zisheng) | 独立维护硅基紫升与硅基俊宁的资料、项目方案、工作脉络与定向内容同步 |
 
-Joyally Design、Joyally Motion、Joyally Voice、Joyally Music、Joyally 主题制作、Joyally image、Joyally Writing、Joyally Fiction、Joyally Media 和 Joyally Answer Page 的安装与调用标识分别为 `joyally-design`、`joyally-motion`、`joyally-voice`、`joyally-music`、`joyally-theme`、`joyally-image`、`joyally-writing`、`joyally-fiction`、`joyally-media` 和 `joyally-answer-page`。机器可读目录见 [catalog.json](catalog.json)。
+Joyally Design、Joyally Charts、Joyally Motion、Joyally Voice、Joyally Music、Joyally 主题制作、Joyally image、Joyally Writing、Joyally Fiction、Joyally Media 和 Joyally Answer Page 的安装与调用标识分别为 `joyally-design`、`joyally-charts`、`joyally-motion`、`joyally-voice`、`joyally-music`、`joyally-theme`、`joyally-image`、`joyally-writing`、`joyally-fiction`、`joyally-media` 和 `joyally-answer-page`。机器可读目录见 [catalog.json](catalog.json)。
 
 视频整片制作与质量整改的总入口为 `joyally-video`：按任务选择上述专项与当前可用的HyperFrames能力，先验证组合短样，再交付实际成片；单独配音、作曲或提取内容仍使用原专项。
 

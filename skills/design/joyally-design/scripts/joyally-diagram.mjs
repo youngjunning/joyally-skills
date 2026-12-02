@@ -6,15 +6,15 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const designRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const imageEntry = resolve(designRoot, '../joyally-image/scripts/joyally-diagram.mjs');
+const chartsEntry = resolve(designRoot, '../joyally-charts/scripts/joyally-diagram.mjs');
 
-if (!existsSync(imageEntry)) {
-  console.error('The deprecated Joyally Design diagram command now requires joyally-image. Install joyally-image and migrate to its scripts/joyally-diagram.mjs entrypoint.');
+if (!existsSync(chartsEntry)) {
+  console.error('The deprecated Joyally Design diagram command now requires joyally-charts. Install joyally-charts and migrate to its scripts/joyally-diagram.mjs entrypoint.');
   process.exit(2);
 }
 
-console.error('[deprecated] Joyally Design diagram commands moved to joyally-image/scripts/joyally-diagram.mjs. This compatibility forwarder will be removed after consumers migrate.');
-const result = spawnSync(process.execPath, [imageEntry, ...process.argv.slice(2)], {
+console.error('[deprecated] Joyally Design diagram commands moved to joyally-charts/scripts/joyally-diagram.mjs. This compatibility forwarder will be removed after consumers migrate.');
+const result = spawnSync(process.execPath, [chartsEntry, ...process.argv.slice(2)], {
   cwd: process.cwd(),
   env: process.env,
   stdio: 'inherit',

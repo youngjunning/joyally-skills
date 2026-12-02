@@ -11,7 +11,7 @@ Joyally Design 的领域方法、专项参考、工具、素材与测试都在�
 1. 读取项目指令、当前页面与用户目标，选择本次交付物和改动范围。读取 `../DESIGN_PROCESS.md` 的任务路由，再按下表读取本次领域与专项文件；不把整个 `references/` 目录一次性装入上下文。
 2. 先按[融合方法](fused-method.md#选择依据)从产品事实决定方向和组件基础，再按[token 契约](token-contract.md)与[颜色体系](color-system.md)固定语义、双模式角色、状态和可读性。Joyally 品牌的八套主题是可选资产；选用景观主题时读[景观视觉规则](visual-language.md)，选用雪山时再读[雪山主题细则](alpine-snow-mountains.md)；选用香奈儿风时读[香奈儿风主题](fashion-xiaoxiang.md)及[20 张参考图](../assets/references/xiaoxiang/README.md)；选用太空时读[太空主题](space.md)；选用手绘时读[手绘主题](hand-drawn.md)及其 Looseleaf 来源记录。随包平台 token 完整实现青山湖预设，香奈儿风与太空另有浅色和深色语义样本，手绘提供浅色纸张语义样本与完整 registry 路径；进入具体产品仍须映射组件并检查对比度。每轮留下结构、tokens、组件状态和验收证据。其他品牌沿用其现有设计系统。
 3. 用户本轮要求、项目现有约束和平台行为决定可改范围、确认点、构建与发布。阶段确认点只在确有必要时使用；用户已授权的工作继续完成。用户已授权直接实施时完成到验收；需要独立评审且当前环境允许时可按对应评审材料与派发方法执行。
-4. Web/HTML 的对比页、截图、素材与规范校验可使用本目录工具；macOS、iOS、Android、React Native 的画面与交互验收仍用对应平台工具。报告、HTML PPT 与图表分别用 Joyally Design 的 `report`、`deck` 和 `diagram` 命令。工具输出是证据，需亲自看画面并核对真实操作。
+4. Web/HTML 的对比页、截图、素材与规范校验可使用本目录工具；macOS、iOS、Android、React Native 的画面与交互验收仍用对应平台工具。报告与 HTML PPT 用 Joyally Design 的 `report`、`deck` 命令；图表使用 `joyally-charts`。工具输出是证据，需亲自看画面并核对真实操作。
 
 
 
@@ -26,7 +26,7 @@ Joyally Design 的领域方法、专项参考、工具、素材与测试都在�
 | 画廊、商店、信息流、文档站 | `direction-content.md` | 先让可浏览对象成为主角；需要策展容器或卡片时读 `staging-containers.md`、`cards.md` |
 | 游戏、抽奖、计时养成或强手感操控 | `play.md`、`play-craft.md` | 以规则、反馈和手感验收；视觉身份仍由产品决定 |
 | 单个组件深度打磨 | `component.md` | 在真实尺寸与状态中打磨；工作区组件同时服从 `direction-workspace.md` 的组件规则 |
-| Chrome 扩展图标制作或精修 | `chrome-extension-icon.md` | 以工具栏实际显示尺寸判断识别度；生成源图时调用 `joyally-image` |
+| Chrome 扩展图标制作或精修 | `joyally-icons` | 由图标技能负责设计、尺寸与实际工具栏验收 |
 | React Web 中后台 | `react-design-system.md` 与 `web-dashboard.md`；再读 `direction-workspace.md` | 新建项目使用 Next.js App Router；Joyally 自有中后台使用完整 shadcn/ui 基础；存量项目沿用现有架构和组件；H5、Chrome 扩展和 React Native 按各自平台路径 |
 | H5 页面 | `h5-ui.md`；React 项目再读 `component-workflow.md`；按内容领域读取对应参考 | Joyally 自有 React 新界面以 shadcn/ui 为基础，非 React 或存量项目保留现有组件与交互合同 |
 | Chrome 扩展页面或独立窗口 | `chrome-extension-ui.md`；React 项目再读 `component-workflow.md`；工作区界面再读 `direction-workspace.md` | Joyally 自有 React 新界面以 shadcn/ui 为基础，并按扩展打包、CSP 与实际入口验收 |
@@ -60,9 +60,9 @@ Joyally Design 的领域方法、专项参考、工具、素材与测试都在�
 | --- | --- | --- |
 | 生成 HTML 报告 | `report` → [HTML 报告](html-reports.md) | 核对离线打开、阅读与打印 |
 | 制作 HTML PPT | `deck`、`deck-gallery`、`deck-render`、`deck-bundle` → [演示文稿](presentations.md) | 核对逐页播放、讲稿、主题、PNG/PDF 和离线资源 |
-| 生成自包含交互图表 | `diagram` → [交互图表](interactive-diagrams.md) | 校验输入、图表内容和关键交互 |
-| 制作可编辑思维导图 | [思维导图](mindmaps.md) → Markmap Markdown；可运行时再渲染 HTML | 核对主题层级、折叠缩放、桌面与窄屏可读性 |
-| 制作分层架构图 | [分层架构图](layered-architecture.md) → 可编辑 HTML 与静态导出 | 核对职责层、横向平台、状态标签、桌面与窄屏可读性 |
+| 生成自包含交互图表 | `joyally-charts` → [交互图表](../../joyally-charts/references/interactive-diagram.md) | 校验输入、图表内容和关键交互 |
+| 制作可编辑思维导图 | `joyally-charts` → [思维导图](../../joyally-charts/references/mindmaps.md) | 核对主题层级、折叠缩放、桌面与窄屏可读性 |
+| 制作分层架构图 | `joyally-charts` → [分层架构图](../../joyally-charts/references/layered-architecture.md) | 核对职责层、横向平台、状态标签、桌面与窄屏可读性 |
 | 把 HTML、图片或本机页面组装成同屏对比页 | `explore` → `scripts/build_explorer.py` | 看每个候选实际画面；选定方向后继续完整页面 |
 | 截图、交互状态、前后拼图、动效帧与可读性提示 | `shoot` → `scripts/shoot.mjs` | 桌面与窄屏、关键状态、真实点击路径；截图成功仍要亲自看 |
 | 查找并下载有来源说明的图片、纹理或参考 | `media` → `scripts/curate-media.mjs` | 核对原始来源、用途、许可、尺寸与实际画面 |

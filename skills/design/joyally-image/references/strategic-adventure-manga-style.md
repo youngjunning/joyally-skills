@@ -46,7 +46,7 @@ Attach the bundled ensemble reference to every generation made through this pres
 
 ## Structured-diagram adaptation
 
-When this style is combined with `references/knowledge-map.md`:
+When Joyally Charts uses this style for a text-free diagram backdrop:
 
 - Keep the semantic question primary. Timeline, architecture, or workflow structure must still be readable without the character art.
 - Generate a text-free cel-animation background with large clean color fields and low detail beneath diagram lanes.

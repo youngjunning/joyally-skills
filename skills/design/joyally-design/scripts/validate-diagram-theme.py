@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-DIAGRAM_RUNTIME = ROOT.parent / 'joyally-image/runtime/diagram'
+DIAGRAM_RUNTIME = ROOT.parent / 'joyally-charts/runtime/diagram'
 spec = importlib.util.spec_from_file_location('tokens', Path(__file__).with_name('validate-joyally-tokens.py'))
 tokens = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(tokens)

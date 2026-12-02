@@ -1,6 +1,6 @@
 ---
 name: joyally-image
-description: 所有生图需求都必须使用 joyally-image，作为统一图像生产入口；包括独立生图及视频、网页、文章配图。也负责真实 3D 建模、角色与数字人资产、拓扑材质、骨骼和脸部绑定验收，以及改图、图表、图标和格式转换。口播表演与视频合成由视频专项组织；仅看图、OCR 或排查截图问题不触发。
+description: 生成、编辑和处理图像、漫画、文章配图、角色与真实 3D 资产；结构化图表与数据图表由 joyally-charts 负责，图表需要生成无字背景时才由本 Skill 提供图像素材。
 metadata:
   author: 杨俊宁
   email: luozhu2021@gmail.com
@@ -16,7 +16,7 @@ Image production and processing skill. Deterministic transforms run locally with
 
 **Integrated modeling tools:** [the bundled Blender workshop](runtime/blender/README.md) contains seven professional production modules, nine executable Python tools and their detailed procedures, critique rubrics and expert notes. Use `scripts/blender_tools.py` to check or load them directly from this Skill. They are internal capabilities, not routes to separately installed Skills. Blender remains the execution engine; its availability and model-quality validation are separate from package installation.
 
-**Automatically trigger this skill for every image-generation, image-editing, or diagram request.** This is the default visual-asset entry point whenever the requested work creates, edits, repairs, transforms, resizes, upscales, removes a background from, converts, or otherwise processes an image or diagram, including comics, storyboards, illustrations, covers, brand marks, static diagrams, interactive diagrams, icons, animation, game assets, sprites, tilesets, game UI art, and other visual deliverables. Route internally by asset type instead of handing the request to another general image or diagram skill. Comic articles also use this skill for their complete comic production, while `joyally-writing` owns the article prose and factual argument. Image-only edits that must preserve a supplied design use the image-edit route.
+**Automatically trigger this skill for image-generation and image-editing work.** It owns raster production, image processing, illustrations, covers, characters, 3D reference art, and other image assets. Data charts and structured diagrams enter `joyally-charts`; this Skill supplies a requested text-free raster backdrop or image finishing without taking over chart semantics or runtime.
 
 **Scope gate:** The requested outcome must be a created or modified visual asset. An attached image alone does not trigger this skill. Viewing, describing, OCR, extracting information, or fixing an application/configuration problem shown in a screenshot belongs to the relevant reading or diagnosis workflow. For an ambiguous request such as “处理” with an error screenshot, distinguish fixing the depicted problem from editing the screenshot. Source-image inspection and visual QA remain supporting steps within an actual creation or editing task, not standalone purposes of this skill.
 
@@ -33,14 +33,14 @@ Joyally image, `joyally-writing`, and `joyally-design` are independent skills th
 
 One explicitly named skill is the default lead. When the user names several, select the single lead by the final deliverable. If a named skill does not match that artifact, preserve the user's intent, explain the proposed handoff, and keep one lead rather than letting several skills compete.
 
-When an approved visual direction, brand system, composition rule, layout or typography contract already exists, consume it as locked input. When it does not, this skill establishes the asset-specific direction through the brief and its documented Qingshan Lake default; it does not depend on another Skill to start or complete a self-contained image or diagram delivery. Bring in `joyally-design` only when the user explicitly asks for broader design-system work, a product or document container beyond the diagram itself, or a cross-channel visual system that exceeds one visual asset. Direct generation, diagram production, bounded edits, identity-preserving repairs, format conversion and technical post-processing remain wholly within this skill.
+When an approved visual direction, brand system, composition rule, layout or typography contract already exists, consume it as locked input. When it does not, this skill establishes the asset-specific direction through the brief and its documented Qingshan Lake default; it does not depend on another Skill to start or complete a self-contained image delivery. Bring in `joyally-design` only when the user explicitly asks for broader design-system work, a product or document container beyond the diagram itself, or a cross-channel visual system that exceeds one visual asset. Direct generation, bounded edits, identity-preserving repairs, format conversion and technical post-processing remain wholly within this skill.
 
 ## Top-level delivery architecture
 
 Joyally Image is not a shelf of generation features. Every asset travels through the same five-layer production architecture; the asset type changes the route and acceptance gates, not the ownership model:
 
 1. **Asset contract** — identify the consumer, placement, target platform, dimensions, format, alpha requirement, semantic invariants and acceptance conditions.
-2. **Type routing** — select exactly one asset route and its reference: narrative illustration, text-heavy KV, deterministic static knowledge map, interactive diagram, icon family, game package, wallpaper, animation, pet atlas or identity-preserving edit.
+2. **Type routing** — select the image asset route and its reference: narrative illustration, text-heavy KV, icon source art, game package, wallpaper, animation, pet atlas or identity-preserving edit. Structured charts and diagrams route to `joyally-charts`.
 3. **Asset production** — use local deterministic tooling when supplied assets plus explicit parameters fully determine the result. Use generation for visual variables that require semantic synthesis. Raster routes produce pixels; real 3D routes produce geometry, materials and required deformation controls through modeling tools.
 4. **Deterministic completion** — move exact text, numbers, relationships, arrow direction, identity locks, frame order, alpha, native packaging and other non-negotiable semantics out of the model into HTML/CSS/SVG, locked raster layers or type-specific tooling.
 5. **Package and acceptance** — deliver final files, metadata and required deterministic sources; then verify at real reading size, target background, runtime or import surface. A successful image API response proves only that a file exists.
@@ -66,7 +66,7 @@ npx skills add youngjunning/joyally-skills --skill joyally-design -g
 npx skills add youngjunning/joyally-skills --skill joyally-writing -g
 ```
 
-**Diagram ownership:** Lead every architecture, knowledge-map, flow, sequence, dataflow, lifecycle, ERD, tree, class, timeline, waterfall, and explainer-diagram request, whether the final artifact is static or interactive. A request without an interactive requirement defaults to the static `knowledge-map` route. Clickable, zoomable, editable, focusable, or path-exploration deliverables use `references/interactive-diagram.md` and this Skill's bundled interactive runtime. `joyally-writing` supplies and approves factual labels, relationships, explanatory purpose, placement, caption, and alt text when the diagram belongs to prose. `joyally-design` may supply an approved visual system or review the result without becoming the diagram entry point or runtime owner. An existing diagram keeps its editable source as the source of truth. In ordinary user-facing replies, artifacts, captions, metadata and documentation, name the capability `joyally-image` or “interactive diagram”; the upstream project name is reserved for licenses, provenance, compatibility internals and explicit implementation debugging.
+**Diagram boundary:** `joyally-charts` owns data charts and static or interactive structured diagrams, including their semantic source, renderer, runtime and verification. When a chart needs generated raster atmosphere, provide only the approved text-free backdrop through this Skill. `joyally-writing` owns factual labels and prose when the figure belongs to an article; `joyally-design` may provide the visual system and page review.
 
 **Language:** Detect the user's language from their request. If the user writes in Chinese, respond entirely in Chinese (status updates, confirmations, questions, summaries). If English, respond in English. Never mix languages mid-response.
 
@@ -80,7 +80,7 @@ For actual 3D models, follow `references/3d-character.md` for characters and `re
    - **Local-only:** supplied pixels plus explicit parameters fully determine the output. This includes PNG/JPEG/WebP conversion, explicit resize or crop geometry, compression, metadata inspection or removal, alpha inspection, integer nearest-neighbor scaling, and edge-connected removal of an explicitly identified flat background.
    - **Generative:** the request creates or semantically changes visual content. This includes new artwork, style or subject changes, inpainting/outpainting, content-aware detail synthesis, semantic repair, and background removal that requires subject judgment.
    - **Mixed:** the request combines generative work with deterministic finishing. Preserve the original, perform semantic work on a new candidate, then run local conversion, resize, compression, metadata and alpha checks on that candidate.
-2. For a local-only raster route, load `references/post-process.md`. Do not read `APIYI_API_KEY`, print provider promotion, load model setup, or send any external image request. Deterministic-only `knowledge-map`, `interactive-diagram`, and `animated-ui-icon` routes likewise skip image-API setup unless the approved brief requires a generated raster layer.
+2. For a local-only raster route, load `references/post-process.md`. Do not read `APIYI_API_KEY`, print provider promotion, load model setup, or send any external image request. Deterministic chart and diagram work belongs to `joyally-charts` and does not require image-API setup.
 3. Initialize the project-local virtual environment before using the bundled local scripts. Never install with global `pip`/`pip3`:
    ```bash
    SKILL_DIR="/path/to/joyally-image"
@@ -97,7 +97,7 @@ For actual 3D models, follow `references/3d-character.md` for characters and `re
 
 **Large-response safety (mandatory):** Image APIs may return multi-megabyte `b64_json`. Never capture the raw HTTP response with command substitution, assign it to a shell variable, export it as an environment variable, or pass it through argv. Decode directly from stdin or save the response to a temporary file and let Python read that file. See `references/generation.md`.
 
-**For generative work, load `references/generation.md` for shared metadata/response contracts and `references/prompt-compliance.md` before a model call. Only its APIYI environment, model and request sections are conditional on the APIYI branch. Local-only raster work and deterministic-only diagrams do not load model setup. Load only the type-specific reference needed for each requested asset; a coordinated article set additionally loads its production reference once.**
+**For generative work, load `references/generation.md` for shared metadata/response contracts and `references/prompt-compliance.md` before a model call.** Only its APIYI environment, model and request sections are conditional on the APIYI branch. Local-only raster work does not load model setup. Load only the type-specific reference needed for each requested asset; a coordinated article set additionally loads its production reference once.
 
 ---
 
@@ -133,8 +133,8 @@ Pick one type reference per asset. A coordinated article set first loads its sha
 | **Comic / knowledge comic / 漫画文章里的连续画面、分镜、对白与排版** | `references/comics.md`; use `references/comic-characters.md` when the 小界和小南 cast is selected, and `references/image-edit.md` for an existing-panel repair. |
 | **Picture-book illustration or repair / 绘本插画 / recurring characters** | `references/picture-book.md`; use `references/image-edit.md` for existing art. Route complete-book planning and delivery to `joyally-writing`. |
 | **Coordinated inline illustration set for an article, ATA, tutorial, report, or document** | `references/article-illustration-production.md`, then one matching type reference per figure |
-| **Static knowledge map / architecture / workflow / sequence / dataflow / lifecycle diagram with accurate labels and relationships** | `references/knowledge-map.md` |
-| **Interactive, editable, zoomable, focusable, or explorable architecture / workflow / sequence / dataflow / lifecycle / ERD / tree / class / timeline / waterfall / explainer diagram** | `references/interactive-diagram.md` |
+| **Static knowledge map, architecture, workflow, sequence, dataflow or lifecycle diagram** | `joyally-charts/references/knowledge-map.md`; this Skill only produces an approved text-free raster backdrop when requested. |
+| **Interactive or explorable structured diagram** | `joyally-charts/references/interactive-diagram.md`; use the Charts runtime and delivery entrypoint. |
 | **Text-heavy cover / technical book cover / competition (大赛/黑客松) entry cover / product KV / PPT hero where accurate text + product info must appear** | `references/text-poster.md`; additionally load `references/book-cover.md` for a book cover |
 | Portrait, cover, banner, hero, illustration, product image (no baked-in text) | `references/portrait.md` |
 | **Brand logo, wordmark, logotype, brand emblem, mascot brand mark, or logo system exploration** | `references/brand-logo.md` |
@@ -149,7 +149,6 @@ Pick one type reference per asset. A coordinated article set first loads its sha
 | **Codex 宠物 / custom pet / pet.json / 8×11 pet spritesheet / existing pet repair or v2 upgrade** | `references/codex-pet.md` |
 | Existing image to refine/vary while keeping the same design (图生图/改图/保持形象) | `references/image-edit.md` |
 
-For layered diagram creation or repair, apply the layered-spacing and rendered-copy gates in `references/knowledge-map.md`; existing vector sources are not exempt from validation.
 
 ## Default visual style
 
@@ -160,7 +159,7 @@ Qingshan Lake is the default style when the user does not specify another one. R
 - **Light / white:** default for ATA, technical documentation, architecture diagrams, knowledge maps, reports, and otherwise unspecified canvases.
 - **Dark / black:** use for an existing dark surface, night-oriented asset, or an explicit black/dark request. Use deep-lake ink, never pure black.
 
-Qingshan Lake does not imply a person or identity element. Do not add a personal identity merely because this style is selected. Only use the bundled Zisheng identity references when the user explicitly asks to include or preserve that character; for deterministic diagrams, place the approved full-body cutout in a reserved perimeter zone instead of asking the model to redraw it.
+Qingshan Lake does not imply a person or identity element. Do not add a personal identity merely because this style is selected. Only use the bundled Zisheng identity references when the user explicitly asks to include or preserve that character; for diagrams, supply the approved character cutout to `joyally-charts` instead of asking the model to redraw it.
 
 For ATA and technical-article covers, Qingshan Lake is the default visual direction, including recurring FiaOS and AI Browser series. Do not infer an anime preset, recurring character ensemble, or any person from the article topic, repository, or prior series asset. Use a character or identity reference only when the current request explicitly asks for that person, ensemble, or visual preset.
 
@@ -180,15 +179,12 @@ Use **sprite loop** as the professional name for RunCat-like assets. Deliver it 
 
 When the user supplies a source image and requires the subject/character design to stay the same, ALWAYS route to `references/image-edit.md` — text-to-image regeneration drifts the design even with detailed prompts. If zero change is acceptable, offer a free local integer upscale (PIL NEAREST) before spending API calls.
 
-For text-heavy posters and structured diagrams, lock approved character art and the surrounding raster scene as an immutable layer. Change copy, cards, labels, arrows, or other requested semantics in deterministic HTML/CSS/SVG or another native overlay whenever that source exists. Do not regenerate the full image for a text-only correction. Before final encoding, the locked character region must be unchanged; after lossy encoding, allow only codec variance and reject any visible identity, pose, costume, or composition drift.
+For text-heavy posters, lock approved character art and the surrounding raster scene as an immutable layer. Change copy, cards, labels, arrows, or other requested semantics in deterministic HTML/CSS/SVG or another native overlay whenever that source exists. Do not regenerate the full image for a text-only correction. Before final encoding, the locked character region must be unchanged; after lossy encoding, allow only codec variance and reject any visible identity, pose, costume, or composition drift.
 
 When the cover must carry a product name, tagline, module names, or feature bullets as **real, accurate text** (especially Chinese) — competition/大赛/黑客松 entry covers, launch key visuals, PPT hero slides — route to `references/text-poster.md`, NOT `portrait.md`. Image models garble structured text; that reference generates an atmospheric backdrop and composites an HTML/CSS text layer over it via headless Chrome.
 
-When the deliverable explains **domain entities, lifecycle states, ownership boundaries, dependencies, or update channels**, use `references/knowledge-map.md` for a static result or when no interaction was requested. If the user requires clicking, zooming, editing, focus, or path exploration, use `references/interactive-diagram.md` instead. On the static branch, use the image model only for a restrained text-free backdrop; render every node, edge, label, legend, and state distinction with HTML/CSS/SVG so the graph remains semantically and typographically exact.
 
-When the user asks for a **历史长河 / 演进长河 / evolution river**, treat the river metaphor as the layout contract, not decoration. The first-read silhouette must be a continuous main river with visible tributaries, branches, and confluences. Put milestones on banks, islands, bends, or confluence markers; do not substitute a row of cards, a conventional architecture diagram, or a timeline with a faint river backdrop. Follow the dedicated river grammar and QA gate in `references/knowledge-map.md`.
 
-For **static** architecture diagrams, use the formal preset in `scripts/validate_architecture_diagram.mjs` as the release gate. It requires a complete semantic contract, unique IDs, resolvable node/edge/boundary ownership, node-copy containment, minimum type size, canvas safety, label separation, protected boundaries, valid arrow direction and endpoint geometry, and zero unapproved edge crossings. The shaft must end at the arrow base, share its centerline and color, and must not stop short or continue through the triangle to the tip. For curved connectors, prefer an SVG marker with `orient="auto"`, place the marker reference point at the arrow base rather than the tip, and center `refY` on the shaft; this makes the arrowhead follow the actual terminal tangent. If an explicit arrowhead is used, rotate it to the same tangent or give the curve a tangent-continuous terminal segment. Annotate decorative rules separately and keep them clear of every semantic card so a footer divider cannot masquerade as a cross-node connector. The numeric gate is necessary but never replaces full-resolution plus intended-size raster review; reject cramped hierarchy, weak contrast, font fallback, ambiguous grouping, or broken reading order even when geometry passes. For interactive architecture diagrams, use the typed IR, delivery, finalization, browser, reduced-motion, and static-preview gates in `references/interactive-diagram.md`; do not substitute the static formal preset for that branch.
 
 ## Canvas safety and overflow gate
 
@@ -196,15 +192,13 @@ Treat clipping, edge contact, and accidental visual disconnection as release-blo
 
 - Keep every meaningful object fully inside a deliberate safe area: titles, labels, cards, arrows, badges, shadows, decorative shapes, and subject extremities. Never accept a crop, `overflow: hidden`, or an SVG viewport as evidence that an element fits.
 - Inspect the final raster at full resolution and at its intended display size. Reject any text, stroke, shadow, marker, or subject part that touches, crosses, or appears cut by the canvas edge, a cell edge, a rail, a divider, or an unrelated card.
-- Reserve visible breathing room on all four canvas sides. For structured diagrams, use at least `24px` on a logical `1600×900` canvas unless a type-specific reference requires more; expand the canvas or simplify the composition rather than shrinking copy to fit.
+- Reserve visible breathing room on all four canvas sides. For diagrams, defer canvas geometry to `joyally-charts`; expand the canvas or simplify the composition rather than shrinking copy to fit.
 - For flows, a deliberate routing gutter is valid only when it carries a clearly visible connector or has an explicit grouping purpose. Do not leave a blank strip that visually detaches an owner/lane card from its first process node; add the source-to-first-node connector or redesign the grouping.
 - Run the applicable deterministic validator where available, then perform a raster visual review. Both must pass before delivery or publication.
 
 For an article, ATA, tutorial, report, or document that needs several coordinated inline figures, load `references/article-illustration-production.md`. Consume the writing layer's illustration manifest when available; otherwise create the smallest equivalent manifest before production. Preserve each figure's reader question, locked semantics, caption, alt text, insertion anchor, dimensions, and continuity group through generation and follow-up style changes. A produced file is not `inserted` until the destination document has actually been updated and rendered successfully.
 
-For long technical articles, audit every `text`/ASCII block before delivery. Convert blocks that express flow, architecture, branches, dependencies, state transitions, distribution, or update paths into structured diagrams. Keep only executable commands, configuration, literal paths, and short copyable inventories as code blocks. Do not impose a maximum illustration count; choose one figure per distinct reader question. Run the density, layout, asset-completeness, and publication gates in `references/knowledge-map.md` for static figures; when the approved manifest requires interaction, run the typed IR, finalization, browser, reduced-motion, static-preview, and publication gates in `references/interactive-diagram.md`.
 
-For structured diagrams, do not add decorative card-edge bars: no full-height vertical strip beside an owner/lane card, no short horizontal rule above a card title, and no pseudo-tab attached to a card border. These marks add no semantics and commonly protrude, clip, or crowd copy. Express hierarchy and state through the card surface, border tint, typography, a labeled badge, or a compact semantic icon instead.
 
 ## Direct-gaze hard gate
 
@@ -306,8 +300,6 @@ When the user asks for a logo, icon, app icon source art, favicon, mascot sticke
 - `references/portrait.md` — portraits, covers, banners, hero images, general single-image pipeline
 - `references/article-illustration-production.md` — coordinated article figures: purpose-specific production, shared continuity, insertion-ready asset packs, and selective style revision
 - `references/text-poster.md` — text-heavy covers / competition (大赛/黑客松) entries: GPT atmospheric backdrop + HTML/CSS text layer composited via headless Chrome (accurate Chinese text, structured product info)
-- `references/knowledge-map.md` — structured domain knowledge maps and architecture diagrams: explicit content model + deterministic HTML/CSS/SVG graph over an AI-generated text-free backdrop
-- `references/interactive-diagram.md` — interactive architecture, workflow, sequence, dataflow, lifecycle, ERD, tree, class, timeline, waterfall, and explainer diagrams through the bundled interactive runtime
 - `references/brand-logo.md` — brand logos and wordmarks: brief, direction routing, exact-name handling, variants and small-size QA
 - `references/logo-icon.md` — transparent logos, icons, favicons, cutouts
 - `references/animated-ui-icon.md` — deterministic animated and two-tone functional UI icons, with Kubai reuse and license boundaries
@@ -322,4 +314,4 @@ When the user asks for a logo, icon, app icon source art, favicon, mascot sticke
 - `references/eye-gaze-edit.md` — pupil/iris terminology, direct-gaze geometry, identity-locked pupil edits, 4× QA, and locked-raster recovery when a full model edit drifts
 - `references/qingshan-lake-style.md` — default Light/Dark visual language: mist-white or deep-lake canvas, lake teal, cypress green, gray-blue hills, rare dawn light, type-specific adaptation and anti-patterns
 - `references/strategic-adventure-manga-style.md` — user-calibrated classic adventure cel-anime preset for requests referencing `全职猎人` / `Hunter x Hunter`, with franchise-free prompt translation, ensemble composition, flat-color rules, and QA gates
-- `references/cinematic-xianxia-style.md` — cinematic Chinese cultivation-fantasy preset with franchise-free prompt translation, indigo/moon/jade visual grammar, locked protagonist usage, and deterministic diagram rules
+- `references/cinematic-xianxia-style.md` — cinematic Chinese cultivation-fantasy preset with franchise-free prompt translation, indigo/moon/jade visual grammar, locked protagonist usage, and text-free diagram backdrop guidance

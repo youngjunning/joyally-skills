@@ -25,7 +25,7 @@ Create a Codex-compatible pet: a plush lake otter with all 16 look directions
 Create a Mac dynamic wallpaper of a deep-sea coral reef, with Light/Dark mode variants
 Convert this PNG to WebP at q78 without changing its content
 Resize this existing image inside 512×512 and preserve transparency
-Turn this technical article's architecture, dependency, and update-flow text blocks into real diagrams
+Use Joyally Charts to turn this technical article's architecture, dependency, and update-flow text blocks into real diagrams
 Create a knowledge comic with connected panels, in-panel speech balloons, and phone-width review
 ```
 
@@ -60,8 +60,8 @@ Full model specifications and size constraints are in `references/apiyi.md`.
 | Request | Model | Output |
 |---------|--------------|--------|
 | Comic / knowledge comic | GPT Image 2.6 panel art + editable lettering and layout | Sequential page or vertical strip with storyboard, sources, and review notes |
-| Static knowledge map / architecture / lifecycle diagram | Optional GPT backdrop + deterministic HTML/CSS/SVG | PNG + WebP + editable source + layout-gate report |
-| Interactive / editable / zoomable diagram | Typed JSON IR + bundled self-contained viewer | Interactive HTML + static preview + browser evidence |
+| Text-free background for a Joyally Charts diagram | GPT Image 2.6 | Raster image layer |
+
 | Portrait / illustration | GPT Image 2.6 | `.webp` q78, ≤ 300 KB |
 | Brand logo / wordmark | GPT Image 2.6 concept art + editable deterministic lettering | Transparent source mark, required lockups, small-size QA and metadata |
 | Favicon / icon source art | GPT Image 2.6 | `.png` (pngquant), ≤ 100 KB |
@@ -75,20 +75,7 @@ Full model specifications and size constraints are in `references/apiyi.md`.
 
 ## Technical Diagrams and Illustration Density
 
-All diagram requests enter Joyally Image. Static knowledge maps, architecture diagrams, dependency graphs, build pipelines, release flows, and updater state machines use deterministic HTML/CSS/SVG; the image model may generate only a restrained text-free backdrop. Interactive, editable, zoomable, focusable, or explorable diagrams use the bundled interactive branch and deliver a self-contained HTML viewer plus a static preview from the same typed source. Every node, edge, arrow, label, legend, and lifecycle state remains deterministic so technical terminology and directionality stay exact.
-
-The standalone interactive entrypoint is `node scripts/joyally-diagram.mjs <command> ...`. Existing callers of Joyally Design's former `design-engine.mjs diagram` command are temporarily forwarded when both Skills are installed, but should migrate to the Joyally Image entrypoint. The full mapping is in [interactive diagram migration](references/interactive-diagram.md#migration-from-joyally-design).
-
-Long technical articles get an illustration-opportunity audit before delivery. There is no maximum image count: a diagram is preferred whenever readers must understand three or more ordered steps, branches, ownership or runtime boundaries, dependency propagation, state transitions, rollback, or cross-module lifecycle differences. ASCII/TXT diagrams are content-model drafts, not final article assets. Executable commands, configuration, literal paths, and short copyable inventories remain code blocks.
-
-Every deterministic diagram must pass the rendered-DOM layout gate before export or publication:
-
-```bash
-node scripts/validate_diagram_layout.mjs /absolute/path/diagram.html \
-  --width 1600 --height 900 --min-gap 24 --boundary-clearance 16
-```
-
-The gate launches headless Chrome after fonts load and rejects overlapping cards, insufficient gutters, labels intersecting cards, edge paths crossing unrelated nodes, arrow markers crowding card borders or shadows, text touching or crossing a divider/rail, clipped text, canvas overflow, and missing layout annotations. Mark protected lines with `data-layout-boundary`, and mark nearby text groups with `data-layout-text`, `data-boundary-ref`, and `data-boundary-side`. For a horizontal stage diagram, add `--min-gap 80 --edge-clearance 20 --marker-clearance 20 --label-clearance 8 --min-edge-length 56 --max-marker-size 16`. Numeric success is followed by full-resolution and reduced-preview visual QA for layouts that technically do not overlap but still feel cramped.
+For article illustration sets, Joyally Image maintains the illustration manifest and creates the required raster assets. Data charts, technical diagrams, architecture maps, mindmaps, and interactive diagrams are produced and validated by [Joyally Charts](../joyally-charts/SKILL.md). If a diagram needs a generated text-free background, Joyally Image supplies only that image layer.
 
 ---
 
@@ -198,7 +185,7 @@ references/
   prompt-compliance.md        ← prompt normalization and rejection retry policy
   post-process.md             ← WebP conversion, resize, PNG compression
   portrait.md                 ← portraits, covers, banners, general single images
-  knowledge-map.md            ← exact diagrams, illustration-density audit, mandatory layout gate
+
   high-allure.md              ← suggestive romance/editorial images
   brand-logo.md               ← brand logos, wordmarks, lockups, exact-name handling and QA
   logo-icon.md                ← transparent icons, favicons, badges and cutouts
@@ -209,8 +196,8 @@ references/
 scripts/
   decode_apiyi_response.py    ← streamed response decode and fallback classification
   process_image.py            ← local inspect, convert, resize, compress, atomic validation
-  validate_diagram_layout.mjs ← rendered-DOM overlap, gutter, edge-crossing, overflow gate
-  test_validate_diagram_layout.mjs ← positive and negative regression cases
+
+
 ```
 
 ---

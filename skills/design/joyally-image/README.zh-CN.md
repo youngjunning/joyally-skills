@@ -25,7 +25,7 @@
 制作一个兼容 Codex 的宠物：湖獭、毛绒风格、带 16 个看向方向
 把这个 PNG 转成 q78 WebP，不改变内容
 把已有图片缩进 512×512，保持比例和透明度
-把这篇技术文章中的架构、依赖和更新流程文字示意换成正式技术图
+用 Joyally Charts 把这篇技术文章中的架构、依赖和更新流程文字示意换成正式技术图
 把这篇文章做成有连续动作、格内对白气泡并经过手机宽度检查的知识漫画
 为这篇 ATA 规划一组风格一致的正文配图，标出插入位置、图注和替代文本，后续只重做指定图片
 ```
@@ -59,8 +59,8 @@
 | 请求类型 | 模型 | 输出 |
 |---------|-------------|------|
 | 漫画 / 知识漫画 | GPT Image 2.6 画格 + 可编辑对白与排版 | 连续页面或条漫，附分镜、源文件与验收记录 |
-| 静态知识图谱 / 架构图 / 生命周期图 | 可选 GPT 无文字底图 + HTML/CSS/SVG 确定性语义层 | PNG + WebP + 可编辑源文件 + 布局门禁报告 |
-| 交互式 / 可编辑 / 可缩放图表 | 类型化 JSON IR + 随包自包含查看器 | 交互 HTML + 静态预览 + 浏览器证据 |
+| 为 Joyally Charts 图示制作无文字背景 | GPT Image 2.6 | 栅格图像层 |
+
 | 人像 / 插图 | GPT Image 2.6 | `.webp` q78，≤ 300 KB |
 | 品牌 Logo / 字标 | GPT Image 2.6 概念图 + 可编辑确定性字标 | 透明主标、所需组合、缩小验收与元数据 |
 | favicon / 图标源图 | GPT Image 2.6 | `.png`（pngquant），≤ 100 KB |
@@ -74,22 +74,7 @@
 
 ## 技术图与插图密度
 
-文章、ATA、教程、报告或文档需要成组正文配图时，先建立配图清单：每张图都记录读者问题、用途（重点解释、对照、共鸣、章节引入或证据）、插入锚点、锁定事实、图注、替代文本、尺寸和连续性分组。生成时共享一套视觉系统，但构图仍服务于各自问题；续聊换风格只更新指定图片和确实变化的共享字段，不改事实、图注、插入位置或已验收的其他图片。图片文件生成成功不等于已插入或已发布。
-
-所有图形请求统一进入 Joyally Image。静态知识图谱、架构图、依赖图、构建流水线、发布流程和 Updater 状态机使用 HTML/CSS/SVG 确定性渲染，图片模型只可选生成克制的无文字底图；需要点击、缩放、聚焦、持续编辑或路径探索时，内部走随包交互图分支，并从同一类型化结构源交付交互 HTML 与静态预览。节点、连线、箭头、标签、图例和生命周期状态始终保持确定性，保证技术术语准确、箭头方向可验证。
-
-交互图的独立入口是 `node scripts/joyally-diagram.mjs <command> ...`。旧的 Joyally Design `design-engine.mjs diagram` 调用在两个 Skill 同时安装时会暂时转发，但调用方应迁移到 Joyally Image 入口；完整映射见[交互图迁移说明](references/interactive-diagram.md#migration-from-joyally-design)。
-
-长技术文章在交付前必须执行“可视化机会审计”，不设置插图数量上限。只要读者需要理解三步以上的顺序、分支、运行或所有权边界、依赖传播、状态变化、回滚或跨模块生命周期，就优先用图表达。ASCII/TXT 示意只能作为制图中间态，不能进入最终文章；可执行命令、配置、literal path 和短文件清单继续保留为 code block。
-
-所有确定性技术图在导出和发布前必须通过真实浏览器几何门禁：
-
-```bash
-node scripts/validate_diagram_layout.mjs /absolute/path/diagram.html \
-  --width 1600 --height 900 --min-gap 24 --boundary-clearance 16
-```
-
-门禁会在字体加载完成后读取 headless Chrome 的实际 DOM 几何，拒绝卡片重叠、gutter 过窄、标签压住卡片、连线穿越无关节点、箭头 marker 挤压卡片描边或阴影、文字贴近或穿过分隔线 / rail、文字裁切、元素越界和缺失布局标注。受保护的线标记 `data-layout-boundary`，相邻文字组标记 `data-layout-text`、`data-boundary-ref` 和 `data-boundary-side`。横向阶段图追加 `--min-gap 80 --edge-clearance 20 --marker-clearance 20 --label-clearance 8 --min-edge-length 56 --max-marker-size 16`。数值门禁通过后，还必须检查全尺寸和缩略预览，拦截“虽然没有相交，但视觉上仍然拥挤”的布局。
+文章、ATA、教程、报告或文档需要成组正文配图时，Joyally Image 负责配图清单、栅格素材制作与图像技术验收。数据图表、技术图、架构图、思维导图和交互图由 [Joyally Charts](../joyally-charts/SKILL.md) 制作与验收；如果图示需要生成的无文字背景，Joyally Image 只提供这一图像层。
 
 ---
 
@@ -196,7 +181,7 @@ references/
   prompt-compliance.md        ← 提示词合规化与拒绝重试策略
   post-process.md             ← WebP 转换、尺寸调整、PNG 压缩
   portrait.md                 ← 人像、封面、banner、通用单图
-  knowledge-map.md            ← 精确技术图、插图密度审计、强制布局门禁
+
   high-allure.md              ← 高质感 romance / editorial 图片
   brand-logo.md               ← 品牌 Logo、字标、组合规范、精确文字与缩小验收
   logo-icon.md                ← 透明图标、favicon、徽章与抠图素材
@@ -207,8 +192,8 @@ references/
 scripts/
   decode_apiyi_response.py    ← 流式响应解码与降级错误分类
   process_image.py            ← 本地检查、转换、缩放、压缩与原子验收
-  validate_diagram_layout.mjs ← 真实 DOM 重叠、间距、穿线、溢出门禁
-  test_validate_diagram_layout.mjs ← 正常与失败路径回归用例
+
+
 ```
 
 ---

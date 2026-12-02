@@ -113,7 +113,7 @@ Dark mode must retain readable mist-white content surfaces and should not become
 
 ## Adapt by asset type
 
-- **Knowledge map / architecture diagram:** use the selected token set for deterministic HTML/CSS/SVG and keep one semantic question per figure. Use image generation only for a restrained text-free backdrop. If the user explicitly requests Zisheng, composite the approved full-body cutout as a locked perimeter layer and validate that it does not reduce graph clearance or legibility.
+- **Knowledge map / architecture diagram backdrop:** provide a restrained text-free raster layer to `joyally-charts`. If the user explicitly requests Zisheng, provide the approved full-body cutout as a locked separate layer; Joyally Charts places and validates it.
 - **Cover / poster:** use mist, water depth, hills, cypress, and dawn light as composition and palette. Preserve a large quiet region for exact overlay text.
 - **Portrait / illustration:** apply the palette through environment, wardrobe accents, lighting, and depth; do not add UI cards or force a lake into the scene.
 - **Logo / transparent icon:** preserve the transparent-background contract. Apply teal/cypress/dawn colors only to the isolated mark; never add a scenic canvas or app tile.
@@ -122,9 +122,9 @@ Dark mode must retain readable mist-white content surfaces and should not become
 - **Sprite / Codex pet:** character identity, frame grid, directions, and alpha rules take precedence; use Qingshan Lake only as a color/material guide.
 - **Image edit:** preserve the referenced image’s identity and composition. Apply Qingshan Lake only when the requested edit includes restyling.
 
-## Deterministic diagram tokens
+## Diagram backdrop
 
-Use `assets/qingshan-lake-image.tokens.json` as the machine-readable source for Light/Dark diagram layers. Maintain at least 24 px card gaps on a 1600×900 canvas, one readable surface per hierarchy boundary, and rare warm accents.
+For a Joyally Charts figure, supply only the approved text-free raster background. Diagram tokens, spacing and semantic verification belong to Joyally Charts.
 
 ## Verification
 

@@ -1,6 +1,6 @@
 ---
 name: joyally-design
-description: 设计和精修 Web、macOS、iOS、Android 与 React Native 界面，也用于 HTML 报告、HTML PPT、社交卡片，以及图像和图表任务的视觉系统、构图与设计验收。图表及其运行时统一由 joyally-image 负责，本 Skill 只提供可选设计支持；文稿交给 joyally-writing。三者可独立使用，联合任务仅设一个整体主导 Skill。
+description: 设计和精修 Web、macOS、iOS、Android 与 React Native 界面，也用于 HTML 报告、HTML PPT 与社交卡片的视觉系统、构图、版式和设计验收。数据图表与结构化图示由 joyally-charts 制作；需要图像素材时使用 joyally-image，文稿交给 joyally-writing。
 metadata:
   author: 杨俊宁
   email: luozhu2021@gmail.com
@@ -90,14 +90,14 @@ npx skills add youngjunning/joyally-skills --skill joyally-image -g
 
 | 交付物 | 主导 Skill |
 | --- | --- |
-| 静态或交互式架构图、知识图谱、流程图、时序图、数据流图、生命周期图及其他可探索图表 | `joyally-image`；静态走 Knowledge Map，交互走随包交互图分支 |
-| 可折叠、缩放、持续编辑的思维导图 | `joyally-design`；读 [思维导图](references/mindmaps.md)，保留 Markmap 源文件 |
-| 可编辑、按职责组织的分层架构图 | `joyally-design`；读 [分层架构图](references/layered-architecture.md)，保留 HTML 源文件 |
+| 页面数据图表、静态或交互式架构图、知识图谱、流程图、时序图与其他结构化图示 | `joyally-charts` 主导类型选择、语义源、绘制运行时与图表验收；本 Skill 可提供页面视觉系统 |
+| 可折叠、缩放、持续编辑的思维导图 | `joyally-charts`；读其[思维导图](../joyally-charts/references/mindmaps.md)，保留 Markmap 源文件 |
+| 可编辑、按职责组织的分层架构图 | `joyally-charts`；读其[分层架构图](../joyally-charts/references/layered-architecture.md)，保留 HTML 源文件 |
 | 网页或工作台的新建与局部精修、报告整体设计、跨平台设计系统 | `joyally-design`；其中的静态插图交给 `joyally-image` |
 | 内容已锁定的 one-pager、方案、长文档、信件、简历、作品集、打印型报告、静态演示稿或社交卡片 | `joyally-design` 的静态成品模式；按报告、演示、社交卡片或静态 HTML 路径排版、渲染与逐页检查 |
-| Chrome 扩展图标的设计、尺寸适配和真实工具栏验收 | `joyally-design` 主导小尺寸识别与使用情境；需要生成源图时调用 `joyally-image` |
+| Chrome 扩展图标的设计、尺寸适配和真实工具栏验收 | `joyally-icons` 负责图标制作与验收；页面视觉系统由本 Skill 负责 |
 
-所有图形请求和交互图运行时统一由 `joyally-image` 负责；未要求交互时默认按静态图片处理，要求点击、缩放、聚焦、持续编辑或路径探索时由它调用随包运行时。Joyally Design 只按需提供配色、字体、层级、材质和设计验收；采用这些视觉规范不改变图形任务的主导 Skill，也不把运行时归回本 Skill。生成工具、绘制方式与视觉风格分别确定。
+所有数据图表与结构化图示由 `joyally-charts` 负责语义、绘制和运行时；需要无字背景或其他图像素材时由 `joyally-image` 提供。本 Skill 按需提供页面配色、字体、层级、材质和设计验收，不接管图表实现。
 
 1. 新建报告：明确读者、决策与证据结构，读取 [设计系统](references/design-system.md)、[报告语言](references/report-language.md)、[布局](references/layout.md) 与 [HTML 报告](references/html-reports.md)。报告只用 Joyally 自有模板和样式。
    制作需要逐页播放、讲稿或现场演示的 HTML PPT 时读[演示文稿](references/presentations.md)，选 Joyally 主题并用独立的 `deck` 命令；阅读型报告继续用 `report`。
@@ -106,10 +106,8 @@ npx skills add youngjunning/joyally-skills --skill joyally-image -g
 2. 改造已有 HTML：先读 [改造约定](references/adapting-existing-html.md)，保留 DOM、锚点、事件与导出功能，优先增加 scoped theme。
 3. React 设计系统：读 [React 约定](references/react-design-system.md)，依次核对 tokens、共享 primitives、组件状态和页面组合。
    编码 Agent 需要为 React Web 选用、安装或组合组件时，再读 [React 组件工作流](references/component-workflow.md)，从目标项目或选定来源取得真实源码，并逐项验收预览。
-   页面需要数据图表时读[工作区数据与图表](references/workspace-data.md)，逐张图按任务从五种候选中选择方案；同一项目可并用多种方案，分别核对实际画面。图表复刻同时按[布局与视口](references/layout-and-viewport.md)检查细节。
-4. 图表视觉系统与设计评审：图形任务、类型化结构源、渲染和运行时都由 `joyally-image` 主导；本 Skill 仅在需要新的视觉系统或设计评审时提供支持。读 [交互图表设计评审](references/interactive-diagrams.md)；需要表达系统、服务、资源之间的调用和依赖时再读 [系统架构关系图](references/system-architecture-relationships.md)。生产命令和运行时约定以 `joyally-image` 为准，既有交互图表的静态导出沿用其源文件。
-5. 思维导图：读 [思维导图](references/mindmaps.md)，交付可编辑的 Markmap Markdown 与可阅读的交互视图。它表达主题归属与层级；需要说明调用、数据流或依赖时转用系统架构关系图。
-6. 分层架构图：读 [分层架构图](references/layered-architecture.md)，交付可编辑的 HTML 与可阅读的分层视图。它表达职责和技术位置；具体调用与依赖使用系统架构关系图。
+   页面需要数据图表时交给 `joyally-charts` 按任务选择方案；同一项目可并用多种方案。本 Skill 负责图表与页面布局、语义色和视觉状态的协调，参考图复刻按[布局与视口](references/layout-and-viewport.md)检查整页细节。
+4. 图表视觉支持：仅在页面需要新视觉系统或设计评审时读[交互图表设计评审](references/interactive-diagrams.md)；表达系统调用和依赖时可读[系统架构关系图](../joyally-charts/references/system-architecture-relationships.md)。图表的制作命令、运行时和逐图验收以 `joyally-charts` 为准。
 7. 界面评审或精修：按[能力路由](references/capability-routing.md)读取评审、精修、回改或存量路径。技术审计再读[专项质量检查](references/design-quality.md)，结论需可复现条件与证据。
 
 新建界面先区分阅读、操作与展示场景，再落实到上述平台路径。按[能力路由](references/capability-routing.md)选择任务与领域参考，处理方向比较、代表性页面、多页扩展、回改和项目设计规范。已有品牌和设计系统是依据，默认配色与第三方审美建议均不覆盖它们。
@@ -144,7 +142,7 @@ python3 <skill-dir>/scripts/validate-diagram-theme.py
 node <skill-dir>/scripts/validate-joyally-html.mjs <output-dir>/index.html
 ```
 
-静态通过后检查桌面、窄屏、键盘、长文本、空状态、错误与打印输出。动态图表通过 `joyally-image/scripts/joyally-diagram.mjs` 运行 `validate` 和 `deliver`；正文保留文字摘要或静态 fallback，分别报告确定性校验与视觉证据。
+静态通过后检查桌面、窄屏、键盘、长文本、空状态、错误与打印输出。图表由 `joyally-charts` 完成确定性校验、实际画面和交互验收；本 Skill 核对它在页面中的布局、色彩与阅读路径。
 
 ## 交付与来源
 

@@ -1,10 +1,10 @@
 # Joyally Design
 
-按产品任务选择设计与走查方法，按需使用语义 tokens、跨平台状态、主题资产、报告与交互图表；主题和组件预设均不代替当前产品的品牌与既有设计。选择依据见[完整设计方法](references/fused-method.md)。
+按产品任务选择设计与走查方法，按需使用语义 tokens、跨平台状态、主题资产、报告；主题和组件预设均不代替当前产品的品牌与既有设计。选择依据见[完整设计方法](references/fused-method.md)。
 
 它可独立使用，也可与 Joyally Writing 和 Joyally image 协作。联合任务只设一个整体主导 Skill：Joyally Design 负责视觉方向、构图、信息层级、版式、品牌、交互与设计验收；准确文稿由 Joyally Writing 负责，像素落成与图像技术验收由 Joyally image 负责。图像任务可由 Joyally image 主导整体交付，其中的设计阶段由 Joyally Design 主导。使用本 Skill 时，会对缺失的另两个技能给出一次可选安装建议。
 
-统一的跨平台设计 Skill：从产品与品牌建立视觉语言，覆盖原生平台适配、React 组件契约、可移植 HTML 报告、HTML PPT，并可为 `joyally-image` 的图表分支提供视觉系统和设计评审；图表运行时由 `joyally-image` 自己维护。现有并列主题包括「青山湖」「西湖」「苏州园林」「马尔代夫」「阿尔卑斯雪山」、[香奈儿风](references/fashion-xiaoxiang.md)、[太空](references/space.md)、[手绘](references/hand-drawn.md)、[素境](references/quiet-plain.md)与[小可风格](references/xiaoke-style.md)；青山湖正在补齐四季参考；西湖、苏州园林、马尔代夫、阿尔卑斯雪山、香奈儿风与太空各有 20 张可追溯的参考画面。前五套的[景观视觉规则](references/visual-language.md)从地点取景，香奈儿风从包袋、山茶花、巴黎夜景、时装细节与编辑式呈现取材，太空主题从真实观测影像研究轨道与行星地平线。香奈儿风与太空分别有[浅色与深色 token 样本](assets/xiaoxiang-theme.tokens.json)和[浅色与深色 token 样本](assets/space-theme.tokens.json)；[小可风格 token 样本](assets/xiaoke-style.tokens.json)覆盖银白、石墨与暖金的语义映射；现有平台 tokens 与四季预设是青山湖主题的实现样本。真实参考画面保存在[青山湖](assets/references/qingshan-lake/README.md)、[西湖](assets/references/west-lake/README.md)、[苏州园林](assets/references/suzhou-gardens/README.md)、[马尔代夫](assets/references/maldives/README.md)、[阿尔卑斯雪山](assets/references/alpine-snow-mountains/README.md)、[香奈儿风](assets/references/xiaoxiang/README.md)与[太空](assets/references/space/README.md)目录；苏州园林也使用[留园照片](assets/references/lingering-garden/README.md)。
+统一的跨平台设计 Skill：从产品与品牌建立视觉语言，覆盖原生平台适配、React 组件契约、可移植 HTML 报告、HTML PPT，并可为 `joyally-charts` 提供页面视觉系统和设计评审；图表语义、制作与运行时由 `joyally-charts` 维护。现有并列主题包括「青山湖」「西湖」「苏州园林」「马尔代夫」「阿尔卑斯雪山」、[香奈儿风](references/fashion-xiaoxiang.md)、[太空](references/space.md)、[手绘](references/hand-drawn.md)、[素境](references/quiet-plain.md)与[小可风格](references/xiaoke-style.md)；青山湖正在补齐四季参考；西湖、苏州园林、马尔代夫、阿尔卑斯雪山、香奈儿风与太空各有 20 张可追溯的参考画面。前五套的[景观视觉规则](references/visual-language.md)从地点取景，香奈儿风从包袋、山茶花、巴黎夜景、时装细节与编辑式呈现取材，太空主题从真实观测影像研究轨道与行星地平线。香奈儿风与太空分别有[浅色与深色 token 样本](assets/xiaoxiang-theme.tokens.json)和[浅色与深色 token 样本](assets/space-theme.tokens.json)；[小可风格 token 样本](assets/xiaoke-style.tokens.json)覆盖银白、石墨与暖金的语义映射；现有平台 tokens 与四季预设是青山湖主题的实现样本。真实参考画面保存在[青山湖](assets/references/qingshan-lake/README.md)、[西湖](assets/references/west-lake/README.md)、[苏州园林](assets/references/suzhou-gardens/README.md)、[马尔代夫](assets/references/maldives/README.md)、[阿尔卑斯雪山](assets/references/alpine-snow-mountains/README.md)、[香奈儿风](assets/references/xiaoxiang/README.md)与[太空](assets/references/space/README.md)目录；苏州园林也使用[留园照片](assets/references/lingering-garden/README.md)。
 
 ```bash
 npx skills add youngjunning/joyally-skills --skill joyally-design -g
@@ -27,7 +27,7 @@ npx skills add youngjunning/joyally-skills --skill joyally-design -g
 | 实现中后台组件 | `$joyally-design 在现有 React 工作台实现任务列表。先检查组件来源，选用 Button、Input、Select、Table 与反馈组件；保留数据层，验证搜索、筛选、空状态、窄屏和键盘操作。` | 本地组件源码、可操作页面和验证结果 |
 | 生成 HTML 周报 | `$joyally-design 把附上的工单数据整理成可离线打开和打印的 HTML 周报，给运营同学看。先写响应时长的变化，再列数据和下一步。` | 报告 HTML 和资源目录 |
 | 制作 HTML PPT | `$joyally-design 把项目进展做成给团队评审的逐页 HTML 演示稿。按结论、证据和下一步组织，使用青山湖主题，每页附讲稿。` | 可离线播放的演示目录、逐页源稿及可选 PNG/PDF |
-| 设计图表视觉系统 | `$joyally-design 为工具调用审批图定义视觉层级、状态色和交互验收标准，图表及运行时由 joyally-image 交付。` | 视觉 brief、语义 token 与设计验收标准 |
+| 设计图表视觉系统 | `$joyally-design 为工具调用审批图定义视觉层级、状态色和交互验收标准，图表及运行时由 joyally-charts 交付。` | 视觉 brief、语义 token 与设计验收标准 |
 
 也可以在 macOS 或 Linux 终端进入 Skill 目录，运行下面的示例。命令会打印可用浏览器打开的产物路径。
 
@@ -47,9 +47,9 @@ printf "%s\n" "$output_dir/joyally-deck/index.html"
 
 ```bash
 output_dir=$(mktemp -d)
-example="../joyally-image/runtime/diagram/examples/agent-tool-call.workflow.json"
-node ../joyally-image/scripts/joyally-diagram.mjs validate workflow "$example" &&
-  node ../joyally-image/scripts/joyally-diagram.mjs deliver workflow "$example" "$output_dir/agent-workflow.html" &&
+example="../joyally-charts/runtime/diagram/examples/agent-tool-call.workflow.json"
+node ../joyally-charts/scripts/joyally-diagram.mjs validate workflow "$example" &&
+  node ../joyally-charts/scripts/joyally-diagram.mjs deliver workflow "$example" "$output_dir/agent-workflow.html" &&
   printf "%s\n" "$output_dir/agent-workflow.html"
 ```
 
@@ -57,4 +57,4 @@ node ../joyally-image/scripts/joyally-diagram.mjs validate workflow "$example" &
 
 报告、原生示例与图表遵循 [token 契约](references/token-contract.md)。交互图表的四种样式 共用语义颜色，保留构图、线条与动效特点。旧项目已复制的源码不自动重写；原生 CSS 统一使用 `joyally-` 前缀。
 
-默认本地交付，托管使用调用项目已授权的服务。公开包不依赖内部上传工具。Joyally Design 自身源码采用 [PolyForm Noncommercial 1.0.0](LICENSE)，允许非商业使用、修改和分发；商业使用需另行授权。演示资源的 MIT 许可随产物打包。从 `node scripts/design-engine.mjs --help` 查看报告与演示命令；图表新调用统一使用 `joyally-image/scripts/joyally-diagram.mjs`，旧 `diagram` 命令仅作弃用转发。
+默认本地交付，托管使用调用项目已授权的服务。公开包不依赖内部上传工具。Joyally Design 自身源码采用 [PolyForm Noncommercial 1.0.0](LICENSE)，允许非商业使用、修改和分发；商业使用需另行授权。演示资源的 MIT 许可随产物打包。从 `node scripts/design-engine.mjs --help` 查看报告与演示命令；图表新调用统一使用 `joyally-charts/scripts/joyally-diagram.mjs`，旧 `diagram` 命令仅作弃用转发。

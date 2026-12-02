@@ -18,6 +18,12 @@
     "summary": "图像与漫画制作、真实 3D 建模、角色拓扑材质与骨骼脸部绑定、资产验收"
   },
   {
+    "name": "joyally-charts",
+    "category": "design",
+    "path": "skills/design/joyally-charts",
+    "summary": "数据图表与结构化图示的选型、制作、运行时和逐图验收"
+  },
+  {
     "name": "joyally-spotlight",
     "category": "design",
     "path": "skills/design/joyally-spotlight",
@@ -68,7 +74,7 @@
   {
     "name": "joyally-design",
     "category": "design",
-    "summary": "跨平台界面、HTML 交付、可探索图表与图像设计，主导视觉方向、构图、版式、交互与设计验收",
+    "summary": "跨平台界面和 HTML 交付，主导视觉方向、构图、版式、交互与设计验收",
     "path": "skills/design/joyally-design"
   },
   {
