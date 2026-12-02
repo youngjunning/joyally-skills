@@ -106,6 +106,7 @@ npx skills add youngjunning/joyally-skills --skill joyally-image -g
 2. 改造已有 HTML：先读 [改造约定](references/adapting-existing-html.md)，保留 DOM、锚点、事件与导出功能，优先增加 scoped theme。
 3. React 设计系统：读 [React 约定](references/react-design-system.md)，依次核对 tokens、共享 primitives、组件状态和页面组合。
    编码 Agent 需要为 React Web 选用、安装或组合组件时，再读 [React 组件工作流](references/component-workflow.md)，从目标项目或选定来源取得真实源码，并逐项验收预览。
+   页面需要数据图表时读[工作区数据与图表](references/workspace-data.md)，按任务从五种候选中选择方案并核对实际画面；图表复刻同时按[布局与视口](references/layout-and-viewport.md)检查细节。
 4. 图表视觉系统与设计评审：图形任务、类型化结构源、渲染和运行时都由 `joyally-image` 主导；本 Skill 仅在需要新的视觉系统或设计评审时提供支持。读 [交互图表设计评审](references/interactive-diagrams.md)；需要表达系统、服务、资源之间的调用和依赖时再读 [系统架构关系图](references/system-architecture-relationships.md)。生产命令和运行时约定以 `joyally-image` 为准，既有交互图表的静态导出沿用其源文件。
 5. 思维导图：读 [思维导图](references/mindmaps.md)，交付可编辑的 Markmap Markdown 与可阅读的交互视图。它表达主题归属与层级；需要说明调用、数据流或依赖时转用系统架构关系图。
 6. 分层架构图：读 [分层架构图](references/layered-architecture.md)，交付可编辑的 HTML 与可阅读的分层视图。它表达职责和技术位置；具体调用与依赖使用系统架构关系图。
