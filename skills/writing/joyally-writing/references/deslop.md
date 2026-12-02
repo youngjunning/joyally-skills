@@ -86,6 +86,12 @@ Flag:
 
 Rewrite with the responsible person or team, the actual observation, the comparison scope, and the current delivery state. Narrow the claim when evidence does not support the stronger version.
 
+### Calibrate the answer before adding caveats
+
+For prose that answers a reader's question, check the question's actual scope and the evidence before editing its certainty. Give a supported, ordinary answer at that scope. Add a qualification beside the claim only when it changes the answer, the reader's action, or a material risk. A simple known fact does not need a hypothetical edge case, a source-request ritual, or several layers of “可能 / 大概率 / 不一定 / 不能保证”. A genuinely uncertain fact needs the specific missing evidence or condition; do not hide uncertainty to sound decisive.
+
+Watch for a **caveat cascade**: the answer starts, then “原则上 / 但实际上 / 从某种意义上 / 也不能排除 / 最后补充一句” keeps reopening it without changing the conclusion. Remove each qualification that leaves the reader's decision unchanged. If a condition matters, state it once and keep its scope clear. Compare the opening and ending for a contradiction introduced by late hedging, such as saying a result is confirmed and later that it cannot be established. When the reader asks for one action or fact, finish after supplying it; an unrequested second answer or repeated closing disclaimer is a defect unless it prevents a consequential misunderstanding.
+
 ## Gate D — Rhythm and formatting
 
 Check the document as a reader would see it:
@@ -159,6 +165,8 @@ Before delivery, ask:
 - Does each section add a new fact, mechanism, comparison, decision, or boundary?
 - If this sentence disappears, does the reader lose a distinct fact, judgment, or action? If not, remove it; if it is a required qualification, attach it once to the claim it limits.
 - Can every broad claim be tied to a person, source, sample, date, or observed result?
+- Does the piece answer its stated question at the right scope before adding qualifications, and does each retained qualification change the answer or decision?
+- Do the opening and ending express the same level of certainty, without a late caveat undoing the claim?
 - Are shipped, tested, gray, planned, and stable states kept separate?
 - Did any “不是……而是……” or self-posed question survive only because it is genuinely necessary?
 - Does each retained `我 / 我们 / 你 / 他 / 她 / 他们` establish experience, ownership, viewpoint, instruction, quotation fidelity, or a clear antecedent?
