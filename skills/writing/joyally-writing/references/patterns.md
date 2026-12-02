@@ -89,6 +89,8 @@ Use a complete sentence unless fragments reflect an established authorial voice.
 
 ## C. Vague claims and hidden actors
 
+For repetitive hedging, irrelevant edge cases, and an answer that keeps reopening after it is complete, use the calibration test in [deslop Gate C](deslop.md#calibrate-the-answer-before-adding-caveats). Preserve uncertainty that changes a decision; remove qualifications that only delay or undo a supported answer.
+
 Replace announced importance with the concrete impact:
 
 | AI-like | Specific |
