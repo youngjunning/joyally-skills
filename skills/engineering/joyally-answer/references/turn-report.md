@@ -10,7 +10,7 @@ Apply [the public-value interpretation](alibaba-reporting.md) to the judgment be
 | Recommendation or diagnosis | State the recommended choice or most supported cause, decisive evidence, and the tradeoff or uncertainty that could change it. | Short prose; compare options only when real alternatives exist. |
 | Progress, delivery, review, release, or decision handoff | State user outcome versus target, real lifecycle state, evidence, controlling gap, and required next action. | Structured report when it makes a decision easier. |
 
-For a structured handoff, make the reader able to answer five questions in order: **What changed for me? Compared with what bar? What proves it and what state is complete? What is the controlling gap or decision? Who does what next, and how will we know it is done?** State the first answer in the user's terms; place implementation details after the outcome they support.
+For a structured handoff, make the reader able to answer five questions in order: **What changed for me? Compared with what bar? What proves it and what state is complete? What is the controlling gap or decision? Who does what next, and how will we know it is done?**
 
 Answer the question in the first sentence. If the strongest evidence only supports a partial result, say so there. Give every material claim one home: verdict, supporting evidence, or receipt. A direct answer need not invent a baseline, gap, or next step. A user correction takes precedence over a previously planned answer.
 
@@ -35,8 +35,7 @@ Do not create a topic for one short sentence that reads better in the conclusion
 
 ### Sentence-level rules
 
-- Write the user-visible result before effort: “目录会随阅读位置正确高亮” before “修改了 3 个文件”.
-- Translate a technical finding into its practical effect, then give the exact component, log, test, or version as evidence when needed. Keep familiar technical terms for a technical reader; do not replace precision with vague reassurance.
+- Write result before effort: “Chromium 验收通过” before “修改了 3 个文件”.
 - Pair a number with its meaning: baseline or target, actual, time window, scope, and decision consequence.
 - Mark inference and recommendation explicitly; do not write them as observed facts.
 - Distinguish `已实现`, `测试通过`, `已提交`, `已推送`, `已部署`, and `用户已验收`.
@@ -76,11 +75,11 @@ Acceptance cases:
 ## Complete example
 
 ```markdown
-**摘要：** 阅读文章时，目录会随当前位置正确高亮；Safari 上的效果还没有验证。
+**摘要：** 目录高亮在 Chromium 的 6 个标题上均正确；Safari 尚未验收。
 
 ---
 
-在 Chromium 中逐段滚动检查了 6 个标题，高亮均正确；激活区间单元测试也通过。发布负责人合并前需在 Safari 逐段检查同样 6 个标题；全部正确后才能称跨浏览器验收通过。
+激活区间单元测试和 Chromium 逐段滚动实测通过。发布 Owner 合并前需在 Safari 逐段检查同样 6 个标题；全部正确后才能称跨浏览器验收通过。
 
 ---
 
