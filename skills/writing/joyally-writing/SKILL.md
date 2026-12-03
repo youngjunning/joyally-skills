@@ -1,6 +1,6 @@
 ---
 name: joyally-writing
-description: Write, revise, or audit reader-facing articles, books, scripts, copy, speeches, and formal reports. Own audience, claims, structure, exact wording, and editorial acceptance; route layout to joyally-design and image production to joyally-image. Engineering artifacts stay with their owning workflow unless an editorial pass is requested.
+description: Write, revise, or audit reader-facing articles, books, scripts, copy, speeches, weekly and monthly reports, performance presentations, and performance review conversations. Own audience, claims, structure, exact wording, and editorial acceptance; route layout to joyally-design and image production to joyally-image. Engineering artifacts stay with their owning workflow unless an editorial pass is requested.
 metadata:
   author: 杨俊宁
   email: luozhu2021@gmail.com
@@ -25,7 +25,7 @@ Choose one primary shape and the requested operation: new draft, continuation, b
 | Article | Blog, ATA, tutorial, opinion, product or project introduction, or other standalone published prose | [blog-writing](references/blog-writing.md), [publication-value](references/publication-value.md), [article-cover](references/article-cover.md) |
 | Book | Multi-chapter manuscript, handbook, ebook, or cross-chapter revision | [book-writing](references/book-writing.md); for a picture book use [picture-book](references/picture-book.md) instead of chapter machinery |
 | Spoken | Video or audio script, speech, or narration | [spoken-script](references/spoken-script.md) |
-| Report | Reader-facing weekly or monthly progress report | [weekly-meeting-report](references/weekly-meeting-report.md) or [monthly-report](references/monthly-report.md) as appropriate |
+| Business reporting | Weekly or monthly reports, performance presentations, and performance review conversations | Apply [Business outcomes first](#business-outcomes-first); for weekly or monthly reports also read [weekly-meeting-report](references/weekly-meeting-report.md) or [monthly-report](references/monthly-report.md) as appropriate |
 | Other prose | Proposal, product copy, title, tagline, or bounded editorial pass | Shared workflow below; load only relevant branches below |
 
 Add a reference only when its condition applies:
@@ -38,6 +38,12 @@ Add a reference only when its condition applies:
 - AI or ML technical book: [ai-technical-book](references/ai-technical-book.md). Technical-book author introduction: [technical-book-author-bio](references/technical-book-author-bio.md). Open-source project in a book: [open-source-book-sources](references/open-source-book-sources.md).
 - Third-party book text, adaptation, translation, or public/commercial release: [copyright-gate](references/copyright-gate.md). Book similarity check or public/commercial release: [similarity-gate](references/similarity-gate.md). Mainland-China book publication or 万方 detection: [wanfang-similarity](references/wanfang-similarity.md). Publisher-facing, print/ebook, or publish-ready book: [publishing-requirements](references/publishing-requirements.md). Apply the release order in [book-writing](references/book-writing.md#release-gates).
 - A physically single-page continuous PDF: [continuous-pdf](references/continuous-pdf.md). Its page count and rendering checks apply only to that output request.
+
+## Business outcomes first
+
+Business outcomes are the first principle. Lead with what changed for the customer, business, or team and why it mattered. Show the evidence and the author's contribution. Include activities, tools, and technical details only when they explain the result, its limits, or the next decision.
+
+If impact has not been measured, report the strongest verified milestone and what remains to be checked. Keep delivery, adoption, measured impact, and targets distinct. Use only evidence approved for the audience; leave restricted metrics and implementation details in their source material.
 
 ## Shared writing workflow
 
