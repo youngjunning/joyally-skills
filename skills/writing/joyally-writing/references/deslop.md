@@ -92,6 +92,8 @@ For prose that answers a reader's question, check the question's actual scope an
 
 Watch for a **caveat cascade**: the answer starts, then “原则上 / 但实际上 / 从某种意义上 / 也不能排除 / 最后补充一句” keeps reopening it without changing the conclusion. Remove each qualification that leaves the reader's decision unchanged. If a condition matters, state it once and keep its scope clear. Compare the opening and ending for a contradiction introduced by late hedging, such as saying a result is confirmed and later that it cannot be established. When the reader asks for one action or fact, finish after supplying it; an unrequested second answer or repeated closing disclaimer is a defect unless it prevents a consequential misunderstanding.
 
+**Bad case — 滥写限定条件.** A KR already specifies a controlled experiment for testing transfer and separately commits to releasing and rolling out the tool. The draft adds: “推广效果仍按另一项 KR 的口径验收，不以推广规模代替泛化证据。” Delete the added tail if it only restates another KR's ownership and a distinction the experiment already makes. End with the rollout commitment as written; keep an actual deadline such as “封版前完成”. If a condition changes whether the KR can be marked complete, state it once next to that deliverable. Do not invent an extra acceptance rule just to sound rigorous.
+
 ## Gate D — Rhythm and formatting
 
 Check the document as a reader would see it:
