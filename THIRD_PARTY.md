@@ -17,7 +17,7 @@
 | joyally-music | [音乐工具矩阵](skills/design/joyally-music/references/tool-matrix.md) 链接官方生成、歌声、分轨与转录项目；流程为独立编写，模型权重、训练数据和输出许可仍按上游分别核对 |
 | joyally-macos | [NOTICE](skills/engineering/joyally-macos/NOTICE) 说明 SwiftUI-Agent-Skill 的改编、MIT 许可和未分发的无许可参考材料 |
 | joyally-test（已迁入 JoyStack joy-test） | 原有质量治理分支参考 [Marcello Curto 的 Test Quality Audit](https://github.com/marcellocurto/skills/tree/main/skills/test-quality-audit) 的审查目标；扩展能力融合的 10 个 Agent Skill、固定版本与 MIT、Apache-2.0、CC BY-SA 4.0 边界见[来源复核](https://github.com/youngjunning/joystack/blob/main/skills/engineering/joy-test/references/source-review.md)。全部流程独立编写，未复制无许可原文或上游脚本 |
-| joyally-arch | 渐进式架构分支参考 [Tobi1chi/arch-grower](https://github.com/Tobi1chi/arch-grower)（MIT）的局部切片、待定/储备状态、Walking Skeleton、稳定子图折叠与失败路径学习；流程独立编写，未复制上游 CLI、图 schema、脚本或强制交互策略 |
+| joyally-arch（已晋升为 JoyStack joy-arch） | 渐进式架构分支参考 [Tobi1chi/arch-grower](https://github.com/Tobi1chi/arch-grower)（MIT）的局部切片、待定/储备状态、Walking Skeleton、稳定子图折叠与失败路径学习；现由 [JoyStack joy-arch](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-arch) 维护来源和 MIT 许可证 |
 
 Joyally Image 的真实 3D 能力另见 [专业 Skill 融合来源](skills/design/joyally-image/references/3d-sources.md)：固定版本的 Scenario Blender 七项专项已内置，包含九个 Python 工具和操作参考，保留 MIT 许可证、来源及文件哈希；入口改为本技能内部手册，无外部 Skill 调度。Meshy、VRoid/VRM 与 Three.js 来源按各自能力范围参考。Blender 应用、模型、MCP 和付费服务未随本技能安装；统一加载器与 glTF/VRM 结构检查器独立实现。
 
