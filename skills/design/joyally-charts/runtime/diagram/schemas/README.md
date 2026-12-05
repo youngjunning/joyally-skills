@@ -76,6 +76,9 @@ the schema version already selected for that renderer:
 `mode` is `auto` (the default), `all`, or `hidden`. `auto` includes only kinds
 present in typed IR; `all` includes the renderer's full stable catalog;
 `hidden` removes the complete legend and takes precedence over entry overrides.
+The `c4-system-context` architecture view requires its generated type legend:
+`hidden` and custom kind entries are rejected, and a legend that cannot fit
+fails with a layout diagnostic even when `meta.legend` is omitted.
 Architecture documents that omit an explicit `viewBox` size that automatic
 viewBox from the same measured resolved legend footprint used for final SVG
 layout. Across all renderers, legacy documents that omit `meta.legend` use a
@@ -221,11 +224,25 @@ exports carry no repository evidence.
 
 ## Visual quality and engineering truth
 
-`meta.quality_profile` and `meta.engineering_profile` answer different
-questions. `quality_profile` is available in all five modes and controls how
-strictly Archify judges composition. `engineering_profile` is an optional
-Architecture-only semantic contract; omitting it preserves the ordinary v1
-behavior.
+`meta.quality_profile`, `meta.architecture_view`, and
+`meta.engineering_profile` answer different questions. `quality_profile`
+controls composition. `architecture_view` is an optional Architecture-only
+viewpoint contract; the first supported value is `c4-system-context`.
+`engineering_profile` is an optional Architecture-only deployment contract.
+Omitting either semantic contract preserves ordinary v1 behavior.
+
+For `c4-system-context`, set `meta.system_id` to one in-scope
+`software-system` component. Every component needs `c4_kind` (`person` or
+`software-system`) and a nonempty `sublabel` description. Other components
+must have a direct relationship with the in-scope system; all relationships
+need a directional `label`. The visible C4 type uses the card's tag position
+and remains visible at the viewer's map level. The person legend uses a
+distinct symbol from the software-system rectangles. Authored `tag`, nested
+boundaries, and the deployment engineering profile are rejected in this view.
+This is a bounded system-context check, not C4
+container, component, code, or deployment conformance. See the
+[architecture viewpoint guide](../../../references/architecture-viewpoints.md)
+and [example](../examples/appointment-portal.c4-context.architecture.json).
 
 The first engineering profile is `deployment-ownership`. Enable it only when
 the user wants a fail-closed deployment review and the source facts are known.

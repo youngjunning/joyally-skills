@@ -78,7 +78,12 @@ const layout = {
   legendH: 28,
 };
 
-const LEGEND_CATALOG = [
+const isC4Context = arch.meta?.architecture_view === 'c4-system-context';
+const LEGEND_CATALOG = isC4Context ? [
+  { kind: 'person', label: String(arch.meta.locale || '').toLowerCase().startsWith('zh') ? '人员' : 'Person', interactive: false },
+  { kind: 'in-scope-system', label: String(arch.meta.locale || '').toLowerCase().startsWith('zh') ? '范围内系统' : 'System in scope', interactive: false },
+  { kind: 'external-system', label: String(arch.meta.locale || '').toLowerCase().startsWith('zh') ? '外部系统' : 'Neighbouring system', interactive: false },
+] : [
   'frontend',
   'backend',
   'database',
@@ -96,6 +101,13 @@ function measureComponent(c) {
 }
 
 const components = new Map(asArray(arch.components).map((c) => [c.id, measureComponent(c)]));
+function componentTag(c) {
+  if (arch.meta?.architecture_view !== 'c4-system-context') return c.tag;
+  const chinese = String(arch.meta.locale || '').toLowerCase().startsWith('zh');
+  return c.c4_kind === 'person'
+    ? (chinese ? '人员' : 'Person')
+    : (chinese ? '软件系统' : 'Software system');
+}
 const enforcesBoundaryTitleComposition = Boolean(arch.meta?.quality_profile);
 const componentSteps = new Map();
 for (const [index, conn] of asArray(arch.connections).entries()) {
@@ -154,7 +166,11 @@ function boundaryLabelWidth(label, fontSize) {
 const architectureLegendEntries = resolveLegend(
   arch.meta?.legend,
   LEGEND_CATALOG,
-  new Set([...components.values()].map((component) => component.type)),
+  new Set([...components.values()].map((component) => {
+    if (!isC4Context) return component.type;
+    if (component.c4_kind === 'person') return 'person';
+    return component.id === arch.meta.system_id ? 'in-scope-system' : 'external-system';
+  })),
 );
 
 // One source for connection label geometry: the rect the containment rule
@@ -586,7 +602,7 @@ function validateArchitecture() {
     const availableTextW = availableNodeTextWidth(c.width);
     for (const [field, value, minimum] of [
       ['Sublabel', c.sublabel, componentTextFit.sublabelMinimum],
-      ['Tag', c.tag, componentTextFit.tagMinimum],
+      ['Tag', componentTag(c), componentTextFit.tagMinimum],
     ]) {
       if (!value) continue;
       const minimumW = minimumNodeTextWidth(value, minimum);
@@ -1081,7 +1097,9 @@ function renderConnectionLabel(conn, index) {
 }
 
 function renderComponent(c) {
-  const fill = componentFill[c.type] || 'c-external';
+  const fill = isC4Context
+    ? (c.id === arch.meta.system_id ? 'c-backend' : 'c-external')
+    : componentFill[c.type] || 'c-external';
   const accent = componentText[c.type] || 't-muted';
   const cx = c.cx;
   const hasSub = c.sublabel != null && c.sublabel !== '';
@@ -1089,17 +1107,18 @@ function renderComponent(c) {
   const sub = hasSub
     ? `\n        <text data-detail="context" x="${cx}" y="${c.y + c.height / 2 + 14}" class="t-muted" font-size="${fittedNodeFontSize(c.sublabel, c.width, componentTextFit.sublabelPreferred, componentTextFit.sublabelMinimum)}" text-anchor="middle">${esc(c.sublabel)}</text>`
     : '';
-  const tag = c.tag
-    ? `\n        <text data-detail="fine" x="${cx}" y="${c.y + c.height - 8}" class="${accent}" font-size="${fittedNodeFontSize(c.tag, c.width, componentTextFit.tagPreferred, componentTextFit.tagMinimum)}" text-anchor="middle">${esc(c.tag)}</text>`
+  const tagText = componentTag(c);
+  const tag = tagText
+    ? `\n        <text${isC4Context ? ' data-c4-kind-label=""' : ' data-detail="fine"'} x="${cx}" y="${c.y + c.height - 8}" class="${accent}" font-size="${fittedNodeFontSize(tagText, c.width, componentTextFit.tagPreferred, componentTextFit.tagMinimum)}" text-anchor="middle">${esc(tagText)}</text>`
     : '';
   const brand = renderBrandMark(c, { x: c.x + c.width - 22, y: c.y + 6 });
   const labelFontSize = fittedNodeFontSize(c.label, brandLabelFitWidth(c, c.width), 11, 8);
-  const passport = { kind: c.type, sublabel: c.sublabel, tag: c.tag, context: componentContext(c), ...brandMetadataFor(c) };
-  return `        <g ${focusNodeAttrs(c.id, c.label, passport, arch.meta.locale)}>
+  const passport = { kind: c.c4_kind || c.type, sublabel: c.sublabel, tag: tagText, context: componentContext(c), ...brandMetadataFor(c) };
+  return `        <g ${focusNodeAttrs(c.id, c.label, passport, arch.meta.locale)}${c.c4_kind ? ` data-c4-kind="${esc(c.c4_kind)}"` : ''}>
           ${focusNodeTitle(c.label, passport)}
           <rect x="${c.x}" y="${c.y}" width="${c.width}" height="${c.height}" rx="8" class="c-mask"/>
           <rect x="${c.x}" y="${c.y}" width="${c.width}" height="${c.height}" rx="8" class="${fill}"${animateAttr(arch.meta, 'node', componentSteps.get(c.id))} stroke-width="1.5"/>
-          ${renderSemanticSigil(c.type, { icon: c.icon, x: c.x + 6, y: c.y + 6 })}${brand ? `\n          ${brand}` : ''}
+          ${renderSemanticSigil(c.type, { icon: c.icon ?? (isC4Context && c.c4_kind === 'person' ? 'person' : undefined), x: c.x + 6, y: c.y + 6 })}${brand ? `\n          ${brand}` : ''}
           <text data-node-label=""${hasSub ? ' data-detail-anchor=""' : ''} x="${cx}" y="${labelY}" class="t-primary" font-size="${labelFontSize}" font-weight="600" text-anchor="middle">${esc(c.label)}</text>${sub}${tag}
         </g>`;
 }
@@ -1126,10 +1145,12 @@ function renderLegend() {
       width: viewBox[0] - layout.margin * 2,
       minTitleY: contentBottom + 8,
       obstacles: relationshipObstacles,
-      unfit: arch.meta?.legend === undefined ? 'hide' : 'error',
+      unfit: isC4Context || arch.meta?.legend !== undefined ? 'error' : 'hide',
       diagramType: 'architecture',
     },
-    renderSwatch: (entry) => `<rect x="${entry.x}" y="${entry.baseline - 9}" width="16" height="10" rx="2.5" class="${componentFill[entry.kind] || 'c-external'}" stroke-width="1"/>`,
+    renderSwatch: (entry) => isC4Context && entry.kind === 'person'
+      ? `<g data-c4-legend-symbol="person"><circle cx="${entry.x + 8}" cy="${entry.baseline - 8}" r="2.5" class="c-external" stroke-width="1"/><rect x="${entry.x + 3}" y="${entry.baseline - 5}" width="10" height="6" rx="3" class="c-external" stroke-width="1"/></g>`
+      : `<rect x="${entry.x}" y="${entry.baseline - 9}" width="16" height="10" rx="2.5" class="${isC4Context ? (entry.kind === 'in-scope-system' ? 'c-backend' : 'c-external') : componentFill[entry.kind] || 'c-external'}" stroke-width="1"/>`,
   });
 }
 
