@@ -8729,7 +8729,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         setPassportValue(detail, node.getAttribute('data-node-sublabel'));
         setPassportValue(kind, viewerKindLabel(node.getAttribute('data-node-kind') || 'node'));
         setPassportValue(context, node.getAttribute('data-node-context'));
-        setPassportValue(tag, node.getAttribute('data-node-tag'));
+        setPassportValue(tag, [node.getAttribute('data-node-tag'), node.getAttribute('data-node-technology')].filter(Boolean).join(' · '));
         setPassportValue(document.getElementById('focus-brand'), node.getAttribute('data-node-brand'));
         semanticId.textContent = id;
         semanticId.hidden = false;

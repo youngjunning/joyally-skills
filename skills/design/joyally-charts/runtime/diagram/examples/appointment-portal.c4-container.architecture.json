@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Appointment Portal — Container Diagram",
+    "output": "appointment-portal-containers.html",
+    "architecture_view": "c4-container",
+    "system_id": "portal",
+    "quality_profile": "standard",
+    "viewBox": [1220, 560]
+  },
+  "components": [
+    {
+      "id": "customer",
+      "type": "external",
+      "c4_kind": "person",
+      "label": "Customer",
+      "sublabel": "Books and tracks appointments",
+      "pos": [40, 225],
+      "size": [190, 82]
+    },
+    {
+      "id": "web",
+      "type": "frontend",
+      "c4_kind": "container",
+      "c4_role": "application",
+      "label": "Appointment Web App",
+      "sublabel": "Lets customers manage bookings",
+      "technology": "React",
+      "pos": [390, 210],
+      "size": [210, 110]
+    },
+    {
+      "id": "database",
+      "type": "database",
+      "c4_kind": "container",
+      "c4_role": "data-store",
+      "label": "Booking Database",
+      "sublabel": "Stores appointments and status",
+      "technology": "PostgreSQL",
+      "pos": [820, 210],
+      "size": [210, 110]
+    }
+  ],
+  "boundaries": [
+    {
+      "id": "portal",
+      "kind": "software-system",
+      "label": "Appointment Portal",
+      "wraps": ["web", "database"]
+    }
+  ],
+  "connections": [
+    { "from": "customer", "to": "web", "label": "Books appointments" },
+    { "from": "web", "to": "database", "label": "Stores bookings", "technology": "SQL" }
+  ]
+}
