@@ -1,5 +1,7 @@
 # Joyally Design
 
+此目录是 `joyally-skills` 随包分发的旧版兼容副本。Joyally Design 的当前维护源及网格系统方法位于[独立仓库](https://github.com/youngjunning/joyally-design)；新安装与后续更新请使用该仓库。这里的文件仍保留以避免破坏既有相对引用和安装，不代表新仓库内容已同步回此目录。
+
 按产品任务选择设计与走查方法，按需使用语义 tokens、跨平台状态、主题资产、报告；主题和组件预设均不代替当前产品的品牌与既有设计。选择依据见[完整设计方法](references/fused-method.md)。
 
 它可独立使用，也可与 Joyally Writing 和 Joyally image 协作。联合任务只设一个整体主导 Skill：Joyally Design 负责视觉方向、构图、信息层级、版式、品牌、交互与设计验收；准确文稿由 Joyally Writing 负责，像素落成与图像技术验收由 Joyally image 负责。图像任务可由 Joyally image 主导整体交付，其中的设计阶段由 Joyally Design 主导。使用本 Skill 时，会对缺失的另两个技能给出一次可选安装建议。

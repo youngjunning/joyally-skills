@@ -15,7 +15,7 @@ npx skills add youngjunning/joyally-skills
 安装单个技能：
 
 ```bash
-npx skills add youngjunning/joyally-skills --skill joyally-design -g
+npx skills add youngjunning/joyally-design -g
 ```
 
 `skills` CLI 的 Agent 选择与目标位置以安装时显示的选项为准。安装第三方工具不代表本仓库提供其服务、账号或额度。
@@ -46,7 +46,7 @@ python3 scripts/link-skills.py --dest ~/.codex/skills
 | 生成图像、漫画或真实 3D 资产 | [Joyally image](skills/design/joyally-image/SKILL.md) |
 | 制作数据图表、架构图、流程图或交互图 | [Joyally Charts](skills/design/joyally-charts/SKILL.md) |
 | 自动留存关键操作截图、找回写作素材或制作脱敏演示 | [Joyally Spotlight](skills/design/joyally-spotlight/SKILL.md) |
-| 统一设计、制作 HTML 报告或 HTML PPT | [Joyally Design](skills/design/joyally-design/SKILL.md) |
+| 统一设计、制作 HTML 报告或 HTML PPT | [Joyally Design 独立仓库](https://github.com/youngjunning/joyally-design) |
 | 设计、实现或评审 Web、产品界面与实时交互动效 | [Joyally Motion](skills/design/joyally-motion/SKILL.md) |
 | 制作或整改视频，统筹脚本、美术、动画与音频，以短样和成片视听验收驱动交付 | [Joyally Video](skills/design/joyally-video/SKILL.md) |
 | 制作 Live2D 或 3D 口播主播，让角色随配音说话并输出可合成人物层 | [Joyally Avatar](skills/design/joyally-avatar/SKILL.md) |
@@ -66,6 +66,8 @@ Joyally Writing、Joyally Design 和 Joyally image 可分别独立完成写作�
 架构决策能力已从 joyally-arch 晋升为 [JoyStack joy-arch](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-arch)；本仓库不再分发旧入口。仓库名称 `joyally-skills` 保持不变。
 
 迁移安装：`npx skills add youngjunning/joystack --skill joy-arch -g`。已安装的旧 `joyally-arch` 需按原安装方式移除或替换；仓库内容迁移不会自动修改用户安装。
+
+Joyally Design 已在 [独立仓库](https://github.com/youngjunning/joyally-design)公开源码并纳入网格系统方法；后续更新以独立仓库为准。本仓库的 `skills/design/joyally-design/` 目前仍是随目录分发的旧版兼容副本，尚未删除，也不会自动更新已有用户安装。新安装使用 `npx skills add youngjunning/joyally-design -g`。
 
 ## 分类索引
 
@@ -87,7 +89,7 @@ Joyally Writing、Joyally Design 和 Joyally image 可分别独立完成写作�
 | [Joyally image](skills/design/joyally-image/SKILL.md) | 图像与漫画制作、真实 3D 建模、角色拓扑材质与骨骼脸部绑定、资产验收 |
 | [Joyally Charts](skills/design/joyally-charts/SKILL.md) | 数据图表与结构化图示的选型、制作、运行时和逐图验收 |
 | [Joyally Spotlight](skills/design/joyally-spotlight/SKILL.md) | 关键操作截图私有归档与检索；真实演示素材扫描、遮盖与成品复核 |
-| [Joyally Design](skills/design/joyally-design/SKILL.md) | 跨平台界面和 HTML 交付，主导视觉方向、构图、版式、交互与设计验收 |
+| [Joyally Design 旧版副本](skills/design/joyally-design/SKILL.md) | 兼容旧安装；当前维护源与网格系统方法见 [独立仓库](https://github.com/youngjunning/joyally-design) |
 | [Joyally Motion](skills/design/joyally-motion/SKILL.md) | Web 与产品界面动效、交互角色、实时 2D/3D 与物理效果的意图、选型、实现和验收 |
 | [Joyally Video](skills/design/joyally-video/SKILL.md) | 视频总流程：专项交接、组合短样确认、成片实际音轨与观看验收、可追溯交付 |
 | [Joyally Avatar](skills/design/joyally-avatar/SKILL.md) | Live2D 分层绑定与模型包检查、3D 角色接入、配音驱动的口型表情与手势，交付人物层及带声短样 |
