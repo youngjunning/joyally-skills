@@ -38,6 +38,7 @@ python3 scripts/link-skills.py --dest ~/.codex/skills
 | 你要解决的问题 | 从这里开始 |
 | --- | --- |
 | 判断产品方向、渐进推演系统边界或设计 AI Agent 方案 | [JoyStack joy-arch](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-arch) |
+| 拆解现有网站、App 或游戏，并边研究边实现、验证可玩的功能切片 | [joyally-craft](skills/engineering/joyally-craft/SKILL.md) |
 | 开发或评审 Agent 驱动的浏览器扩展，避免脚本写死业务流程 | [joyally-aice](skills/engineering/joyally-aice/SKILL.md) |
 | 先回答问题，再用证据判断结果、差距与责任闭环；按需保留汇报回执 | [joyally-answer](skills/engineering/joyally-answer/SKILL.md) |
 | 设计、实现、运行或治理测试与 AI/Agent evals，判断证据能否挡住真实回归 | [joy-test](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-test) |
@@ -76,6 +77,7 @@ Joyally Design 已在 [独立仓库](https://github.com/youngjunning/joyally-des
 | 技能 | 用途 |
 | --- | --- |
 | [JoyStack joy-arch](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-arch) | 渐进式业务产品判断、AI 架构与 Skill、Agent、数字员工交付 |
+| [joyally-craft](skills/engineering/joyally-craft/SKILL.md) | 编排 Craft Anything 与 REA，边拆解边独立实现并验证纵向切片 |
 | [joyally-aice](skills/engineering/joyally-aice/SKILL.md) | Agent 驱动浏览器扩展的 runtime、页面观察、业务 Skill 与受保护工具边界 |
 | [joyally-answer](skills/engineering/joyally-answer/SKILL.md) | 先判断用户问题与结果，再用证据、真实状态和责任闭环作答，按需保留蒸馏、技能与 Git 回执 |
 | [tauri-skills](skills/engineering/tauri-skills/SKILL.md) | Tauri 2 安全边界与 Node.js sidecar |
