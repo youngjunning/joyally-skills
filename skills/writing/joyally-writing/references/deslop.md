@@ -92,6 +92,10 @@ For prose that answers a reader's question, check the question's actual scope an
 
 Watch for a **caveat cascade**: the answer starts, then “原则上 / 但实际上 / 从某种意义上 / 也不能排除 / 最后补充一句” keeps reopening it without changing the conclusion. Remove each qualification that leaves the reader's decision unchanged. If a condition matters, state it once and keep its scope clear. Compare the opening and ending for a contradiction introduced by late hedging, such as saying a result is confirmed and later that it cannot be established. When the reader asks for one action or fact, finish after supplying it; an unrequested second answer or repeated closing disclaimer is a defect unless it prevents a consequential misunderstanding.
 
+For a product card or architecture diagram, name the user, the task and the benefit. For example, “Dispatchers compare open routes before assigning a driver” tells the reader more than a prototype name. Put a repository link or deployment caveat in a source note only if it changes a decision. Do not repeat it on every card.
+
+For a management presentation, delete a slide if it only repeats the table of contents, asks the audience to wait for the next slide, or restates the previous slide's conclusion. Put the work, evidence and proposed next step on the slides where they belong. A full page of enlarged prose is a layout failure: shorten the claim or use a comparison, task flow or timeline that carries more information. Do not assign named owners in a proposal when staffing is left to the audience to decide.
+
 **Bad case — 滥写限定条件.** A KR already specifies a controlled experiment for testing transfer and separately commits to releasing and rolling out the tool. The draft adds: “推广效果仍按另一项 KR 的口径验收，不以推广规模代替泛化证据。” Delete the added tail if it only restates another KR's ownership and a distinction the experiment already makes. End with the rollout commitment as written; keep an actual deadline such as “封版前完成”. If a condition changes whether the KR can be marked complete, state it once next to that deliverable. Do not invent an extra acceptance rule just to sound rigorous.
 
 ## Gate D — Rhythm and formatting
