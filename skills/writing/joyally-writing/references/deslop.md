@@ -133,6 +133,10 @@ Keep one useful metaphor or framing when it clarifies a mechanism. Remove or def
 
 ## Gate F — First-pass comprehension
 
+For an architecture label, read the row heading as a question and the card as its answer. Under “Which service owns this?”, name the service's job and its input or output. Under “Where does the user start?”, name the user and task. Remove audit commentary that answers a different question. Do not replace it with an unsupported claim that the service is live.
+
+**Synthetic before/after:** Under *Application services*, “Desktop prototype; seeing the screen does not prove that data is connected” gives no responsibility. If the design documents support it, write “Desktop client: lets dispatchers sort incoming requests and prepare the shift report.” If the missing feed changes what the reader can do, keep the precise limit once: “The preview uses sample requests.” To check the edit, cover the product name and read the remaining copy: could the reader identify its job, and is a consequential restriction still visible where it matters?
+
 Read difficult passages from left to right once. Mark the point where the reader must revise an earlier interpretation or keep an unresolved relationship in memory; repair that point before trimming words. Use context and the intended reader, not a banned-word list or a fixed sentence-length threshold.
 
 | Reading obstacle | Editorial action |
