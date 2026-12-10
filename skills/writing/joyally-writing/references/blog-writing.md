@@ -103,6 +103,7 @@ Human voice comes from observed scenes, decisions, friction, failed approaches, 
 - Treat copied code, screenshots, diagrams, quotations, and third-party prose according to their licenses and permissions. A link or attribution does not replace permission.
 - Remove private names, credentials, internal domains, account identifiers, unpublished metrics, and repository-only details from public prose unless explicitly approved.
 - Validate frontmatter, links, assets, code blocks, and the rendered artifact when the publication system provides checks.
+- For a Markdown source, run `python3 scripts/check_markdown_emphasis.py <article.md>` before acceptance. Keep sentence punctuation outside the closing strong delimiter: write `**结论**。下一句`, not `**结论。**下一句`. The latter can leave literal `**` visible when CommonMark applies delimiter-flanking rules. A clean source scan does not replace rendering the actual publication surface.
 - Apply [article-cover.md](article-cover.md): every persistent article needs one explicit cover, and explanatory diagrams remain inline figures rather than cover substitutes.
 
 ### Local Markdown asset gate
