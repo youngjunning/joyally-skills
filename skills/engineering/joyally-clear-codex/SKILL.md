@@ -1,0 +1,49 @@
+---
+name: joyally-clear-codex
+description: 审计并清理 Codex 的常驻上下文与本机配置，包括 AGENTS、memory、Skills、plugins、hooks、tool definitions 和长工具输出；用于排查 Token 浪费、精简 Codex、删除插件或将能力从插件还原为 Skill。默认只读，普通磁盘清理由 joyally-clear-mac 处理。
+metadata:
+  author: 杨俊宁
+  email: luozhu2021@gmail.com
+---
+
+# Joyally Clear Codex
+
+目标是在不破坏用户依赖能力的前提下，减少 Codex 每次请求的固定上下文和任务过程中的无效回传。不要把磁盘占用、缓存命中、短回复或停用标记直接当成 Token 已下降。
+
+## 先建立事实
+
+默认只读审计。优先运行随包脚本取得可比较快照。`SKILL_DIR` 代表当前 `SKILL.md` 所在目录，执行时替换为实际绝对路径：
+
+```bash
+SKILL_DIR="/absolute/path/to/joyally-clear-codex"
+python3 "$SKILL_DIR/scripts/audit_codex.py" --format text
+python3 "$SKILL_DIR/scripts/audit_codex.py" --session /path/to/current-rollout.jsonl --format json
+```
+
+脚本不输出凭据、配置原值或会话/工具正文。报告会包含插件、marketplace、feature 和禁用 Skill 的名称或布尔状态，以及文件体积、计数、usage、工具输出类型与序号；session 只显示文件名，不暴露绝对路径。分享报告前仍按目标受众复核这些元数据。
+
+把候选分成四类：每次请求常驻的指令和工具定义；按需加载的 Skill 正文与 memory 原文；仅占磁盘的缓存和备份；本轮工具结果、日志和重试形成的动态上下文。只有当前模型 usage 可称 Token，字符和字节只能作为体积代理。
+
+先按可控收益排序：常驻 AGENTS、memory summary、工具定义和 Skill 目录；过宽的工具输出与重复读取；真实重复的能力入口；最后才是纯磁盘缓存。清理前读取[清理与能力边界](references/cleanup-contract.md)中与候选对应的部分。
+
+## 保留能力边界
+
+- Plugin、Skill、hook、marketplace、cache 和当前会话已加载的工具是不同对象。停用或删除其中一个，不自动清理其余对象；也不能据此删除同名 Skill 的维护源。
+- 共享一个工具入口不证明能力重复。Browser、Chrome、Computer Use 与 unified-computer-use 必须按实际职责和当前版本 manifest/session 共同判断；用户仍需相关入口时保持可用。
+- `MEMORY.md`、Skill 正文和插件缓存很大，不表示整份进入模型。先核对当前会话实际注入片段，再决定缩短摘要、隐藏目录项或删除磁盘内容。
+- 用户级跨宿主 Skill 的安装与维护源分开处理。删除安装链接前解析来源；除非用户明确点名，本机 `mastra` 与 `joyally-*` 不作为批量精简目标。
+- 当前宿主或配置开关可能只在新会话生效。不能用旧会话仍存在或刚消失的工具定义证明新配置最终状态。
+
+## 执行获准清理
+
+用户只要求排查时不修改。用户明确要求删除、禁用、去插件化或按已列候选清理时，范围只覆盖对应对象；删除目录优先移到废纸篓或其他可恢复位置。
+
+修改前回读准确 section、符号链接、插件 manifest、hook state 与 cache 来源。使用宿主要求的文本编辑入口更新配置；随后解析配置文件，核对目标引用、安装入口和维护源。需要删除插件时，分别处理插件声明、仅供该插件使用的 marketplace、相关 hook state 与缓存；保留用户明确要求继续使用的同名全局 Skill。
+
+能力开关、AGENTS 精简、memory 路由化和 Skill 目录收敛的具体判断见[清理与能力边界](references/cleanup-contract.md)。不要为了得到更小的数字关闭仍需功能，也不要让清理脚本自动删除未知数据。
+
+## 回验
+
+至少验证：配置可解析；目标引用和 cache 的实际状态；保留的 Skill 仍可读取且链接有效；没有超出授权范围；需要新会话生效的变更在新会话回读工具/Skill 目录。若有可比 usage，再报告首次输入、缓存输入与窗口占用；否则只报告体积变化，不声称节省比例。
+
+分别说明配置已修改、当前会话状态、新会话待验证、磁盘对象是否可恢复。仓库源码、全局安装和运行中会话是三个交付面，不能互相替代。
