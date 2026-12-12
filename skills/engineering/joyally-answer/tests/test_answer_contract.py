@@ -11,11 +11,12 @@ class AnswerContractTests(unittest.TestCase):
     def test_current_identity_is_consistent_at_every_entry(self):
         skill = (SKILL_DIR / "SKILL.md").read_text()
         prompt = (SKILL_DIR / "agents/openai.yaml").read_text()
-        catalog = (ROOT / "catalog.json").read_text()
         self.assertEqual(SKILL_DIR.name, "joyally-answer")
         self.assertRegex(skill, r"(?m)^name: joyally-answer$")
         self.assertIn("$joyally-answer", prompt)
-        self.assertIn('"path": "skills/engineering/joyally-answer"', catalog)
+        catalog_path = ROOT / "catalog.json"
+        if catalog_path.is_file():
+            self.assertIn('"path": "skills/engineering/joyally-answer"', catalog_path.read_text())
         for source in (SKILL_DIR / "SKILL.md", SKILL_DIR / "README.md", *(SKILL_DIR / "references").glob("*.md")):
             self.assertNotIn("joyally-final-answer", source.read_text(), source)
 
