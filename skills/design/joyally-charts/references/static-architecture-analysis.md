@@ -1,6 +1,6 @@
 # Static architecture analysis
 
-Joyally's static architecture path reproduces three Archify-style capabilities without loading, importing, or bundling the Archify runtime. The static HTML/SVG remains independently runnable and exportable.
+Joyally's static architecture path adds pre-drawing guidance, drawing-time diagnostics, and graph analysis without loading, importing, or bundling the interactive runtime. The static HTML/SVG remains independently runnable and exportable.
 
 Set `CHARTS_SKILL_DIR` to the absolute directory containing the `joyally-charts` `SKILL.md`. Use absolute paths for models, diagrams, screenshots, and reports so the commands behave the same from a repository root, an article workspace, or a temporary export directory.
 
@@ -77,7 +77,7 @@ These are static reports, not interactive viewer state. Reachability means closu
 
 ## Acceptance
 
-- No Archify runtime, asset, viewer DOM, iframe, or script is present in the static source or export.
+- No interactive runtime, asset, viewer DOM, iframe, or script is present in the static source or export.
 - The semantic model and rendered annotations agree on stable IDs, endpoints, direction, labels, boundaries, and evidence.
 - Pre-drawing guidance distinguishes authored facts from inferred placement candidates.
 - Every layout diagnostic carries a stable code and an actionable but semantics-preserving repair.

@@ -17,7 +17,7 @@ Split semantics from atmosphere:
 3. Render every node, edge, arrow direction, label, legend, and status with deterministic HTML/CSS/SVG.
 4. Verify graph meaning separately from visual polish.
 
-For a static architecture diagram, use [static architecture analysis](static-architecture-analysis.md) as the semantic companion to this layout workflow. Run its `plan` mode before drawing, the combined architecture validator while iterating, and its route, reachability, cycle, hub, and delta queries after rendering. This adds Archify-style guidance and analysis without loading or depending on the Archify runtime; interactive diagrams continue to use the built-in Archify route described by this Skill.
+For a static architecture diagram, use [static architecture analysis](static-architecture-analysis.md) as the semantic companion to this layout workflow. Run its `plan` mode before drawing, the combined architecture validator while iterating, and its route, reachability, cycle, hub, and delta queries after rendering. This adds route-aware guidance and analysis while keeping the static renderer independent; interactive diagrams continue to use this Skill's separate built-in route.
 
 Never ask the image model to render a knowledge graph directly. It may invent nodes, reverse arrows, merge lifecycle states, or corrupt Chinese labels.
 

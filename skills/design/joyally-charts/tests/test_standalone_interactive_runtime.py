@@ -80,6 +80,7 @@ class StandaloneInteractiveRuntimeTest(unittest.TestCase):
             ROOT / "SKILL.md",
             ROOT / "references/interactive-diagram.md",
             ROOT / "references/knowledge-map.md",
+            ROOT / "references/static-architecture-analysis.md",
         ]
         for path in public_files:
             self.assertNotIn("Archify", path.read_text("utf-8"), path.as_posix())
