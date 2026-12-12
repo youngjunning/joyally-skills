@@ -32,6 +32,7 @@ python3 "$SKILL_DIR/scripts/audit_codex.py" --session /path/to/current-rollout.j
 
 ## 解释会话增长
 
+排查 Token 时先用 `audit_codex.py --session <rollout> --skip-tree-sizes --format text` 取紧凑报告。按下述[工具回传与缓存峰值](references/cleanup-contract.md#工具回传与缓存峰值)调整行为，再用可比任务复测。
 读取 session JSONL 时，先用逐次 `token_usage_record` 判断实际模型调用，再用 turn、compaction、工具调用和附件事件解释增长来源。Prompt cache 命中率、context window 利用率和 reasoning token 只在日志提供对应数字时报告；缺失字段保持不可用，不用 `0` 代替。
 
 精确相同的顶层工具调用、缓存命中率显著下降、轮询和重复附件只作为复核候选。Wrapper 源码中出现的嵌套工具名只能报告为词法引用，不能称为实际调用。它们可能来自必要重试、状态等待、条件分支或相同内容的合法复用，必须结合任务目标和结果判断后才能称为浪费。Subagent 只报告当前父 session 可见的创建、协作和活动事件；日志没有子 Agent 继承 prompt 体积时明确写不可用，不做估算。具体字段与判断见[清理与能力边界](references/cleanup-contract.md#会话生命周期与动态开销)。

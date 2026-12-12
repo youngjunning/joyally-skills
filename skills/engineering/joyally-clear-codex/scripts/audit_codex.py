@@ -230,6 +230,9 @@ def session_stats(
     turn_order: dict[str, int] = {}
     turn_states: dict[str, dict[str, Any]] = {}
     usage_timeline: list[dict[str, Any]] = []
+    uncached_peaks: list[dict[str, int]] = []
+    measured_calls = 0
+    measured_uncached_tokens = 0
     cache_ratio_drops: list[dict[str, Any]] = []
     previous_cache_ratio = None
     compactions: list[dict[str, Any]] = []
@@ -333,6 +336,18 @@ def session_stats(
                     ),
                 }
                 usage_timeline.append(timeline_item)
+                raw = payload.get("usage")
+                if isinstance(raw, dict):
+                    inputs, cached = raw.get("input_tokens"), raw.get("cached_input_tokens")
+                    if type(inputs) is int and type(cached) is int and 0 <= cached <= inputs:
+                        measured_calls += 1
+                        delta = inputs - cached
+                        measured_uncached_tokens += delta
+                        if delta:
+                            uncached_peaks.append({"turn": state["turn"], "call": state["model_calls"],
+                                                   "uncached_input_tokens": delta})
+                            uncached_peaks.sort(key=lambda p: p["uncached_input_tokens"], reverse=True)
+                            del uncached_peaks[3:]
                 if (
                     previous_cache_ratio is not None
                     and cache_hit_ratio is not None
@@ -539,6 +554,8 @@ def session_stats(
             for field in TOKEN_FIELDS
         }
 
+    large_outputs = [item["bytes"] for item in largest_tool_outputs if item["bytes"] > 16 * 1024]
+    peak_tokens = sum(item["uncached_input_tokens"] for item in uncached_peaks)
     turn_summaries = sorted(turn_states.values(), key=lambda state: state["turn"])
     duplicate_groups = sorted(
         (
@@ -585,6 +602,9 @@ def session_stats(
             "peak_utilization": ratio(peak_input_tokens, context_window),
         },
         "prompt_cache": {
+            "uncached_peaks": {"items": uncached_peaks, "measured_calls": measured_calls,
+                               "observed_uncached_tokens": measured_uncached_tokens if measured_calls else None,
+                               "share": ratio(peak_tokens, measured_uncached_tokens)},
             "input_tokens": last_thread_usage["input_tokens"],
             "cached_input_tokens": last_thread_usage["cached_input_tokens"],
             "uncached_input_tokens": max(
@@ -654,6 +674,8 @@ def session_stats(
             ),
         },
         "tool_outputs": {
+            "over_16kib": {"count": len(large_outputs), "bytes": sum(large_outputs),
+                           "byte_share": ratio(sum(large_outputs), tool_output_bytes)},
             "count": tool_output_count,
             "bytes": tool_output_bytes,
             "by_type": dict(sorted(tool_output_types.items())),
@@ -875,6 +897,16 @@ def format_text(report: dict[str, Any]) -> str:
         )
         if session["parse_errors"]:
             lines.append(f"session parse errors: {session['parse_errors']}")
+        large = session["tool_outputs"]["over_16kib"]
+        peaks = prompt_cache["uncached_peaks"]
+        lines.append(f"large outputs (>16 KiB): {large['count']} results, {large['bytes']} bytes, "
+                     f"byte share={large['byte_share']}")
+        positions = ", ".join(f"T{p['turn']}/C{p['call']}={p['uncached_input_tokens']}" for p in peaks["items"])
+        lines.append(f"uncached peaks: {positions or 'none'}, share={peaks['share']}, "
+                     f"observed uncached tokens={peaks['observed_uncached_tokens']}, "
+                     f"measured calls={peaks['measured_calls']}/{usage['model_calls']}")
+        if peaks["measured_calls"] < usage["model_calls"]:
+            lines.append("partial cache coverage: observed uncached tokens cover measured calls only")
     return "\n".join(lines)
 
 

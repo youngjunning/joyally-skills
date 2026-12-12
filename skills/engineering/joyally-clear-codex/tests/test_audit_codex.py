@@ -13,6 +13,35 @@ SPEC.loader.exec_module(AUDIT)
 
 
 class AuditCodexTests(unittest.TestCase):
+    def test_peaks_cover_full_log_and_large_outputs_use_serialized_bytes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            log = Path(tmp) / "session.jsonl"
+            calls = [{"input_tokens": n, "cached_input_tokens": 0} for n in (1, 8, 6, 4, 1)]
+            calls.append({"input_tokens": 99})
+            events = [{"type": "token_usage_record", "payload": {"usage": call}} for call in calls]
+            for length in (16382, 16383):
+                events.append({"type": "response_item", "payload": {
+                    "type": "custom_tool_call_output", "output": "a" * length}})
+            log.write_text("\n".join(map(json.dumps, events)))
+            stats = AUDIT.session_stats(log, detail_limit=1)
+            peaks = stats["prompt_cache"]["uncached_peaks"]
+            self.assertEqual([p["call"] for p in peaks["items"]], [2, 3, 4])
+            self.assertEqual((peaks["measured_calls"], peaks["observed_uncached_tokens"], peaks["share"]),
+                             (5, 20, 0.9))
+            self.assertEqual(stats["tool_outputs"]["over_16kib"],
+                             {"count": 1, "bytes": 16385, "byte_share": 0.5})
+            log.write_text(json.dumps(events[5]))
+            peaks = AUDIT.session_stats(log)["prompt_cache"]["uncached_peaks"]
+            self.assertIsNone(peaks["observed_uncached_tokens"])
+            self.assertIsNone(peaks["share"])
+            text = AUDIT.format_text(AUDIT.build_report(Path(tmp), Path(tmp), log))
+            self.assertIn("observed uncached tokens=None, measured calls=0/1", text)
+            log.write_text(json.dumps({"type": "token_usage_record", "payload": {
+                "usage": {"input_tokens": 40, "cached_input_tokens": 40}}}) + "\n" + log.read_text())
+            text = AUDIT.format_text(AUDIT.build_report(Path(tmp), Path(tmp), log))
+            self.assertIn("observed uncached tokens=0, measured calls=1/2", text)
+            self.assertIn("partial cache coverage", text)
+
     def test_default_disk_budget_and_deferred_tree_scans(self):
         with tempfile.TemporaryDirectory() as tmp:
             home = Path(tmp)
