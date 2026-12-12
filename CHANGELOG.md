@@ -2,6 +2,7 @@
 
 ## 2026-12-13
 
+2. 将 `joyally-clear-codex` 与 `joyally-clear-mac` 合并为 `joyally-clean`：统一盘点、授权、恢复与回验契约，保留 Codex 上下文/配置审计和 Mac 磁盘/缓存/卸载残留两条按需分支及原有脚本。
 1. 退役 `skills/design/joyally-design` 公开兼容副本；目录、安装入口、许可声明、CI 与仓内测试统一切换到独立维护源 `youngjunning/joyally-design`，Joyally Charts 独立持有并验证其运行时配色快照。
 
 ## 2026-12-12

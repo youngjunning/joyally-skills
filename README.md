@@ -42,7 +42,7 @@ python3 scripts/link-skills.py --dest ~/.codex/skills
 | 开发或评审 Agent 驱动的浏览器扩展，避免脚本写死业务流程 | [joyally-aice](skills/engineering/joyally-aice/SKILL.md) |
 | 审计网页加载、交互、长会话、内存或发布性能回归 | [joyally-web-perf](skills/engineering/joyally-web-perf/SKILL.md) |
 | 先回答问题，再用证据判断结果、差距与责任闭环；按需保留汇报回执 | [joyally-answer](skills/engineering/joyally-answer/SKILL.md) |
-| 清理 Codex，排查 Token 开销、配置、历史、缓存、备份与工作树 | [joyally-clear-codex](skills/engineering/joyally-clear-codex/SKILL.md) |
+| 清理 Codex 上下文与本地资产，或盘点 Mac 磁盘、缓存和应用残留 | [joyally-clean](skills/engineering/joyally-clean/SKILL.md) |
 | 设计、实现、运行或治理测试与 AI/Agent evals，判断证据能否挡住真实回归 | [joy-test](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-test) |
 | 判断 Git 改动是否应自动提交和推送，并安全收尾 | [JoyStack joy-git](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-git) |
 | 让独立 reviewer 自动复查、修正并复验实质代码改动 | [JoyStack joy-loop](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-loop) |
@@ -83,7 +83,7 @@ Joyally Design 只在[独立仓库](https://github.com/youngjunning/joyally-desi
 | [joyally-aice](skills/engineering/joyally-aice/SKILL.md) | Agent 驱动浏览器扩展的 runtime、页面观察、业务 Skill 与受保护工具边界 |
 | [joyally-web-perf](skills/engineering/joyally-web-perf/SKILL.md) | 可复现的 lab/field 性能审计、用户流 Trace、长会话内存分析、基线对比与预算门禁 |
 | [joyally-answer](skills/engineering/joyally-answer/SKILL.md) | 先判断用户问题与结果，再用证据、真实状态和责任闭环作答，按需保留蒸馏、技能与 Git 回执 |
-| [joyally-clear-codex](skills/engineering/joyally-clear-codex/SKILL.md) | Codex 常驻上下文、插件、memory、Skills、hooks 与工具输出的收益排序清理 |
+| [joyally-clean](skills/engineering/joyally-clean/SKILL.md) | Codex 常驻上下文与本地资产、Mac 磁盘缓存及应用残留的分支化盘点、授权清理和回验 |
 | [tauri-skills](skills/engineering/tauri-skills/SKILL.md) | Tauri 2 安全边界与 Node.js sidecar |
 | [joyally-macos](skills/engineering/joyally-macos/SKILL.md) | 原生 macOS、SwiftUI 与 Instruments 工作流（含许可改编） |
 
@@ -124,7 +124,7 @@ Joyally Design 只在[独立仓库](https://github.com/youngjunning/joyally-desi
 | [distill-me](https://github.com/youngjunning/distill-me) | 用零部署本地工作台整理材料与草稿，栏目可自由取舍 |
 | [distill-zisheng](https://github.com/youngjunning/distill-zisheng) | 独立维护硅基紫升与硅基俊宁的资料、项目方案、工作脉络与定向内容同步 |
 
-Joyally Design、Joyally Charts、Joyally Motion、Joyally Voice、Joyally Music、Joyally 主题制作、Joyally image、Joyally Writing、Joyally Fiction、Joyally Media、Joyally Answer Page 和 Joyally Clear Codex 的安装与调用标识分别为 `joyally-design`、`joyally-charts`、`joyally-motion`、`joyally-voice`、`joyally-music`、`joyally-theme`、`joyally-image`、`joyally-writing`、`joyally-fiction`、`joyally-media`、`joyally-answer-page` 和 `joyally-clear-codex`。机器可读目录见 [catalog.json](catalog.json)。
+Joyally Design、Joyally Charts、Joyally Motion、Joyally Voice、Joyally Music、Joyally 主题制作、Joyally image、Joyally Writing、Joyally Fiction、Joyally Media、Joyally Answer Page 和 Joyally Clean 的安装与调用标识分别为 `joyally-design`、`joyally-charts`、`joyally-motion`、`joyally-voice`、`joyally-music`、`joyally-theme`、`joyally-image`、`joyally-writing`、`joyally-fiction`、`joyally-media`、`joyally-answer-page` 和 `joyally-clean`。机器可读目录见 [catalog.json](catalog.json)。
 
 视频整片制作与质量整改的总入口为 `joyally-video`：按任务选择上述专项与当前可用的HyperFrames能力，先验证组合短样，再交付实际成片；单独配音、作曲或提取内容仍使用原专项。
 

@@ -1,6 +1,0 @@
-interface:
-  display_name: "Joyally Clear Codex"
-  short_description: "盘点 Codex 上下文、配置、会话历史和磁盘资产，按收益和授权清理"
-  default_prompt: "Use $joyally-clear-codex to audit my current Codex context overhead and apply only the cleanup I explicitly authorize."
-policy:
-  allow_implicit_invocation: true

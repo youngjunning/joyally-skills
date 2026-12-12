@@ -36,10 +36,10 @@
     "summary": "先回答用户问题，再按阿里巴巴公开价值观核对客户价值、证据、变化、基线与责任闭环"
   },
   {
-    "name": "joyally-clear-codex",
+    "name": "joyally-clean",
     "category": "engineering",
-    "path": "skills/engineering/joyally-clear-codex",
-    "summary": "审计 Codex 上下文、配置和运行开销，分层盘点本地资产并按授权清理、恢复与回验"
+    "path": "skills/engineering/joyally-clean",
+    "summary": "统一审计并清理 Codex 上下文、本地资产或 Mac 磁盘、缓存和应用残留，按授权恢复与回验"
   },
   {
     "name": "joyally-writing",
