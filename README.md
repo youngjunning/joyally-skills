@@ -70,7 +70,7 @@ Joyally Writing、Joyally Design 和 Joyally image 可分别独立完成写作�
 
 迁移安装：`npx skills add youngjunning/joystack --skill joy-arch -g`。已安装的旧 `joyally-arch` 需按原安装方式移除或替换；仓库内容迁移不会自动修改用户安装。
 
-Joyally Design 已在 [独立仓库](https://github.com/youngjunning/joyally-design)公开源码并纳入网格系统方法；后续更新以独立仓库为准。本仓库的 `skills/design/joyally-design/` 目前仍是随目录分发的旧版兼容副本，尚未删除，也不会自动更新已有用户安装。新安装使用 `npx skills add youngjunning/joyally-design -g`。
+Joyally Design 只在[独立仓库](https://github.com/youngjunning/joyally-design)维护和分发，本仓库不再保留兼容副本。已有的旧副本不会自动迁移；请按原安装方式移除或替换，并使用 `npx skills add youngjunning/joyally-design -g` 安装唯一维护源。
 
 ## 分类索引
 
@@ -94,7 +94,7 @@ Joyally Design 已在 [独立仓库](https://github.com/youngjunning/joyally-des
 | [Joyally image](skills/design/joyally-image/SKILL.md) | 图像与漫画制作、真实 3D 建模、角色拓扑材质与骨骼脸部绑定、资产验收 |
 | [Joyally Charts](skills/design/joyally-charts/SKILL.md) | 数据图表与结构化图示的选型、制作、运行时和逐图验收 |
 | [Joyally Spotlight](skills/design/joyally-spotlight/SKILL.md) | 关键操作截图私有归档与检索；真实演示素材扫描、遮盖与成品复核 |
-| [Joyally Design 旧版副本](skills/design/joyally-design/SKILL.md) | 兼容旧安装；当前维护源与网格系统方法见 [独立仓库](https://github.com/youngjunning/joyally-design) |
+| [Joyally Design](https://github.com/youngjunning/joyally-design) | 独立维护的统一设计、HTML 报告与 HTML PPT 能力 |
 | [Joyally Motion](skills/design/joyally-motion/SKILL.md) | Web 与产品界面动效、交互角色、实时 2D/3D 与物理效果的意图、选型、实现和验收 |
 | [Joyally Video](skills/design/joyally-video/SKILL.md) | 视频总流程：专项交接、组合短样确认、成片实际音轨与观看验收、可追溯交付 |
 | [Joyally Avatar](skills/design/joyally-avatar/SKILL.md) | Live2D 分层绑定与模型包检查、3D 角色接入、配音驱动的口型表情与手势，交付人物层及带声短样 |

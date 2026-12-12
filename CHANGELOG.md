@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-13
+
+1. 退役 `skills/design/joyally-design` 公开兼容副本；目录、安装入口、许可声明、CI 与仓内测试统一切换到独立维护源 `youngjunning/joyally-design`，Joyally Charts 独立持有并验证其运行时配色快照。
+
 ## 2026-12-12
 
 1. 将 `browser-performance-audit` 更名并全面升级为 `joyally-web-perf`：从绑定单一浏览器工具的页面检查扩展为工具无关的 field/lab、首载、用户流、长会话、内存回归和性能预算工作流；新增可比实验协议、只读浏览器探针、诊断与报告契约，以及重复运行统计和预算检查脚本。

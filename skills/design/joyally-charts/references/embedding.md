@@ -85,7 +85,7 @@ Markdown 文档直接使用原生 HTML 块，前后留空行。独立打开链�
 
 容器必须设置 `aspect-ratio` 或明确的最小高度、`max-width: 100%` 和窄屏纵向降级；不要用 `overflow: hidden` 掩盖查看器的溢出诊断。`sandbox`、`title` 和 `figcaption` 是默认可访问性边界，若需要导出或交互桥接，必须在具体报告中说明扩展权限。
 
-更新运行时时根据 `../runtime/diagram/UPSTREAM.json` 核对本地修改。图表配色由 `../../joyally-design/assets/joyally-design.tokens.json` 的 `diagram.light` / `diagram.dark` 管理；重新同步 viewer 后核对八组主题和打印映射，运行 `python3 ../../joyally-design/scripts/validate-diagram-theme.py`。这个校验是 Joyally Design 对 Joyally Charts 运行时的视觉契约检查，不代表运行时归属。
+更新运行时时根据 `../runtime/diagram/UPSTREAM.json` 核对本地修改。图表配色由随包快照 `../runtime/diagram/assets/joyally-diagram.tokens.json` 管理；重新同步 viewer 后运行 `python3 ../scripts/validate-diagram-theme.py` 和 `node ../scripts/joyally-diagram.mjs doctor`，核对八组主题、reader、打印和对比度映射。Joyally Design 可以提供新的视觉方向，但 Joyally Charts 独立拥有并验证其运行时配色快照。
 
 ## Joyally Design 视觉映射
 

@@ -36,8 +36,7 @@ The runtime no longer belongs to Joyally Design. Update callers as follows:
 
 | Deprecated call | Canonical call |
 | --- | --- |
-| `node <joyally-design>/scripts/design-engine.mjs diagram <args>` | `node <joyally-charts>/scripts/joyally-diagram.mjs <args>` |
-| `node <joyally-design>/scripts/joyally-diagram.mjs <args>` | `node <joyally-charts>/scripts/joyally-diagram.mjs <args>` |
+| Removed Joyally Design diagram commands | `node <joyally-charts>/scripts/joyally-diagram.mjs <args>` |
 | `node <joyally-image>/scripts/joyally-diagram.mjs <args>` | `node <joyally-charts>/scripts/joyally-diagram.mjs <args>` |
 
-Joyally Design and Joyally Image retain only deprecated forwarders for existing callers and do not bundle or discover a diagram runtime of their own. The forwarders require `joyally-charts` beside them and emit an actionable error when it is absent. A standalone Joyally Charts installation does not require either companion.
+Joyally Image retains a deprecated forwarder for existing callers and does not bundle or discover a diagram runtime of its own. The forwarder requires `joyally-charts` beside it and emits an actionable error when it is absent. Joyally Design no longer provides diagram commands or forwarders. A standalone Joyally Charts installation does not require either companion.

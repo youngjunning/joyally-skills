@@ -78,12 +78,6 @@
     "summary": "开发和评审 Agent 驱动的浏览器扩展，区分 runtime、页面观察、业务 Skill 与受保护工具边界"
   },
   {
-    "name": "joyally-design",
-    "category": "design",
-    "summary": "Joyally Design 旧版兼容副本；当前维护源与网格系统方法在独立仓库 youngjunning/joyally-design",
-    "path": "skills/design/joyally-design"
-  },
-  {
     "name": "joyally-motion",
     "category": "design",
     "summary": "Web 与产品界面动效、交互角色、实时 2D/3D 与物理效果的意图、选型、实现和验收",

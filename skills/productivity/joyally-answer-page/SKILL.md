@@ -14,7 +14,7 @@ Answer the question in chat, then provide a portable one-page HTML when the rela
 
 Make a page when the user requests one or when a complex explanation, multi-step process, comparison, or decision has a clear reader benefit from adjacent text, diagram, table, and evidence. For a short factual answer, a simple command, or a request for plain text, answer directly. Do not add a page to every final response.
 
-This Skill leads answer selection, factual structure, and the handoff. Use `joyally-design` for its [paper and static output mode](../../design/joyally-design/SKILL.md#纸面与静态成品) and [HTML report path](../../design/joyally-design/references/html-reports.md) to lay out, render, and visually check the page. If a diagram is central, use `joyally-image` for the diagram and its runtime. If the task is to write a standalone article or formal report, let the corresponding writing or report workflow lead; the answer page may be an explicitly requested companion artifact.
+This Skill leads answer selection, factual structure, and the handoff. Use the independently maintained [`joyally-design`](https://github.com/youngjunning/joyally-design) for its paper, static output, and HTML report paths to lay out, render, and visually check the page. If a diagram is central, use `joyally-charts` for the diagram and its runtime. If the task is to write a standalone article or formal report, let the corresponding writing or report workflow lead; the answer page may be an explicitly requested companion artifact.
 
 ## Build the answer
 
