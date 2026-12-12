@@ -47,7 +47,7 @@ python3 scripts/link-skills.py --dest ~/.codex/skills
 | 让独立 reviewer 自动复查、修正并复验实质代码改动 | [JoyStack joy-loop](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-loop) |
 | 生成图像、漫画或真实 3D 资产 | [Joyally image](skills/design/joyally-image/SKILL.md) |
 | 制作数据图表、架构图、流程图或交互图 | [Joyally Charts](skills/design/joyally-charts/SKILL.md) |
-| 自动留存关键操作截图、找回写作素材或制作脱敏演示 | [Joyally Spotlight](skills/design/joyally-spotlight/SKILL.md) |
+| 自动留存关键操作截图、找回写作素材或制作脱敏演示 | [JoyStack Spotlight](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-spotlight)（[旧名兼容入口](skills/design/joyally-spotlight/SKILL.md)） |
 | 统一设计、制作 HTML 报告或 HTML PPT | [Joyally Design 独立仓库](https://github.com/youngjunning/joyally-design) |
 | 设计、实现或评审 Web、产品界面与实时交互动效 | [Joyally Motion](skills/design/joyally-motion/SKILL.md) |
 | 制作或整改视频，统筹脚本、美术、动画与音频，以短样和成片视听验收驱动交付 | [Joyally Video](skills/design/joyally-video/SKILL.md) |
