@@ -1,0 +1,4 @@
+interface:
+  display_name: "Joyally Web Perf"
+  short_description: "可复现地诊断网页加载、交互、内存与性能回归"
+  default_prompt: "Use $joyally-web-perf to audit this web experience, identify evidence-backed bottlenecks, and define a comparable verification plan."

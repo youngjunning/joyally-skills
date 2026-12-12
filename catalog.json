@@ -66,10 +66,10 @@
     "summary": "AdSense 站点规划、建设与就绪审查"
   },
   {
-    "name": "browser-performance-audit",
+    "name": "joyally-web-perf",
     "category": "engineering",
-    "path": "skills/engineering/browser-performance-audit",
-    "summary": "浏览器加载、资源与长会话性能审查"
+    "path": "skills/engineering/joyally-web-perf",
+    "summary": "用可复现实验、真实用户指标、用户流 Trace 与性能预算诊断网页加载、交互、内存和回归"
   },
   {
     "name": "joyally-aice",
