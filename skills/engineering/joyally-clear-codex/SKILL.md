@@ -1,6 +1,6 @@
 ---
 name: joyally-clear-codex
-description: 审计并清理 Codex 的固定与动态上下文，包括 AGENTS、memory、Skills、plugins、hooks、tool definitions、prompt cache、compaction、重试、Subagent、附件和长工具输出；用于排查 Token 浪费、精简 Codex、删除插件或将能力从插件还原为 Skill。默认只读，普通磁盘清理由 joyally-clear-mac 处理。
+description: 清理 Codex / clear codex。审计 Token、配置、MCP、插件、Skill、hooks、memory 和会话开销；盘点历史、附件、生成物、日志、备份、临时文件、worktree、自动化与运行状态，按授权清理并回验。
 metadata:
   author: 杨俊宁
   email: luozhu2021@gmail.com
@@ -16,10 +16,13 @@ metadata:
 
 ```bash
 SKILL_DIR="/absolute/path/to/joyally-clear-codex"
-python3 "$SKILL_DIR/scripts/audit_codex.py" --format text
+python3 "$SKILL_DIR/scripts/audit_codex.py" --skip-tree-sizes --format text
+python3 "$SKILL_DIR/scripts/inventory_codex.py" --format text
 python3 "$SKILL_DIR/scripts/audit_codex.py" --session /path/to/current-rollout.jsonl --format json
 python3 "$SKILL_DIR/scripts/audit_codex.py" --session /path/to/current-rollout.jsonl --detail-limit 40 --format json
 ```
+
+“clear codex”“清理 Codex”默认运行配置/上下文审计和有界磁盘盘点。仅查 Token 或仅查磁盘时只走对应入口。两者均支持 `--codex-home`；磁盘盘点的 `--entry-limit` 默认 4000，分别限制根目录枚举和每类访问数。先按用户目标报告最有价值的几项，逐项说明证据、影响、拟操作和恢复条件。依据[资产清理手册](references/asset-cleanup.md)处理发现项与需要额外授权的位置。
 
 脚本不输出凭据、配置原值、session 文件名、turn/call/session ID、工具参数、会话正文、附件内容或工具结果正文。报告会包含插件、marketplace、feature 和禁用 Skill 的名称或布尔状态，以及逐轮 usage、prompt cache、compaction、工具定义来源、重复调用候选、Subagent、附件、工具输出的计数、体积与序号；session 只使用固定来源标签。动态明细默认每类最多返回 20 项，可用 `--detail-limit 1..200` 在有明确需要时调整，不能无界输出。分享报告前仍按目标受众复核这些元数据。
 
@@ -38,7 +41,7 @@ python3 "$SKILL_DIR/scripts/audit_codex.py" --session /path/to/current-rollout.j
 - Plugin、Skill、hook、marketplace、cache 和当前会话已加载的工具是不同对象。停用或删除其中一个，不自动清理其余对象；也不能据此删除同名 Skill 的维护源。
 - 共享一个工具入口不证明能力重复。Browser、Chrome、Computer Use 与 unified-computer-use 必须按实际职责和当前版本 manifest/session 共同判断；用户仍需相关入口时保持可用。
 - `MEMORY.md`、Skill 正文和插件缓存很大，不表示整份进入模型。先核对当前会话实际注入片段，再决定缩短摘要、隐藏目录项或删除磁盘内容。
-- 用户级跨宿主 Skill 的安装与维护源分开处理。删除安装链接前解析来源；除非用户明确点名，本机 `mastra` 与 `joyally-*` 不作为批量精简目标。
+- 用户级跨宿主 Skill 的安装与维护源分开处理。删除安装链接前解析来源；批量清理保留 `mastra`、全部 `joy-*` 和 `joyally-*`。只有用户明确点名并授权本次移除时才处理对应项。
 - 当前宿主或配置开关可能只在新会话生效。不能用旧会话仍存在或刚消失的工具定义证明新配置最终状态。
 
 ## 执行获准清理

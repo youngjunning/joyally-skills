@@ -13,6 +13,16 @@ SPEC.loader.exec_module(AUDIT)
 
 
 class AuditCodexTests(unittest.TestCase):
+    def test_default_disk_budget_and_deferred_tree_scans(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp)
+            for n in range(3):
+                (home / str(n)).touch()
+            self.assertTrue(AUDIT.tree_stats(home, limit=2)["partial"])
+            report = AUDIT.build_report(home, home, None, skip_tree_sizes=True)
+            self.assertIsNone(report["plugins"]["cache"])
+            self.assertIsNone(report["memory"]["tree"])
+
     def test_reports_config_skills_memory_and_session_without_config_values(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

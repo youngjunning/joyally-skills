@@ -43,20 +43,36 @@ TEXT_BLOCK_TYPES = {"input_text", "output_text", "text"}
 DEFAULT_DETAIL_LIMIT = 20
 
 
-def tree_stats(path: Path) -> dict[str, int]:
-    total = 0
-    files = 0
-    if not path.exists():
-        return {"bytes": 0, "files": 0}
-    for item in path.rglob("*"):
-        if item.is_symlink() or not item.is_file():
+def tree_stats(path: Path, limit: int = 4000) -> dict[str, Any]:
+    stats = {"bytes": 0, "files": 0, "partial": False}
+    pending = [path]
+    visited = 0
+    if path.is_symlink():
+        return {**stats, "partial": True}
+    while pending:
+        directory = pending.pop()
+        try:
+            entries = os.scandir(directory)
+        except FileNotFoundError:
+            stats["partial"] |= directory != path
+            continue
+        except OSError:
+            stats["partial"] = True
             continue
         try:
-            total += item.stat().st_size
-            files += 1
+            with entries:
+                for item in entries:
+                    if visited >= limit:
+                        return {**stats, "partial": True}
+                    visited += 1
+                    if item.is_dir(follow_symlinks=False):
+                        pending.append(Path(item.path))
+                    elif item.is_file(follow_symlinks=False):
+                        stats["files"] += 1
+                        stats["bytes"] += item.stat(follow_symlinks=False).st_size
         except OSError:
-            continue
-    return {"bytes": total, "files": files}
+            stats["partial"] = True
+    return stats
 
 
 def read_config(path: Path) -> dict[str, Any]:
@@ -675,6 +691,7 @@ def build_report(
     agents_home: Path,
     session: Path | None,
     detail_limit: int = DEFAULT_DETAIL_LIMIT,
+    skip_tree_sizes: bool = False,
 ) -> dict[str, Any]:
     config_path = codex_home / "config.toml"
     config = read_config(config_path)
@@ -694,6 +711,10 @@ def build_report(
 
     return {
         "config": {
+            "declared_tables": {
+                key: len(config[key]) if isinstance(config.get(key), dict) else 0
+                for key in ("mcp_servers", "apps", "profiles", "model_providers", "projects")
+            },
             "exists": config_path.is_file(),
             "bytes": config_path.stat().st_size if config_path.is_file() else 0,
             "features": {
@@ -709,7 +730,7 @@ def build_report(
             "browser_bundle": {
                 name: plugins.get(name, {}).get("enabled") for name in BROWSER_PLUGINS
             },
-            "cache": tree_stats(codex_home / "plugins" / "cache"),
+            "cache": None if skip_tree_sizes else tree_stats(codex_home / "plugins" / "cache"),
         },
         "hooks": {
             "trusted_states": len(hook_states),
@@ -729,7 +750,7 @@ def build_report(
                 if (memory_dir / "MEMORY.md").is_file()
                 else 0
             ),
-            "tree": tree_stats(memory_dir),
+            "tree": None if skip_tree_sizes else tree_stats(memory_dir),
         },
         "skills": {
             **skill_stats(agents_home / "skills"),
@@ -751,6 +772,7 @@ def format_text(report: dict[str, Any]) -> str:
     lines = [
         "Codex context audit (read-only)",
         f"config: {report['config']['bytes']} bytes",
+        f"declared config entries: {report['config']['declared_tables']}",
         f"plugins: {len(plugins['enabled'])} enabled, {len(plugins['disabled'])} disabled",
         f"browser bundle: {plugins['browser_bundle']}",
         (
@@ -765,6 +787,9 @@ def format_text(report: dict[str, Any]) -> str:
         ),
         f"hook states: {report['hooks']['trusted_states']}",
     ]
+    for label, stats in (("plugin cache", plugins["cache"]), ("memory tree", memory["tree"])):
+        if stats and stats["partial"]:
+            lines.append(f"{label}: partial size ({stats['bytes']} bytes observed)")
     if report["session"]:
         session = report["session"]
         first = session.get("first_usage") or {}
@@ -873,6 +898,7 @@ def parse_args() -> argparse.Namespace:
         default=Path(os.environ.get("AGENTS_HOME", "~/.agents")).expanduser(),
     )
     parser.add_argument("--session", type=Path)
+    parser.add_argument("--skip-tree-sizes", action="store_true", help="defer storage scans to inventory_codex.py")
     parser.add_argument(
         "--detail-limit",
         type=detail_limit,
@@ -890,6 +916,7 @@ def main() -> None:
         args.agents_home,
         args.session,
         args.detail_limit,
+        args.skip_tree_sizes,
     )
     if args.format == "json":
         print(json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True))
