@@ -115,13 +115,355 @@ enabled = false
             self.assertTrue(report["plugins"]["browser_bundle"]["computer-use@openai-bundled"])
             self.assertEqual(report["session"]["first_usage"]["input_tokens"], 100)
             self.assertEqual(report["session"]["last_usage"]["input_tokens"], 150)
-            self.assertEqual(report["session"]["file"], "session.jsonl")
+            self.assertEqual(report["session"]["usage"]["turns"], 1)
+            self.assertEqual(report["session"]["source"], "session-jsonl")
             self.assertEqual(report["session"]["tool_outputs"]["count"], 1)
             self.assertGreater(report["session"]["tool_outputs"]["bytes"], 0)
             self.assertEqual(report["session"]["tool_outputs"]["largest"][0]["ordinal"], 4)
             self.assertNotIn("secret-hash", json.dumps(report))
             self.assertNotIn("private tool body", json.dumps(report))
             self.assertNotIn(str(root), json.dumps(report))
+
+    def test_reports_timeline_cache_compaction_tools_subagents_and_attachments(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            codex_home = root / "codex"
+            agents_home = root / "agents"
+            codex_home.mkdir()
+            (agents_home / "skills").mkdir(parents=True)
+            session = root / "rollout-2026-12-12-private-session-id.jsonl"
+            rows = [
+                {
+                    "type": "session_meta",
+                    "payload": {"context_window": 200, "id": "private-session-id"},
+                },
+                {
+                    "type": "response_item",
+                    "payload": {
+                        "type": "additional_tools",
+                        "tools": [
+                            {
+                                "type": "namespace",
+                                "name": "functions",
+                                "description": "tools",
+                                "tools": [
+                                    {"name": "exec", "description": "run"},
+                                    {"name": "wait", "description": "wait"},
+                                ],
+                            },
+                            {
+                                "type": "namespace",
+                                "name": "mcp__demo",
+                                "description": "demo",
+                                "tools": [{"name": "search", "description": "search"}],
+                            },
+                        ],
+                    },
+                },
+                {
+                    "type": "turn_context",
+                    "payload": {
+                        "turn_id": "private-turn-1",
+                        "model": "test-model",
+                        "effort": "high",
+                    },
+                },
+                {
+                    "type": "response_item",
+                    "payload": {
+                        "type": "message",
+                        "role": "user",
+                        "content": [
+                            {"type": "input_text", "text": "private user text"},
+                            {"type": "input_image", "image_url": "private-image"},
+                            {"type": "input_image", "image_url": "private-image"},
+                        ],
+                    },
+                },
+                {
+                    "ordinal": 5,
+                    "type": "token_usage_record",
+                    "payload": {
+                        "turn_id": "private-turn-1",
+                        "model": "test-model",
+                        "usage": {
+                            "input_tokens": 100,
+                            "cached_input_tokens": 40,
+                            "output_tokens": 10,
+                            "reasoning_output_tokens": 3,
+                            "total_tokens": 110,
+                        },
+                        "turn_token_usage": {
+                            "input_tokens": 100,
+                            "cached_input_tokens": 40,
+                            "output_tokens": 10,
+                            "reasoning_output_tokens": 3,
+                            "total_tokens": 110,
+                        },
+                        "thread_token_usage": {
+                            "input_tokens": 100,
+                            "cached_input_tokens": 40,
+                            "output_tokens": 10,
+                            "reasoning_output_tokens": 3,
+                            "total_tokens": 110,
+                        },
+                    },
+                },
+                {
+                    "type": "response_item",
+                    "payload": {
+                        "type": "additional_tools",
+                        "tools": [
+                            {
+                                "type": "namespace",
+                                "name": "mcp__late",
+                                "description": "late tools",
+                                "tools": [
+                                    {"name": "late_search", "description": "search"}
+                                ],
+                            }
+                        ],
+                    },
+                },
+                {
+                    "type": "response_item",
+                    "payload": {
+                        "type": "function_call",
+                        "name": "late_search",
+                        "call_id": "private-call-late",
+                        "arguments": "private late query",
+                    },
+                },
+                {
+                    "type": "response_item",
+                    "payload": {
+                        "type": "function_call_output",
+                        "call_id": "private-call-late",
+                        "output": "private late result",
+                    },
+                },
+                {
+                    "type": "response_item",
+                    "payload": {
+                        "type": "function_call",
+                        "namespace": "collaboration",
+                        "name": "spawn_agent",
+                        "call_id": "private-call-1",
+                        "arguments": "private child prompt",
+                    },
+                },
+                {
+                    "type": "response_item",
+                    "payload": {
+                        "type": "function_call_output",
+                        "call_id": "private-call-1",
+                        "output": "private child result",
+                    },
+                },
+                {
+                    "type": "response_item",
+                    "payload": {
+                        "type": "custom_tool_call",
+                        "name": "exec",
+                        "call_id": "private-call-2",
+                        "input": "await tools.exec_command({cmd: 'private command'})",
+                    },
+                },
+                {
+                    "type": "response_item",
+                    "payload": {
+                        "type": "custom_tool_call_output",
+                        "call_id": "private-call-2",
+                        "output": [{"type": "text", "text": "private output one"}],
+                    },
+                },
+                {
+                    "type": "response_item",
+                    "payload": {
+                        "type": "custom_tool_call",
+                        "name": "exec",
+                        "call_id": "private-call-3",
+                        "input": "await tools.exec_command({cmd: 'private command'})",
+                    },
+                },
+                {
+                    "type": "response_item",
+                    "payload": {
+                        "type": "custom_tool_call_output",
+                        "call_id": "private-call-3",
+                        "output": [{"type": "text", "text": "private output two"}],
+                    },
+                },
+                {
+                    "type": "response_item",
+                    "payload": {
+                        "type": "function_call",
+                        "name": "wait",
+                        "call_id": "private-call-4",
+                        "arguments": "{}",
+                    },
+                },
+                {
+                    "type": "response_item",
+                    "payload": {
+                        "type": "function_call_output",
+                        "call_id": "private-call-4",
+                        "output": "private wait output",
+                    },
+                },
+                {
+                    "ordinal": 14,
+                    "type": "token_usage_record",
+                    "payload": {
+                        "turn_id": "private-turn-1",
+                        "model": "test-model",
+                        "usage": {
+                            "input_tokens": 180,
+                            "cached_input_tokens": 20,
+                            "output_tokens": 20,
+                            "reasoning_output_tokens": 5,
+                            "total_tokens": 200,
+                        },
+                        "turn_token_usage": {
+                            "input_tokens": 280,
+                            "cached_input_tokens": 60,
+                            "output_tokens": 30,
+                            "reasoning_output_tokens": 8,
+                            "total_tokens": 310,
+                        },
+                        "thread_token_usage": {
+                            "input_tokens": 280,
+                            "cached_input_tokens": 60,
+                            "output_tokens": 30,
+                            "reasoning_output_tokens": 8,
+                            "total_tokens": 310,
+                        },
+                    },
+                },
+                {
+                    "ordinal": 15,
+                    "type": "compacted",
+                    "payload": {
+                        "window_number": 2,
+                        "replacement_history": [{"private": "history"}],
+                        "replacement_history_metadata": [{"private": "metadata"}],
+                        "retained_context": {"private": "summary"},
+                        "latest_token_usage_record": {
+                            "payload": {"turn_id": "private-turn-1"}
+                        },
+                    },
+                },
+                {
+                    "type": "event_msg",
+                    "payload": {
+                        "type": "item_completed",
+                        "item": {"type": "SubAgentActivity"},
+                    },
+                },
+                {"type": "inter_agent_communication_metadata", "payload": {}},
+                {
+                    "type": "turn_context",
+                    "payload": {
+                        "turn_id": "private-turn-2",
+                        "model": "test-model",
+                        "effort": "low",
+                    },
+                },
+                {
+                    "ordinal": 19,
+                    "type": "token_usage_record",
+                    "payload": {
+                        "turn_id": "private-turn-2",
+                        "model": "test-model",
+                        "usage": {
+                            "input_tokens": 80,
+                            "cached_input_tokens": 64,
+                            "output_tokens": 7,
+                            "reasoning_output_tokens": 2,
+                            "total_tokens": 87,
+                        },
+                        "turn_token_usage": {
+                            "input_tokens": 80,
+                            "cached_input_tokens": 64,
+                            "output_tokens": 7,
+                            "reasoning_output_tokens": 2,
+                            "total_tokens": 87,
+                        },
+                        "thread_token_usage": {
+                            "input_tokens": 360,
+                            "cached_input_tokens": 124,
+                            "output_tokens": 37,
+                            "reasoning_output_tokens": 10,
+                            "total_tokens": 397,
+                        },
+                    },
+                },
+            ]
+            session.write_text("\n".join(json.dumps(row) for row in rows))
+
+            report = AUDIT.session_stats(session, detail_limit=1)
+            assert report is not None
+
+            self.assertEqual(report["usage"]["model_calls"], 3)
+            self.assertEqual(report["usage"]["turns"], 2)
+            self.assertEqual(report["usage"]["timeline"]["total"], 3)
+            self.assertEqual(report["usage"]["timeline"]["returned"], 1)
+            self.assertTrue(report["usage"]["timeline"]["truncated"])
+            self.assertEqual(report["turns"]["total"], 2)
+            self.assertEqual(report["turns"]["returned"], 1)
+            self.assertTrue(report["turns"]["truncated"])
+            self.assertEqual(report["usage"]["thread_totals"]["input_tokens"], 360)
+            self.assertEqual(report["usage"]["thread_totals"]["reasoning_output_tokens"], 10)
+            self.assertEqual(report["context"]["window_tokens"], 200)
+            self.assertEqual(report["context"]["peak_input_tokens"], 180)
+            self.assertEqual(report["context"]["peak_utilization"], 0.9)
+            self.assertEqual(report["prompt_cache"]["hit_ratio"], 0.3444)
+            self.assertEqual(
+                report["prompt_cache"]["material_hit_ratio_drops"]["total"], 1
+            )
+            self.assertEqual(report["compactions"]["count"], 1)
+            self.assertGreater(
+                report["compactions"]["totals"]["replacement_history_bytes"], 0
+            )
+            self.assertEqual(report["tool_definitions"]["sources"], 3)
+            self.assertEqual(report["tool_definitions"]["events"], 3)
+            self.assertEqual(report["tool_definitions"]["initial_events"], 2)
+            self.assertEqual(report["tool_definitions"]["late_events"], 1)
+            self.assertEqual(report["tool_definitions"]["tools"], 4)
+            self.assertEqual(report["tool_calls"]["top_level"], 5)
+            self.assertEqual(report["tool_calls"]["by_source"]["mcp__late"], 1)
+            self.assertEqual(
+                report["tool_calls"]["nested_references"]["by_tool"][
+                    "exec_command"
+                ],
+                2,
+            )
+            self.assertEqual(report["tool_calls"]["poll_calls"], 1)
+            self.assertEqual(report["tool_calls"]["poll_references"], 0)
+            self.assertEqual(report["tool_calls"]["exact_repeat_extra_calls"], 1)
+            self.assertEqual(
+                report["tool_calls"]["exact_repeat_candidates"]["total"], 1
+            )
+            self.assertEqual(report["subagents"]["spawn_calls"], 1)
+            self.assertEqual(report["subagents"]["activity_events"], 1)
+            self.assertEqual(report["subagents"]["communication_events"], 1)
+            self.assertFalse(report["subagents"]["inherited_context_bytes_available"])
+            self.assertEqual(report["attachments"]["count"], 2)
+            self.assertEqual(report["attachments"]["duplicate_blocks"], 1)
+            serialized = json.dumps(report)
+            for private_value in (
+                "private-session-id",
+                "private-turn-1",
+                "private-call-1",
+                "private child prompt",
+                "private command",
+                "private output one",
+                "private late query",
+                "private late result",
+                "private-image",
+                str(root),
+            ):
+                self.assertNotIn(private_value, serialized)
 
 
 if __name__ == "__main__":

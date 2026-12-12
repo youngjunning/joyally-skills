@@ -1,6 +1,6 @@
 ---
 name: joyally-clear-codex
-description: 审计并清理 Codex 的常驻上下文与本机配置，包括 AGENTS、memory、Skills、plugins、hooks、tool definitions 和长工具输出；用于排查 Token 浪费、精简 Codex、删除插件或将能力从插件还原为 Skill。默认只读，普通磁盘清理由 joyally-clear-mac 处理。
+description: 审计并清理 Codex 的固定与动态上下文，包括 AGENTS、memory、Skills、plugins、hooks、tool definitions、prompt cache、compaction、重试、Subagent、附件和长工具输出；用于排查 Token 浪费、精简 Codex、删除插件或将能力从插件还原为 Skill。默认只读，普通磁盘清理由 joyally-clear-mac 处理。
 metadata:
   author: 杨俊宁
   email: luozhu2021@gmail.com
@@ -18,13 +18,20 @@ metadata:
 SKILL_DIR="/absolute/path/to/joyally-clear-codex"
 python3 "$SKILL_DIR/scripts/audit_codex.py" --format text
 python3 "$SKILL_DIR/scripts/audit_codex.py" --session /path/to/current-rollout.jsonl --format json
+python3 "$SKILL_DIR/scripts/audit_codex.py" --session /path/to/current-rollout.jsonl --detail-limit 40 --format json
 ```
 
-脚本不输出凭据、配置原值或会话/工具正文。报告会包含插件、marketplace、feature 和禁用 Skill 的名称或布尔状态，以及文件体积、计数、usage、工具输出类型与序号；session 只显示文件名，不暴露绝对路径。分享报告前仍按目标受众复核这些元数据。
+脚本不输出凭据、配置原值、session 文件名、turn/call/session ID、工具参数、会话正文、附件内容或工具结果正文。报告会包含插件、marketplace、feature 和禁用 Skill 的名称或布尔状态，以及逐轮 usage、prompt cache、compaction、工具定义来源、重复调用候选、Subagent、附件、工具输出的计数、体积与序号；session 只使用固定来源标签。动态明细默认每类最多返回 20 项，可用 `--detail-limit 1..200` 在有明确需要时调整，不能无界输出。分享报告前仍按目标受众复核这些元数据。
 
 把候选分成四类：每次请求常驻的指令和工具定义；按需加载的 Skill 正文与 memory 原文；仅占磁盘的缓存和备份；本轮工具结果、日志和重试形成的动态上下文。只有当前模型 usage 可称 Token，字符和字节只能作为体积代理。
 
 先按可控收益排序：常驻 AGENTS、memory summary、工具定义和 Skill 目录；过宽的工具输出与重复读取；真实重复的能力入口；最后才是纯磁盘缓存。清理前读取[清理与能力边界](references/cleanup-contract.md)中与候选对应的部分。
+
+## 解释会话增长
+
+读取 session JSONL 时，先用逐次 `token_usage_record` 判断实际模型调用，再用 turn、compaction、工具调用和附件事件解释增长来源。Prompt cache 命中率、context window 利用率和 reasoning token 只在日志提供对应数字时报告；缺失字段保持不可用，不用 `0` 代替。
+
+精确相同的顶层工具调用、缓存命中率显著下降、轮询和重复附件只作为复核候选。Wrapper 源码中出现的嵌套工具名只能报告为词法引用，不能称为实际调用。它们可能来自必要重试、状态等待、条件分支或相同内容的合法复用，必须结合任务目标和结果判断后才能称为浪费。Subagent 只报告当前父 session 可见的创建、协作和活动事件；日志没有子 Agent 继承 prompt 体积时明确写不可用，不做估算。具体字段与判断见[清理与能力边界](references/cleanup-contract.md#会话生命周期与动态开销)。
 
 ## 保留能力边界
 
