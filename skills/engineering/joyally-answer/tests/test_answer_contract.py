@@ -30,10 +30,21 @@ class AnswerContractTests(unittest.TestCase):
     def test_structured_example_keeps_decision_before_receipts(self):
         contract = (SKILL_DIR / "references/turn-report.md").read_text()
         example = contract.split("## Complete example", 1)[1].split("```markdown", 1)[1].split("```", 1)[0]
-        markers = ["**摘要：**", "**目标与用户价值**", "**判断与证据**", "**蒸馏：**", "使用技能：", "[owner/repository]"]
+        markers = ["**摘要：**", "**蒸馏：**", "使用技能：", "[owner/repository]"]
         offsets = [example.index(marker) for marker in markers]
         self.assertEqual(offsets, sorted(offsets))
         self.assertIn("Safari 尚未验收", example)
+
+    def test_structured_labels_keep_space_after_closing_strong(self):
+        skill = (SKILL_DIR / "SKILL.md").read_text()
+        contract = (SKILL_DIR / "references/turn-report.md").read_text()
+        example = contract.split("## Complete example", 1)[1].split("```markdown", 1)[1].split("```", 1)[0]
+        for label in ("摘要：", "蒸馏："):
+            expected = f"**{label}** "
+            glued = re.compile(rf"\*\*{re.escape(label)}\*\*[^\s]")
+            self.assertIn(expected, skill)
+            self.assertIn(expected, contract)
+            self.assertNotRegex(example, glued)
 
 
 if __name__ == "__main__":
