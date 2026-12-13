@@ -72,6 +72,12 @@
     "summary": "用可复现实验、真实用户指标、用户流 Trace 与性能预算诊断网页加载、交互、内存和回归"
   },
   {
+    "name": "joyally-aliyun",
+    "category": "engineering",
+    "path": "skills/engineering/joyally-aliyun",
+    "summary": "用阿里云官方 Domain CLI 查询、变更与回验托管 DNS 解析记录"
+  },
+  {
     "name": "joyally-aice",
     "category": "engineering",
     "path": "skills/engineering/joyally-aice",

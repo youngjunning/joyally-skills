@@ -44,7 +44,13 @@ class WritingDistributionTests(unittest.TestCase):
         copied = self.dest / self.entry['name']
         shutil.copytree(self.source, copied)
         checkers = sorted((copied / 'scripts').glob('check_*.py'))
-        self.assertEqual(len(checkers), 4)
+        required = {
+            'check_book_copyright.py',
+            'check_book_publishing.py',
+            'check_book_similarity.py',
+            'check_wanfang_similarity.py',
+        }
+        self.assertTrue(required.issubset({checker.name for checker in checkers}))
         for checker in checkers:
             with self.subTest(checker=checker.name):
                 result = subprocess.run([sys.executable, str(checker), '--help'],
