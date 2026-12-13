@@ -110,10 +110,20 @@ enabled = false
                                 "text": (
                                     "## Memory\nheader\n"
                                     "========= MEMORY_SUMMARY ENDS =========\n"
-                                    "<skills_instructions>skill</skills_instructions>"
+                                    "<skills_instructions>skill</skills_instructions>\n"
+                                    "# AGENTS.md instructions for repo\n"
+                                    "<INSTRUCTIONS>private rule</INSTRUCTIONS>"
                                 )
                             }
                         ],
+                    },
+                },
+                {
+                    "type": "response_item",
+                    "payload": {
+                        "type": "message",
+                        "role": "developer",
+                        "content": [{"text": "# AGENTS.md instructions for truncated\nprivate tail"}],
                     },
                 },
                 {
@@ -156,11 +166,21 @@ enabled = false
             self.assertEqual(report["session"]["last_usage"]["input_tokens"], 150)
             self.assertEqual(report["session"]["usage"]["turns"], 1)
             self.assertEqual(report["session"]["source"], "session-jsonl")
+            self.assertEqual(
+                report["session"]["agents_prompt_bytes"],
+                len((
+                    "# AGENTS.md instructions for repo\n"
+                    "<INSTRUCTIONS>private rule</INSTRUCTIONS>"
+                ).encode("utf-8")),
+            )
+            self.assertGreater(report["session"]["initial_message_bytes_by_role"]["developer"], 0)
             self.assertEqual(report["session"]["tool_outputs"]["count"], 1)
             self.assertGreater(report["session"]["tool_outputs"]["bytes"], 0)
             self.assertEqual(report["session"]["tool_outputs"]["largest"][0]["ordinal"], 4)
             self.assertNotIn("secret-hash", json.dumps(report))
             self.assertNotIn("private tool body", json.dumps(report))
+            self.assertNotIn("private rule", json.dumps(report))
+            self.assertNotIn("private tail", json.dumps(report))
             self.assertNotIn(str(root), json.dumps(report))
 
     def test_reports_timeline_cache_compaction_tools_subagents_and_attachments(self):

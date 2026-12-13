@@ -23,6 +23,12 @@
 
 相同目标、模型、设置、缓存状态和质量门槛下才比较 usage。没有匹配 tokenizer 或接口分项时，不把 UTF-8 字节换算成精确 Token。
 
+## 纯固定开销
+
+用户只问常驻 Token 时，先审计一个新会话首轮调用。`audit_codex.py --session` 的 `first_usage` 是模型 Token；`initial_message_bytes_by_role`、`agents_prompt_bytes`、`memory_prompt_bytes`、`skills_prompt_bytes` 和初始工具 schema 只是来源体积代理，类别可能因宿主包装而重叠，不能相加推算 Token。先标出能改的文件与宿主提供的部分；后者不通过删除本地缓存处理。
+
+对每项候选记录现行触发场景、消费者、迁移目的地和失效风险。常驻 AGENTS 精简为每次都必要的规则与按需入口，低频执行细节移入相应 reference；memory summary 保留稳定索引与查询线索，registry 留在原位；Skill 只缩短经确认冗余的发现元数据，不牺牲路由。写后读回文件和配置，再用新会话验证实际注入与自然触发。没有新会话时只报告已改的字节代理与待验证状态。
+
 ## 会话生命周期与动态开销
 
 逐次 usage 时间线按 turn 内模型调用排序，只暴露序号与 Token 字段。Thread totals 以日志最后一条权威累计值为准；日志未提供累计值时才求和逐次 usage。Prompt cache 命中率是 `cached_input_tokens / input_tokens`，命中率下降只标记复核点，不证明前缀配置有问题。Context window 只有明确数值时才计算峰值利用率；只有 window ID 时保持未知。

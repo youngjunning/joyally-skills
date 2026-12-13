@@ -12,7 +12,7 @@ metadata:
 
 ## 选择分支
 
-- 用户说“clear codex”“清理 Codex”、排查 Token、上下文、配置、MCP、插件、Skill、hooks、memory、会话、worktree 或 Codex 本地资产时，进入 **Codex 分支**。
+- 用户说“clear codex”“清理 Codex”、额度不够、节省 Token，或排查上下文、配置、MCP、插件、Skill、hooks、memory、会话、worktree、Codex 本地资产时，进入 **Codex 分支**。
 - 用户说“clear mac”“清理电脑”“腾空间”、清理缓存、下载、开发工具产物或某个 App 的卸载残留时，进入 **Mac 分支**。
 - 用户同时要求两者时分别建立清单、授权和回验，不用一个总数字混报。目标仍不清楚时先只读盘点，不猜删除范围。
 
@@ -22,18 +22,18 @@ metadata:
 
 目标是在不破坏用户依赖能力的前提下，减少 Codex 每次请求的固定上下文、任务中的无效回传和不必要的本地资产。不要把磁盘占用、缓存命中、短回复或停用标记直接当成 Token 已下降。
 
-优先运行随包脚本取得可比较快照；`SKILL_DIR` 替换为本 Skill 的实际目录：
+额度不足时先读[额度与 Token 诊断](references/token-budget.md)：核对当前窗口、模型与 reasoning 设置，再用本机 usage 定位可控开销。只优化固定注入时按[纯固定开销](references/cleanup-contract.md#纯固定开销)核对首轮输入和新会话效果。
+
+按目标运行随包脚本；`SKILL_DIR` 替换为本 Skill 的实际目录。额度或常驻 Token 任务先用当前 session 的有界文本报告：
 
 ```bash
 SKILL_DIR="/absolute/path/to/joyally-clean"
-python3 "$SKILL_DIR/scripts/audit_codex.py" --skip-tree-sizes --format text
-python3 "$SKILL_DIR/scripts/inventory_codex.py" --format text
-python3 "$SKILL_DIR/scripts/audit_codex.py" --session /path/to/current-rollout.jsonl --format json
+python3 "$SKILL_DIR/scripts/audit_codex.py" --skip-tree-sizes --session /path/to/current-rollout.jsonl --format text
 ```
 
-只查 Token 时提供 `--session`；只查磁盘时运行 `inventory_codex.py`。动态明细保持有界，不输出凭据、配置原值、会话正文、附件内容、工具参数或工具结果正文。先区分常驻指令与工具定义、按需 Skill 与 memory、纯磁盘缓存、以及本轮日志和重试形成的动态上下文；只有模型 usage 可称 Token，字符和字节只是体积代理。
+只查磁盘时运行 `inventory_codex.py --format text`；没有 session 时运行不带 `--session` 的审计取得配置与安装快照；需要定向字段时再用 `--format json` 并在工具侧筛选。动态明细保持有界，不输出凭据、配置原值、会话正文、附件内容、工具参数或工具结果正文。先区分常驻指令与工具定义、按需 Skill 与 memory、纯磁盘缓存、以及本轮日志和重试形成的动态上下文；只有模型 usage 可称 Token，字符和字节只是体积代理。
 
-按收益优先处理常驻 AGENTS、memory summary、工具定义和 Skill 发现范围，再处理过宽工具输出、重复读取与真实重复入口，最后处理纯磁盘缓存。涉及本地资产时读[资产清理手册](references/asset-cleanup.md)，解释会话增长和能力边界时读[清理契约](references/cleanup-contract.md)。用户点名精简 `config.toml` 时读[配置精简](references/config-simplification.md)。
+按本轮 usage 和首轮注入证据排序；先查能控制的 AGENTS、memory summary、Skill 元数据和重复入口，再查过宽工具输出、重复读取与无效轮询。工具 schema 只在确认对应能力无消费者时调整；磁盘缓存另算。涉及本地资产时读[资产清理手册](references/asset-cleanup.md)，解释会话增长和能力边界时读[清理契约](references/cleanup-contract.md)。用户点名精简 `config.toml` 时读[配置精简](references/config-simplification.md)。
 
 修改前回读准确 section、软链、插件 manifest、hook state 和 cache 来源；配置修改前保留当前文件备份。Plugin、Skill、hook、marketplace、cache 和当前会话已经加载的工具是不同对象，停用或删除一个不自动处理其他对象。用户级批量 Skill 清理保留 `mastra`、全部 `joy-*` 和 `joyally-*`，除非用户明确点名并授权本次移除。
 

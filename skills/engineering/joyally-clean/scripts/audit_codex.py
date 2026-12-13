@@ -205,8 +205,10 @@ def session_stats(
     context_window = None
     initial_tools_chars = 0
     initial_message_chars: dict[str, int] = {}
+    initial_message_bytes: dict[str, int] = {}
     memory_prompt_bytes = 0
     skills_prompt_bytes = 0
+    agents_prompt_bytes = 0
     before_first_usage = True
     parse_errors = 0
 
@@ -537,6 +539,10 @@ def session_stats(
                     initial_message_chars[role] = (
                         initial_message_chars.get(role, 0) + len(text)
                     )
+                    initial_message_bytes[role] = (
+                        initial_message_bytes.get(role, 0)
+                        + len(text.encode("utf-8"))
+                    )
                     memory_prompt_bytes += section_size(
                         text,
                         "## Memory",
@@ -547,6 +553,13 @@ def session_stats(
                         "<skills_instructions>",
                         "</skills_instructions>",
                     )
+                    agents_start = text.find("# AGENTS.md instructions for")
+                    if agents_start >= 0 and text.find("</INSTRUCTIONS>", agents_start) >= 0:
+                        agents_prompt_bytes += section_size(
+                            text,
+                            "# AGENTS.md instructions for",
+                            "</INSTRUCTIONS>",
+                        )
 
     if last_thread_usage is None:
         last_thread_usage = {
@@ -630,8 +643,10 @@ def session_stats(
         },
         "initial_tools_serialized_chars": initial_tools_chars,
         "initial_message_chars_by_role": initial_message_chars,
+        "initial_message_bytes_by_role": initial_message_bytes,
         "memory_prompt_bytes": memory_prompt_bytes,
         "skills_prompt_bytes": skills_prompt_bytes,
+        "agents_prompt_bytes": agents_prompt_bytes,
         "tool_definitions": {
             "sources": len(tool_definition_sources),
             "events": sum(
@@ -861,7 +876,8 @@ def format_text(report: dict[str, Any]) -> str:
                     "session prompt proxies: "
                     f"tools={session['initial_tools_serialized_chars']} chars, "
                     f"memory={session['memory_prompt_bytes']} bytes, "
-                    f"skills={session['skills_prompt_bytes']} bytes"
+                    f"skills={session['skills_prompt_bytes']} bytes, "
+                    f"AGENTS={session['agents_prompt_bytes']} bytes"
                 ),
                 (
                     "session tool definitions: "
