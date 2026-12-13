@@ -24,7 +24,7 @@ Choose one primary shape and the requested operation: new draft, continuation, b
 | --- | --- | --- |
 | Article | Blog, ATA, tutorial, opinion, product or project introduction, or other standalone published prose | [blog-writing](references/blog-writing.md), [publication-value](references/publication-value.md), [article-cover](references/article-cover.md) |
 | Book | Multi-chapter manuscript, handbook, ebook, or cross-chapter revision | [book-writing](references/book-writing.md); for a picture book use [picture-book](references/picture-book.md) instead of chapter machinery |
-| Spoken | Video or audio script, speech, or narration | [spoken-script](references/spoken-script.md) |
+| Spoken | Video or audio script, speech, narration, or a battle analysis for first-time listeners | [spoken-script](references/spoken-script.md) |
 | Business reporting | Weekly or monthly reports, performance presentations, and performance review conversations | Apply [Business outcomes first](#business-outcomes-first); for weekly or monthly reports also read [weekly-meeting-report](references/weekly-meeting-report.md) or [monthly-report](references/monthly-report.md) as appropriate |
 | Other prose | Proposal, product copy, title, tagline, or bounded editorial pass | Shared workflow below; load only relevant branches below |
 
