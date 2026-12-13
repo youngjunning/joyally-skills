@@ -1,0 +1,6 @@
+interface:
+  display_name: "Joyally Answer"
+  short_description: "Evidence-led answers and honest delivery judgments"
+  default_prompt: "Use $joyally-answer before replying. Answer the latest question first, judge the result against the user's goal, show decisive evidence and real delivery state, then close required work. Choose report layout and receipts only after the judgment is clear."
+policy:
+  allow_implicit_invocation: true

@@ -23,11 +23,9 @@ For covers and structured diagrams, reserve a perimeter zone and composite this 
 
 For a genuine pose, costume or expression edit, route through `image-edit.md`, attach the identity reference, describe only the requested change and inspect the face, hair, costume and sword before acceptance.
 
-## Structured diagrams
+## Diagram backdrop
 
-Use the model only for a subdued, text-free atmospheric background. Render all titles, nodes, labels, arrows, badges and legends deterministically with HTML/CSS/SVG. Keep the locked protagonist outside the semantic graph's protected content area.
-
-The final diagram must still pass the architecture validator and full-resolution raster review. Reject low-contrast copy, text over the face or sword, clipped energy effects, ambiguous edge direction and decorative marks that resemble connectors.
+When `joyally-charts` requests this style, produce only a subdued, text-free atmospheric background and keep the locked protagonist outside the reserved semantic area. Joyally Charts places and validates all titles, nodes, labels, arrows, badges and legends.
 
 ## Cover composition
 

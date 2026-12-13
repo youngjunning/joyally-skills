@@ -8,6 +8,8 @@ metadata:
 
 # Joyally Spotlight
 
+Compatibility entry for [JoyStack Spotlight](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-spotlight). When the host discovers `joy-spotlight`, hand off once and use that module. For an older installation, use the local instructions below only if the bundled local privacy pipeline is present. Otherwise report the missing pipeline before capturing. New development belongs in JoyStack.
+
 Turn an actual product flow into a screenshot or recording that lets a viewer understand what the product does. The result can stand alone or be used in any presentation, document, page, or message. Interface implementation belongs to the product's design and engineering workflow; prose belongs to the writing workflow.
 
 ## Choose the deliverable

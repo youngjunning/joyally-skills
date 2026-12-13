@@ -1,15 +1,27 @@
 [
   {
-    "name": "joyally-arch",
+    "name": "joyally-avatar",
+    "category": "design",
+    "path": "skills/design/joyally-avatar",
+    "summary": "Live2D 与 3D 口播主播：分层绑定、模型包检查、配音驱动、透明人物层及声画验收"
+  },
+  {
+    "name": "joyally-craft",
     "category": "engineering",
-    "path": "skills/engineering/joyally-arch",
-    "summary": "渐进式业务产品判断、AI 架构与 Skill、Agent、数字员工交付"
+    "path": "skills/engineering/joyally-craft",
+    "summary": "编排 Craft Anything 与 REA，边拆解现有产品、边独立实现并验证可工作的切片"
   },
   {
     "name": "joyally-image",
     "category": "design",
     "path": "skills/design/joyally-image",
-    "summary": "栅格图像的像素生成与编辑、漫画制作、身份连续性与图像技术验收"
+    "summary": "图像与漫画制作、真实 3D 建模、角色拓扑材质与骨骼脸部绑定、资产验收"
+  },
+  {
+    "name": "joyally-charts",
+    "category": "design",
+    "path": "skills/design/joyally-charts",
+    "summary": "数据图表与结构化图示的选型、制作、运行时和逐图验收"
   },
   {
     "name": "joyally-spotlight",
@@ -18,39 +30,21 @@
     "summary": "自动归档真实界面操作的关键截图，按任务检索；演示素材先脱敏复核再分享"
   },
   {
-    "name": "joyally-report",
+    "name": "joyally-answer",
     "category": "engineering",
-    "path": "skills/engineering/joyally-report",
-    "summary": "默认用于工作进度、测试、排障、评审和交付回复，无需点名，按事情大小调整篇幅"
+    "path": "skills/engineering/joyally-answer",
+    "summary": "先回答用户问题，再按阿里巴巴公开价值观核对客户价值、证据、变化、基线与责任闭环"
   },
   {
-    "name": "joyally-test",
+    "name": "joyally-clean",
     "category": "engineering",
-    "path": "skills/engineering/joyally-test",
-    "summary": "TDD、Web/API 与目标环境测试、AI/Agent evals、失败诊断和测试质量治理"
+    "path": "skills/engineering/joyally-clean",
+    "summary": "统一审计并清理 Codex 上下文、本地资产或 Mac 磁盘、缓存和应用残留，按授权恢复与回验"
   },
   {
-    "name": "joyally-loop",
-    "category": "engineering",
-    "path": "skills/engineering/joyally-loop",
-    "summary": "在实质行为改动后自动用独立 reviewer 做有限轮次复查、修正与复验"
-  },
-  {
-    "name": "joyally-send",
-    "category": "engineering",
-    "path": "skills/engineering/joyally-send",
-    "summary": "让 Codex 自动完成工程实现、直接证明、独立复查与既有授权内的交付"
-  },
-  {
-    "name": "joyally-stop",
-    "category": "engineering",
-    "path": "skills/engineering/joyally-stop",
-    "summary": "完成工程实现、验证与复查，但停在 Git 和外部交付之前"
-  },
-  {
-    "name": "joyally-writting",
+    "name": "joyally-writing",
     "category": "writing",
-    "path": "skills/writing/joyally-writting",
+    "path": "skills/writing/joyally-writing",
     "summary": "文章、书稿与绘本写作，主导读者、事实、论证、叙事与准确文案"
   },
   {
@@ -72,33 +66,21 @@
     "summary": "AdSense 站点规划、建设与就绪审查"
   },
   {
-    "name": "browser-performance-audit",
+    "name": "joyally-web-perf",
     "category": "engineering",
-    "path": "skills/engineering/browser-performance-audit",
-    "summary": "浏览器加载、资源与长会话性能审查"
+    "path": "skills/engineering/joyally-web-perf",
+    "summary": "用可复现实验、真实用户指标、用户流 Trace 与性能预算诊断网页加载、交互、内存和回归"
   },
   {
-    "name": "joyally-browser-extension-dev",
+    "name": "joyally-aice",
     "category": "engineering",
-    "path": "skills/engineering/joyally-browser-extension-dev",
+    "path": "skills/engineering/joyally-aice",
     "summary": "开发和评审 Agent 驱动的浏览器扩展，区分 runtime、页面观察、业务 Skill 与受保护工具边界"
-  },
-  {
-    "name": "distill-me",
-    "category": "productivity",
-    "summary": "用零部署本地工作台整理材料与草稿，栏目可自由取舍",
-    "path": "skills/productivity/distill-me"
-  },
-  {
-    "name": "joyally-design",
-    "category": "design",
-    "summary": "跨平台界面、HTML 交付、可探索图表与图像设计，主导视觉方向、构图、版式、交互与设计验收",
-    "path": "skills/design/joyally-design"
   },
   {
     "name": "joyally-motion",
     "category": "design",
-    "summary": "产品动效、网页动画、代码视频、2D/3D 与物理效果的意图、选型、实现和验收",
+    "summary": "Web 与产品界面动效、交互角色、实时 2D/3D 与物理效果的意图、选型、实现和验收",
     "path": "skills/design/joyally-motion"
   },
   {
@@ -114,10 +96,16 @@
     "path": "skills/design/joyally-music"
   },
   {
-    "name": "joyally-theme-creation",
+    "name": "joyally-video",
+    "category": "design",
+    "summary": "统筹视频脚本、美术、动画、人声、配乐与合成，以短样确认和成片视听验收驱动交付",
+    "path": "skills/design/joyally-video"
+  },
+  {
+    "name": "joyally-theme",
     "category": "design",
     "summary": "从参考素材制作有结构差异的主题，完成语义 token、自有组件与同内容验收",
-    "path": "skills/design/joyally-theme-creation"
+    "path": "skills/design/joyally-theme"
   },
   {
     "name": "joyally-macos",
@@ -130,5 +118,11 @@
     "category": "productivity",
     "path": "skills/productivity/joyally-media",
     "summary": "从 B 站、微信等视频链接或本地音视频提取字幕、时间线、关键画面和带证据边界的结构化内容"
+  },
+  {
+    "name": "joyally-answer-page",
+    "category": "productivity",
+    "path": "skills/productivity/joyally-answer-page",
+    "summary": "把复杂解释、比较或决策整理成可回看的一页 HTML 回答，复用 Joyally Design 静态成品模式"
   }
 ]

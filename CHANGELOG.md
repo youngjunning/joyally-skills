@@ -1,7 +1,40 @@
 # Changelog
 
+## 2026-12-13
+
+2. 将 `joyally-clear-codex` 与 `joyally-clear-mac` 合并为 `joyally-clean`：统一盘点、授权、恢复与回验契约，保留 Codex 上下文/配置审计和 Mac 磁盘/缓存/卸载残留两条按需分支及原有脚本。
+1. 退役 `skills/design/joyally-design` 公开兼容副本；目录、安装入口、许可声明、CI 与仓内测试统一切换到独立维护源 `youngjunning/joyally-design`，Joyally Charts 独立持有并验证其运行时配色快照。
+
+## 2026-12-12
+
+1. 将 `browser-performance-audit` 更名并全面升级为 `joyally-web-perf`：从绑定单一浏览器工具的页面检查扩展为工具无关的 field/lab、首载、用户流、长会话、内存回归和性能预算工作流；新增可比实验协议、只读浏览器探针、诊断与报告契约，以及重复运行统计和预算检查脚本。
+
+## 2026-12-05
+
+1. 新增 `joyally-craft`：编排 Craft Anything 的可见流程与对照、REA 的定向制品证据，以及现有项目中的独立实现和测试；按可验收纵向切片边拆解边开发，区分观察、推断、原创设计与真实运行验收，不要求先完成整包拆解，也不把研究记录凑作开发轮次。
+
+## 2026-11-29
+
+1. 将 `joyally-report` 重新设计并更名为 `joyally-answer`：先回答用户问题，再按客户价值、坦诚、变化、可比基线和责任闭环判断结果；汇报格式与蒸馏、技能、Git 回执保留为最后的呈现层。新增真实纠错场景的手工演练，并同步目录和调用元数据。
+
+## 2026-11-27
+
+1. 新增 `joyally-answer-page`：选择适合一页 HTML 的复杂回答，先组织结论和来源，再复用 Joyally Design 的静态成品模式制作、验证与交付；记录 `answer-me-with-html` 的启发来源，不复制其 CLI 或模板。
+
+## 2026-11-24
+
+1. 新增 `joyally-video` 视频制作总流程：按范围协调脚本、美术、动画、人声、音乐及HyperFrames，以组合短样和目标播放器视听验收推进全片；保留观众否决、静音／局部修改边界、实际导出音轨诊断、输出规格与素材精度区分，并分开记录代码、渲染、观看质量、归档与平台发布。不把安装或静态校验当视频质量改善证据。
+
+## 2026-11-23
+
+2. `joyally-writing` 新增证据化中文文风审查：区分观测、语义判断与编辑决策，检查概念别名和冗余铺垫，并按相同口径复查保留项与修改结果。参考 Lieflat 的研究方法与反证记录，但不复制 CC BY-NC 上游的代码、提示词、规则包或素材；保留既有授权改写、信息保真和首遍理解门禁。
+1. 将 `joyally-writting` 更名为 `joyally-writing`，同步目录、调用标识、UI 元数据、协作引用、公开索引与 CI 测试入口。基于老王《AI味到底是什么？》及其引用的英语研究，在 deslop 中加入首遍理解检查：语义搭配、长依赖、名词堆叠、关系提示与过度压缩；保留有效技术表达、事实限定及原声线，不将词数或 AI 检测分数当验收标准。
+
 ## 2026-11-22
 
+14. 将 `joyally-loop` 晋升并迁移为独立 [JoyStack `joy-loop`](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-loop)：有限轮次、finding ledger 与停止条件归 Loop，评审、修正、验证和 Git 交付分别复用 `joy-review`、`joy-build`、`joy-verify` 与 `joy-git`；本仓库移除重复实体、目录项与许可副本。
+13. 将 `distill-me` 迁至独立仓库维护并保留原目录 Git 历史；本仓库移除重复实体和目录项，改为链接 [youngjunning/distill-me](https://github.com/youngjunning/distill-me)。
+12. 删除 `joyally-send` 与 `joyally-stop`：两者原本服务显式触发的 PR 合并与停在合并前工作流；移除 PR 语义后分别与全局执行约定和 JoyStack `joy-git` 重复。保留职责独立的 `joyally-loop` 代码复查闭环。
 11. 重整 `joyally-loop`、`joyally-send` 与 `joyally-stop`：从 PR 和分支编排改为 Codex 可自动选择的工程完成闭环；分别负责独立复查修正、既有授权内完成交付，以及完成本地验证后停在 Git 与外部交付之前。保留 t3dotgg/tstack 的 MIT 来源与署名。
 10. `joyally-report` 的收尾技能清单改为逐项附带本轮具体作用，避免只罗列技能名而无法判断各技能实际贡献。
 9. 将 `distill-zisheng` 迁至独立仓库维护；本仓库保留外部入口，不再重复发布本地副本。
