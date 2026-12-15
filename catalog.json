@@ -1,5 +1,11 @@
 [
   {
+    "name": "joyally-aliyun-pg",
+    "category": "engineering",
+    "path": "skills/engineering/joyally-aliyun-pg",
+    "summary": "阿里云 RDS PostgreSQL、DMS 变更、Prisma 建模和应用会话验收"
+  },
+  {
     "name": "joyally-avatar",
     "category": "design",
     "path": "skills/design/joyally-avatar",
