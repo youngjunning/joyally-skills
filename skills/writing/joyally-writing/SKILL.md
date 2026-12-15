@@ -56,6 +56,8 @@ If impact has not been measured, report the strongest verified milestone and wha
 5. **Edit.** Check accuracy, logic or story continuity, structure, voice, and first-pass comprehension. Then read only the text the audience will receive. Remove a sentence if deleting it loses no distinct fact, judgment, turn, emotion, or action; combine repeated jobs at the stronger occurrence. A target length is filled by supported material and pacing, not repeated setup or summary.
 6. **Accept.** Compare the result with the assignment and source. Check placeholders, unsupported claims, accidental instructions, local links and images, and relevant project content checks. Run only the route-specific publication or artifact gates that apply. Generated, checked, published, and audience-accepted are separate states.
 
+**防 ChatGPT 叠甲**  Write the supported statement or action first, then ask what the reader would do differently because of each qualification. Delete preventive explanations that do not change interpretation, a decision, or a material risk. State an essential qualification once beside the affected claim. For an interface link, use a plain action label such as “查看发布原文”. Put version details where readers compare versions.
+
 For Chinese nonfiction, use pronouns when they carry accountable experience, a clear viewpoint, reader direction, or disambiguation; otherwise name the actor or omit the recoverable subject. Keep a natural spoken register in dialogue, scripts, quotations, and UI copy. Do not mechanically remove English subjects. Use headings, tables, and emphasis only where they improve reading.
 
 ## Delivery
