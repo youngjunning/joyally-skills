@@ -3,7 +3,7 @@
     "name": "joyally-aliyun-pg",
     "category": "engineering",
     "path": "skills/engineering/joyally-aliyun-pg",
-    "summary": "阿里云 RDS PostgreSQL、DMS 变更、Prisma 建模和应用会话验收"
+    "summary": "JoyStack joy-pg 的旧名兼容入口；PostgreSQL 与阿里云 RDS/DMS 指南在 JoyStack 维护"
   },
   {
     "name": "joyally-avatar",
