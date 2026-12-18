@@ -13,6 +13,7 @@ class CleanContractTests(unittest.TestCase):
         self.assertIn("$joyally-clean", prompt)
         self.assertIn("## Codex 分支", skill)
         self.assertIn("## Mac 分支", skill)
+        self.assertIn("references/hyperframes-artifacts.md", skill.split("## Mac 分支", 1)[1])
         self.assertNotIn("name: joyally-clear-codex", skill)
         self.assertNotIn("name: joyally-clear-mac", skill)
 
@@ -28,6 +29,7 @@ class CleanContractTests(unittest.TestCase):
             "references/cache-and-downloads.md",
             "references/uninstalled-apps.md",
             "references/retired-directories.md",
+            "references/hyperframes-artifacts.md",
         )
         for relative in required:
             self.assertTrue((ROOT / relative).is_file(), relative)

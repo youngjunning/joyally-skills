@@ -1,6 +1,6 @@
 ---
 name: joyally-clean
-description: 清理 Codex 或 Mac。用于审计和精简 Codex 的 Token、配置、插件、Skill、hooks、memory、会话与本地资产，也用于盘点 Mac 磁盘、缓存、下载、卸载残留和废弃目录；只清理已核实且获准的对象，并回验配置、链接和可用空间。
+description: 清理 Codex 或 Mac。用于审计和精简 Codex 的 Token、配置、插件、Skill、hooks、memory、会话与本地资产，也用于盘点 Mac 磁盘、缓存、下载、卸载残留、废弃目录及 HyperFrames 视频中间产物；只清理已核实且获准的对象，并回验配置、链接和可用空间。
 metadata:
   author: 杨俊宁
   email: luozhu2021@gmail.com
@@ -46,6 +46,8 @@ python3 "$SKILL_DIR/scripts/audit_codex.py" --session /path/to/current-rollout.j
 整机清理固定执行[卸载残留检查](references/uninstalled-apps.md)。用户指定某个 App 时只处理该 App，分别识别独占残留、共享项和用户数据。可使用 `scripts/find_app_residue.py` 辅助定位，但脚本发现不等于删除授权。
 
 清理废弃目录时按[废弃目录清理](references/retired-directories.md)核对目录归属、维护清单、迁移证据、活跃消费者及目录内部数据；整机清理将此项纳入已定位的大目录检查。Skill 仓库可运行 `scripts/inventory_skill_residue.py --repo <仓库路径>` 进行只读登记核对。未登记、空目录、长时间未修改或占用较大都只是线索；有唯一文件或历史数据则先核对并保全，再处理已确认废弃的目录。
+
+整机盘点发现 HyperFrames 历史视频工作区，或用户指定清理视频中间产物时，按[HyperFrames 中间产物清理](references/hyperframes-artifacts.md)核对交付成片、原始素材、当前工程及渲染成果，识别已完成任务的可清理帧序列、缓存、临时渲染与试听预览。清理前后验证成片文件摘要和媒体信息，原始输入缺失时保全仅存的源帧及源音频。
 
 优先使用应用原生清理命令。按文件操作时保存本批准确清单，删除前复核规范路径、软链、设备与 inode、大小、修改时间和占用；对象变化或检查受阻就跳过。已核实且可重建的缓存或明确卸载残留可按清理请求处理；项目文件、唯一成品、同步资料、凭据、活跃任务和废纸篓仍需对应授权。
 
