@@ -43,7 +43,7 @@ python3 scripts/link-skills.py --dest ~/.codex/skills
 | 审计网页加载、交互、长会话、内存或发布性能回归 | [joyally-web-perf](skills/engineering/joyally-web-perf/SKILL.md) |
 | PostgreSQL / Prisma 建模、迁移验收、阿里云 RDS 与 DMS 平台专项 | [JoyStack joy-pg](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-pg) |
 | 先回答问题，再用证据判断结果、差距与责任闭环；按需保留汇报回执 | [joyally-answer](skills/engineering/joyally-answer/SKILL.md) |
-| 清理 Codex 上下文与本地资产，或盘点 Mac 磁盘、缓存和应用残留 | [joyally-clean](skills/engineering/joyally-clean/SKILL.md) |
+| 清理 Codex 上下文与本地资产，或盘点 Mac 磁盘、缓存、应用残留与废弃目录 | [joyally-clean](skills/engineering/joyally-clean/SKILL.md) |
 | 设计、实现、运行或治理测试与 AI/Agent evals，判断证据能否挡住真实回归 | [joy-test](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-test) |
 | 判断 Git 改动是否应自动提交和推送，并安全收尾 | [JoyStack joy-git](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-git) |
 | 让独立 reviewer 自动复查、修正并复验实质代码改动 | [JoyStack joy-loop](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-loop) |
@@ -86,7 +86,7 @@ Joyally Design 只在[独立仓库](https://github.com/youngjunning/joyally-desi
 | [joyally-web-perf](skills/engineering/joyally-web-perf/SKILL.md) | 可复现的 lab/field 性能审计、用户流 Trace、长会话内存分析、基线对比与预算门禁 |
 | [joyally-aliyun](skills/engineering/joyally-aliyun/SKILL.md) | 阿里云官方 Domain CLI 的身份核对、DNS 记录预览、写入与回验 |
 | [joyally-answer](skills/engineering/joyally-answer/SKILL.md) | 先判断用户问题与结果，再用证据、真实状态和责任闭环作答，按需保留蒸馏、技能与 Git 回执 |
-| [joyally-clean](skills/engineering/joyally-clean/SKILL.md) | Codex 常驻上下文与本地资产、Mac 磁盘缓存及应用残留的分支化盘点、授权清理和回验 |
+| [joyally-clean](skills/engineering/joyally-clean/SKILL.md) | Codex 常驻上下文与本地资产、Mac 磁盘缓存、应用残留及废弃目录的分支化盘点、授权清理和回验 |
 | [tauri-skills](skills/engineering/tauri-skills/SKILL.md) | Tauri 2 安全边界与 Node.js sidecar |
 | [joyally-macos](skills/engineering/joyally-macos/SKILL.md) | 原生 macOS、SwiftUI 与 Instruments 工作流（含许可改编） |
 

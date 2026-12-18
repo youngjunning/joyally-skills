@@ -21,11 +21,13 @@ class CleanContractTests(unittest.TestCase):
             "scripts/audit_codex.py",
             "scripts/inventory_codex.py",
             "scripts/find_app_residue.py",
+            "scripts/inventory_skill_residue.py",
             "references/asset-cleanup.md",
             "references/cleanup-contract.md",
             "references/config-simplification.md",
             "references/cache-and-downloads.md",
             "references/uninstalled-apps.md",
+            "references/retired-directories.md",
         )
         for relative in required:
             self.assertTrue((ROOT / relative).is_file(), relative)
