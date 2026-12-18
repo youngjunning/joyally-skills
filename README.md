@@ -41,7 +41,7 @@ python3 scripts/link-skills.py --dest ~/.codex/skills
 | 拆解现有网站、App 或游戏，并边研究边实现、验证可玩的功能切片 | [joyally-craft](skills/engineering/joyally-craft/SKILL.md) |
 | 开发或评审 Agent 驱动的浏览器扩展，避免脚本写死业务流程 | [joyally-aice](skills/engineering/joyally-aice/SKILL.md) |
 | 审计网页加载、交互、长会话、内存或发布性能回归 | [joyally-web-perf](skills/engineering/joyally-web-perf/SKILL.md) |
-| PostgreSQL / Prisma 建模、迁移验收、阿里云 RDS 与 DMS 平台专项 | [JoyStack joy-pg](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-pg)（[旧名兼容入口](skills/engineering/joyally-aliyun-pg/SKILL.md)） |
+| PostgreSQL / Prisma 建模、迁移验收、阿里云 RDS 与 DMS 平台专项 | [JoyStack joy-pg](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-pg) |
 | 先回答问题，再用证据判断结果、差距与责任闭环；按需保留汇报回执 | [joyally-answer](skills/engineering/joyally-answer/SKILL.md) |
 | 清理 Codex 上下文与本地资产，或盘点 Mac 磁盘、缓存和应用残留 | [joyally-clean](skills/engineering/joyally-clean/SKILL.md) |
 | 设计、实现、运行或治理测试与 AI/Agent evals，判断证据能否挡住真实回归 | [joy-test](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-test) |
@@ -83,7 +83,6 @@ Joyally Design 只在[独立仓库](https://github.com/youngjunning/joyally-desi
 | [joyally-craft](skills/engineering/joyally-craft/SKILL.md) | 编排 Craft Anything 与 REA，边拆解边独立实现并验证纵向切片 |
 | [joyally-aice](skills/engineering/joyally-aice/SKILL.md) | Agent 驱动浏览器扩展的 runtime、页面观察、业务 Skill 与受保护工具边界 |
 | [joyally-web-perf](skills/engineering/joyally-web-perf/SKILL.md) | 可复现的 lab/field 性能审计、用户流 Trace、长会话内存分析、基线对比与预算门禁 |
-| [joyally-aliyun-pg](skills/engineering/joyally-aliyun-pg/SKILL.md) | JoyStack joy-pg 的旧名兼容入口，阿里云 RDS/DMS 专项随新模块维护 |
 | [joyally-answer](skills/engineering/joyally-answer/SKILL.md) | 先判断用户问题与结果，再用证据、真实状态和责任闭环作答，按需保留蒸馏、技能与 Git 回执 |
 | [joyally-clean](skills/engineering/joyally-clean/SKILL.md) | Codex 常驻上下文与本地资产、Mac 磁盘缓存及应用残留的分支化盘点、授权清理和回验 |
 | [tauri-skills](skills/engineering/tauri-skills/SKILL.md) | Tauri 2 安全边界与 Node.js sidecar |
