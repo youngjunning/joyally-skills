@@ -76,6 +76,9 @@ the schema version already selected for that renderer:
 `mode` is `auto` (the default), `all`, or `hidden`. `auto` includes only kinds
 present in typed IR; `all` includes the renderer's full stable catalog;
 `hidden` removes the complete legend and takes precedence over entry overrides.
+The `c4-system-context` and `c4-container` architecture views require their generated type legends:
+`hidden` and custom kind entries are rejected, and a legend that cannot fit
+fails with a layout diagnostic even when `meta.legend` is omitted.
 Architecture documents that omit an explicit `viewBox` size that automatic
 viewBox from the same measured resolved legend footprint used for final SVG
 layout. Across all renderers, legacy documents that omit `meta.legend` use a
@@ -221,11 +224,39 @@ exports carry no repository evidence.
 
 ## Visual quality and engineering truth
 
-`meta.quality_profile` and `meta.engineering_profile` answer different
-questions. `quality_profile` is available in all five modes and controls how
-strictly Archify judges composition. `engineering_profile` is an optional
-Architecture-only semantic contract; omitting it preserves the ordinary v1
-behavior.
+`meta.quality_profile`, `meta.architecture_view`, and
+`meta.engineering_profile` answer different questions. `quality_profile`
+controls composition. `architecture_view` is an optional Architecture-only
+viewpoint contract; the supported values are `c4-system-context` and
+`c4-container`.
+`engineering_profile` is an optional Architecture-only deployment contract.
+Omitting either semantic contract preserves ordinary v1 behavior.
+
+For `c4-system-context`, set `meta.system_id` to one in-scope
+`software-system` component. Every component needs `c4_kind` (`person` or
+`software-system`) and a nonempty `sublabel` description. Other components
+must have a direct relationship with the in-scope system; all relationships
+need a directional `label`. The visible C4 type uses the card's tag position
+and remains visible at the viewer's map level. The person legend uses a
+distinct symbol from the software-system rectangles. Authored `tag`, nested
+boundaries, and the deployment engineering profile are rejected in this view.
+This is a bounded system-context check. See the
+[architecture viewpoint guide](../../../references/architecture-viewpoints.md)
+and [example](../examples/appointment-portal.c4-context.architecture.json).
+
+For `c4-container`, `meta.system_id` identifies the one `software-system`
+boundary; its `wraps` list contains every in-scope container and no outside
+element. Every component needs a `c4_kind` and a short `sublabel`. A container
+also needs `c4_role` (`application` or `data-store`), nonempty `technology`,
+and a card height of at least 100px. Use `type: "database"` for data stores
+and a non-database visual type for applications. Outside people and software
+systems connect directly to containers. All relationships need a directional
+`label`; relationships between containers also need `technology` to name the
+protocol or mechanism. Element types, container technologies and the system
+boundary are visible on the rendered diagram. `tag`, generic legend overrides,
+hidden legends, extra boundaries and deployment engineering profiles are
+rejected. This is not component, code or deployment conformance. See the
+[container example](../examples/appointment-portal.c4-container.architecture.json).
 
 The first engineering profile is `deployment-ownership`. Enable it only when
 the user wants a fail-closed deployment review and the source facts are known.

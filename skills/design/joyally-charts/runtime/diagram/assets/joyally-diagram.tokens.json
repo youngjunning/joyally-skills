@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "source": "Bundled Joyally Charts runtime visual contract; repository parity with the optional Joyally Design source is checked separately.",
+  "source": "Bundled Joyally Charts runtime visual contract and standalone palette source.",
   "diagram": {
     "light": {
       "bg": "#F8F7F3",

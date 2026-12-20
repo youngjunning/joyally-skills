@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Appointment Portal — System Context",
+    "output": "appointment-portal-context.html",
+    "architecture_view": "c4-system-context",
+    "system_id": "portal",
+    "quality_profile": "standard",
+    "viewBox": [940, 560]
+  },
+  "components": [
+    {
+      "id": "customer",
+      "type": "external",
+      "c4_kind": "person",
+      "label": "Customer",
+      "sublabel": "Books and tracks appointments",
+      "pos": [70, 255],
+      "size": [170, 82]
+    },
+    {
+      "id": "portal",
+      "type": "backend",
+      "c4_kind": "software-system",
+      "label": "Appointment Portal",
+      "sublabel": "Manages bookings and updates",
+      "pos": [370, 255],
+      "size": [200, 82]
+    },
+    {
+      "id": "notifications",
+      "type": "external",
+      "c4_kind": "software-system",
+      "label": "Notification Service",
+      "sublabel": "Delivers booking messages",
+      "pos": [700, 255],
+      "size": [180, 82]
+    }
+  ],
+  "connections": [
+    { "from": "customer", "to": "portal", "label": "Books appointments" },
+    { "from": "portal", "to": "notifications", "label": "Sends booking updates" }
+  ]
+}

@@ -8,6 +8,7 @@ import { validateSchema } from './validator.mjs';
 import { verifyRepositoryEvidence } from './repository-evidence.mjs';
 import { installRendererDiagnosticBoundary, throwDiagnosticError, throwDiagnosticProblems, recordDiagnostic } from './diagnostics.mjs';
 import { validateEngineeringProfile } from './engineering-profiles.mjs';
+import { validateArchitectureView } from './architecture-views.mjs';
 import {
   resolveOutputPath,
   validateAuthoredOutputPath,
@@ -83,6 +84,7 @@ export function loadDiagram({ rendererDir, diagramType, defaultExample, argv = p
   validateSchema(diagramType, diagram);
   applyLocaleTranslations(diagramType, diagram);
   validateCrossCollectionContracts(diagramType, diagram);
+  validateArchitectureView(diagramType, diagram);
   validateEngineeringProfile(diagramType, diagram);
   const sourceEvidence = verifyRepositoryEvidence(diagramType, diagram, process.env.ARCHIFY_REPO_ROOT);
   const template = fs.readFileSync(path.join(skillRoot, 'assets/template.html'), 'utf8').replace('</head>', `${softwareNoticesHtml}\n</head>`);
@@ -396,6 +398,7 @@ export function focusNodeAttrs(id, label, metadata = {}, locale) {
     ['data-node-kind', metadata.kind],
     ['data-node-sublabel', metadata.sublabel],
     ['data-node-tag', metadata.tag],
+    ['data-node-technology', metadata.technology],
     ['data-node-context', metadata.context],
     ['data-node-brand', metadata.brand],
     ['data-node-brand-id', metadata.brandId],
@@ -404,7 +407,7 @@ export function focusNodeAttrs(id, label, metadata = {}, locale) {
   ].filter(([, value]) => value !== undefined && value !== null && String(value).trim() !== '')
     .map(([name, value]) => ` ${name}="${esc(String(value))}"`)
     .join('');
-  const detail = [metadata.sublabel, metadata.context, metadata.brand]
+  const detail = [metadata.sublabel, metadata.technology, metadata.context, metadata.brand]
     .filter((value) => value !== undefined && value !== null && String(value).trim() !== '')
     .join(', ');
   const aria = detail
@@ -416,7 +419,7 @@ export function focusNodeAttrs(id, label, metadata = {}, locale) {
 // Native SVG titles preserve a compact details-on-demand fallback when the
 // canonical SVG is embedded inline outside the full Archify viewer.
 export function focusNodeTitle(label, metadata = {}) {
-  const parts = [label, metadata.sublabel, metadata.context, metadata.tag, metadata.brand]
+  const parts = [label, metadata.sublabel, metadata.context, metadata.tag, metadata.technology, metadata.brand]
     .filter((value) => value !== undefined && value !== null && String(value).trim() !== '');
   return `<title>${esc(parts.join(' · '))}</title>`;
 }

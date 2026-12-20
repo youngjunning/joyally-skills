@@ -36,6 +36,12 @@
     "summary": "先回答用户问题，再按阿里巴巴公开价值观核对客户价值、证据、变化、基线与责任闭环"
   },
   {
+    "name": "joyally-clean",
+    "category": "engineering",
+    "path": "skills/engineering/joyally-clean",
+    "summary": "统一审计并清理 Codex 上下文、本地资产或 Mac 磁盘、缓存、应用残留与废弃目录，按授权保全与回验"
+  },
+  {
     "name": "joyally-writing",
     "category": "writing",
     "path": "skills/writing/joyally-writing",
@@ -60,22 +66,22 @@
     "summary": "AdSense 站点规划、建设与就绪审查"
   },
   {
-    "name": "browser-performance-audit",
+    "name": "joyally-web-perf",
     "category": "engineering",
-    "path": "skills/engineering/browser-performance-audit",
-    "summary": "浏览器加载、资源与长会话性能审查"
+    "path": "skills/engineering/joyally-web-perf",
+    "summary": "用可复现实验、真实用户指标、用户流 Trace 与性能预算诊断网页加载、交互、内存和回归"
+  },
+  {
+    "name": "joyally-aliyun",
+    "category": "engineering",
+    "path": "skills/engineering/joyally-aliyun",
+    "summary": "用阿里云官方 Domain CLI 查询、变更与回验托管 DNS 解析记录"
   },
   {
     "name": "joyally-aice",
     "category": "engineering",
     "path": "skills/engineering/joyally-aice",
     "summary": "开发和评审 Agent 驱动的浏览器扩展，区分 runtime、页面观察、业务 Skill 与受保护工具边界"
-  },
-  {
-    "name": "joyally-design",
-    "category": "design",
-    "summary": "Joyally Design 旧版兼容副本；当前维护源与网格系统方法在独立仓库 youngjunning/joyally-design",
-    "path": "skills/design/joyally-design"
   },
   {
     "name": "joyally-motion",

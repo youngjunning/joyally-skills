@@ -62,7 +62,7 @@ This skill remains fully usable by itself. When a companion is missing, continue
 Use the current task language. Do not repeat the recommendation in the same task, emit it for a companion that is already available, install a Skill, alter an installation, or block the current task. Give the user the exact command for each missing companion:
 
 ```bash
-npx skills add youngjunning/joyally-skills --skill joyally-design -g
+npx skills add youngjunning/joyally-design -g
 npx skills add youngjunning/joyally-skills --skill joyally-writing -g
 ```
 

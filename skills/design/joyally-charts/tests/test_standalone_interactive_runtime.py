@@ -11,6 +11,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 ENTRY = ROOT / "scripts/joyally-diagram.mjs"
+THEME_VALIDATOR = ROOT / "scripts/validate-diagram-theme.py"
 EXAMPLE = ROOT / "runtime/diagram/examples/agent-tool-call.workflow.json"
 
 
@@ -47,6 +48,18 @@ class StandaloneInteractiveRuntimeTest(unittest.TestCase):
         result = self.run_cli("doctor")
         self.assertIn("Joyally Charts diagrams are ready.", result.stdout)
 
+    def test_palette_snapshot_matches_all_runtime_surfaces(self) -> None:
+        result = subprocess.run(
+            ["python3", str(THEME_VALIDATOR)],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            timeout=45,
+            check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+        self.assertIn("72 contrast pairs", result.stdout)
+
     def test_example_validates_and_delivers_self_contained_html(self) -> None:
         validated = json.loads(
             self.run_cli("validate", "workflow", EXAMPLE, "--json").stdout
@@ -80,6 +93,7 @@ class StandaloneInteractiveRuntimeTest(unittest.TestCase):
             ROOT / "SKILL.md",
             ROOT / "references/interactive-diagram.md",
             ROOT / "references/knowledge-map.md",
+            ROOT / "references/static-architecture-analysis.md",
         ]
         for path in public_files:
             self.assertNotIn("Archify", path.read_text("utf-8"), path.as_posix())

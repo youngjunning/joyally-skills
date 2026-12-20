@@ -784,6 +784,39 @@ function gateExpression({ strict, minGap, edgeClearance, markerClearance, arrowJ
       if (crossingPairs.length > config.maxEdgeCrossings) errors.push({ type: 'edge-edge-crossings', actual: crossingPairs.length, requiredMax: config.maxEdgeCrossings, pairs: crossingPairs });
     }
 
+    const semanticModel = {
+      meta: {
+        title: (document.querySelector('[data-layout-role="title"]')?.textContent || '').trim() || null,
+        question: layoutRoot?.dataset.readerQuestion || null,
+        direction: layoutRoot?.dataset.readingDirection || null,
+        mainPath: (layoutRoot?.dataset.mainPath || '').split(/[\\s,]+/).filter(Boolean),
+      },
+      nodes: nodes.map((node) => ({
+        id: node.name,
+        label: texts.filter((text) => text.element.dataset.nodeRef === node.name).map((text) => (text.element.textContent || '').trim()).filter(Boolean).join(' · ') || node.name,
+        kind: node.element.dataset.nodeKind || 'component',
+        boundary: node.element.dataset.boundary || null,
+        responsibility: node.element.dataset.responsibility || null,
+        evidence: (node.element.dataset.evidence || '').split(/\\s*\|\\s*/).filter(Boolean),
+      })),
+      relationships: edgeElements.map((edge) => ({
+        id: edge.dataset.layoutEdge || '',
+        from: edge.dataset.from || '',
+        to: edge.dataset.to || '',
+        label: labels.filter((label) => label.element.dataset.edgeRef === edge.dataset.layoutEdge).map((label) => (label.element.textContent || '').trim()).filter(Boolean).join(' · '),
+        kind: edge.dataset.edgeKind || 'relationship',
+        flow: edge.dataset.flow || null,
+        evidence: (edge.dataset.evidence || '').split(/\\s*\|\\s*/).filter(Boolean),
+      })),
+      boundaries: boundaries.map((boundary) => ({
+        id: boundary.name,
+        label: boundary.element.dataset.boundaryLabel || boundary.name,
+        kind: boundary.element.dataset.boundaryKind || 'boundary',
+        members: (boundary.element.dataset.wraps || '').split(/[\\s,]+/).filter(Boolean),
+        evidence: (boundary.element.dataset.evidence || '').split(/\\s*\|\\s*/).filter(Boolean),
+      })),
+    };
+
     return {
       ok: errors.length === 0,
       viewport: { width: innerWidth, height: innerHeight, devicePixelRatio },
@@ -808,6 +841,7 @@ function gateExpression({ strict, minGap, edgeClearance, markerClearance, arrowJ
       maxEdgeCrossings: config.maxEdgeCrossings,
       minEdgeLength: config.minEdgeLength,
       maxMarkerSize: config.maxMarkerSize,
+      semanticModel,
       errors,
     };
   })()`;

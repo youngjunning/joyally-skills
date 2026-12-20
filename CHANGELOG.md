@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-13
+
+2. 将 `joyally-clear-codex` 与 `joyally-clear-mac` 合并为 `joyally-clean`：统一盘点、授权、恢复与回验契约，保留 Codex 上下文/配置审计和 Mac 磁盘/缓存/卸载残留两条按需分支及原有脚本。
+1. 退役 `skills/design/joyally-design` 公开兼容副本；目录、安装入口、许可声明、CI 与仓内测试统一切换到独立维护源 `youngjunning/joyally-design`，Joyally Charts 独立持有并验证其运行时配色快照。
+
+## 2026-12-12
+
+1. 将 `browser-performance-audit` 更名并全面升级为 `joyally-web-perf`：从绑定单一浏览器工具的页面检查扩展为工具无关的 field/lab、首载、用户流、长会话、内存回归和性能预算工作流；新增可比实验协议、只读浏览器探针、诊断与报告契约，以及重复运行统计和预算检查脚本。
+
 ## 2026-12-05
 
 1. 新增 `joyally-craft`：编排 Craft Anything 的可见流程与对照、REA 的定向制品证据，以及现有项目中的独立实现和测试；按可验收纵向切片边拆解边开发，区分观察、推断、原创设计与真实运行验收，不要求先完成整包拆解，也不把研究记录凑作开发轮次。
