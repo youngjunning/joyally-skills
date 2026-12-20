@@ -9,7 +9,7 @@
     "name": "joyally-craft",
     "category": "engineering",
     "path": "skills/engineering/joyally-craft",
-    "summary": "编排 Craft Anything 与 REA，边拆解现有产品、边独立实现并验证可工作的切片"
+    "summary": "编排 Craft Anything、REA 与按需 Ghidra，边拆解现有产品、边独立实现并验证可工作的切片"
   },
   {
     "name": "joyally-image",
