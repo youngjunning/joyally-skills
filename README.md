@@ -68,6 +68,7 @@ git clone --branch v0.1.0 https://github.com/youngjunning/joyally-skills.git
 | 设计、实现、运行或治理测试与 AI/Agent evals，判断证据能否挡住真实回归 | [joy-test](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-test) |
 | 判断 Git 改动是否应自动提交和推送，并安全收尾 | [JoyStack joy-git](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-git) |
 | 让独立 reviewer 自动复查、修正并复验实质代码改动 | [JoyStack joy-loop](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-loop) |
+| 用阿里云官方 CLI 查询、变更和回验域名 DNS 解析 | [joyally-aliyun](skills/engineering/joyally-aliyun/SKILL.md) |
 | 生成图像、漫画或真实 3D 资产 | [Joyally image](skills/design/joyally-image/SKILL.md) |
 | 设计产品图标、导航图标或 App 图标 | [Joyally Icons](skills/design/joyally-icons/SKILL.md) |
 | 制作统计图、仪表盘或交互数据图表 | [Joyally Charts](skills/design/joyally-charts/SKILL.md) |
@@ -103,9 +104,10 @@ Joyally Design 只在[独立仓库](https://github.com/youngjunning/joyally-desi
 | 技能 | 用途 |
 | --- | --- |
 | [JoyStack joy-arch](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-arch) | 渐进式业务产品判断、AI 架构与 Skill、Agent、数字员工交付 |
-| [joyally-craft](skills/engineering/joyally-craft/SKILL.md) | 编排 Craft Anything 与 REA，边拆解边独立实现并验证纵向切片 |
+| [joyally-craft](skills/engineering/joyally-craft/SKILL.md) | 编排 Craft Anything、REA 与按需 Ghidra，边拆解边独立实现并验证纵向切片 |
 | [joyally-aice](skills/engineering/joyally-aice/SKILL.md) | Agent 驱动浏览器扩展的 runtime、页面观察、业务 Skill 与受保护工具边界 |
 | [joyally-web-perf](skills/engineering/joyally-web-perf/SKILL.md) | 可复现的 lab/field 性能审计、用户流 Trace、长会话内存分析、基线对比与预算门禁 |
+| [joyally-aliyun](skills/engineering/joyally-aliyun/SKILL.md) | 阿里云官方 Domain CLI 的身份核对、DNS 记录预览、写入与回验 |
 | [joyally-answer](skills/engineering/joyally-answer/SKILL.md) | 先判断用户问题与结果，再用证据、真实状态和责任闭环作答，按需保留蒸馏、技能与 Git 回执 |
 | [joyally-clean](skills/engineering/joyally-clean/SKILL.md) | Codex 常驻上下文与本地资产、Mac 磁盘缓存、应用残留及废弃目录的分支化盘点、授权清理和回验 |
 | [joyally-package](skills/engineering/joyally-package/SKILL.md) | npm 版本盘点、发布前后核验、dist-tag 检查与消费者锁版 |

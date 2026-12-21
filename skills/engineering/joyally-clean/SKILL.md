@@ -12,7 +12,7 @@ metadata:
 
 ## 选择分支
 
-- 用户说“clear codex”“清理 Codex”、额度不够、节省 Token，或排查上下文、配置、MCP、插件、Skill、hooks、memory、会话、worktree、Codex 本地资产时，进入 **Codex 分支**。
+- 用户说“clear codex”“清理 Codex”、额度不够、节省 Token，或排查 Token、上下文、配置、MCP、插件、Skill、hooks、memory、会话、worktree 或 Codex 本地资产时，进入 **Codex 分支**。
 - 用户说“clear mac”“清理电脑”“腾空间”、清理缓存、下载、开发工具产物、废弃目录或某个 App 的卸载残留时，进入 **Mac 分支**。废弃 Skill 目录同时按 Codex 分支核对安装入口与消费者。
 - 用户同时要求两者时分别建立清单、授权和回验，不用一个总数字混报。目标仍不清楚时先只读盘点，不猜删除范围。
 
