@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-15
+
+1. 新增 `joyally-diagrams`，接管静态架构图、交互结构图、Markmap 思维导图和随包 Archify 运行时。`joyally-charts` 负责数据图表并保留旧制图命令的兼容入口。`joyally-image` 按需为图示生成位图素材。
+
 ## 2026-12-13
 
 2. 将 `joyally-clear-codex` 与 `joyally-clear-mac` 合并为 `joyally-clean`：统一盘点、授权、恢复与回验契约，保留 Codex 上下文/配置审计和 Mac 磁盘/缓存/卸载残留两条按需分支及原有脚本。
@@ -8,6 +12,10 @@
 ## 2026-12-12
 
 1. 将 `browser-performance-audit` 更名并全面升级为 `joyally-web-perf`：从绑定单一浏览器工具的页面检查扩展为工具无关的 field/lab、首载、用户流、长会话、内存回归和性能预算工作流；新增可比实验协议、只读浏览器探针、诊断与报告契约，以及重复运行统计和预算检查脚本。
+
+## 2026-12-06
+
+1. Joyally Video 的运动叙事质检加入逐镜审引线与最终文件的画面门禁，复查字幕、容器对齐及运动极值。
 
 ## 2026-12-05
 

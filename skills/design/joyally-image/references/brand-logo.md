@@ -8,7 +8,7 @@ Load first:
 - `references/prompt-compliance.md`
 - `references/post-process.md`
 
-Use `references/logo-icon.md` instead for a generic icon, favicon, sticker, badge, or cutout that does not need a brand brief or exact name treatment. Use `references/macos-app-icon.md` when the deliverable is a shippable `.icns` or iconset.
+Use `references/logo-icon.md` for generated source art of a generic icon, favicon, sticker, badge, or cutout that does not need a brand brief or exact name treatment. Use `joyally-icons/references/macos-app-icon.md` when the deliverable is a shippable `.icns` or iconset.
 
 ## Ownership and design handoff
 

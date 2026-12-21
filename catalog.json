@@ -18,10 +18,22 @@
     "summary": "图像与漫画制作、真实 3D 建模、角色拓扑材质与骨骼脸部绑定、资产验收"
   },
   {
+    "name": "joyally-icons",
+    "category": "design",
+    "path": "skills/design/joyally-icons",
+    "summary": "产品图标、导航图标、品牌标记及应用图标的设计、实现与小尺寸验收"
+  },
+  {
     "name": "joyally-charts",
     "category": "design",
     "path": "skills/design/joyally-charts",
-    "summary": "数据图表与结构化图示的选型、制作、运行时和逐图验收"
+    "summary": "数据图表的选型、实现与逐图验收"
+  },
+  {
+    "name": "joyally-diagrams",
+    "category": "design",
+    "path": "skills/design/joyally-diagrams",
+    "summary": "静态架构图、交互结构图、思维导图的制作、运行时与验收"
   },
   {
     "name": "joyally-spotlight",
@@ -40,6 +52,12 @@
     "category": "engineering",
     "path": "skills/engineering/joyally-clean",
     "summary": "统一审计并清理 Codex 上下文、本地资产或 Mac 磁盘、缓存、应用残留与废弃目录，按授权保全与回验"
+  },
+  {
+    "name": "joyally-package",
+    "category": "engineering",
+    "path": "skills/engineering/joyally-package",
+    "summary": "核对 npm 开发版本、registry 标签、发布制品和消费者的精确依赖"
   },
   {
     "name": "joyally-writing",

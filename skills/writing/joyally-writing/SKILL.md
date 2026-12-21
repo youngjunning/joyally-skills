@@ -60,6 +60,8 @@ If impact has not been measured, report the strongest verified milestone and wha
 
 For Chinese nonfiction, use pronouns when they carry accountable experience, a clear viewpoint, reader direction, or disambiguation; otherwise name the actor or omit the recoverable subject. Keep a natural spoken register in dialogue, scripts, quotations, and UI copy. Do not mechanically remove English subjects. Use headings, tables, and emphasis only where they improve reading.
 
+**Source-boundary wording:** Do not repeat “不代表……”“不等于……”“不能说明……” as a generic closing disclaimer in narration, captions, maps, or source notes. State what the material actually shows, its date or place when needed, and the one unresolved fact that affects this scene. Put a short source label next to the material; keep a necessary qualification once beside the claim it limits. Preserve exact legal wording and real uncertainty, but rewrite formulaic negative caveats into concrete scope and evidence.
+
 ## Delivery
 
 Return the requested prose or artifact. For an audit-only request, give located findings, their reading effect, and a bounded edit. Mention unresolved facts, rights, or publication gates only when they affect delivery. Do not append an internal process report to the reader-facing text. When editing a file, link it rather than pasting the entire file unless asked.

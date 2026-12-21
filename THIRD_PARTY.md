@@ -6,6 +6,7 @@
 
 | 技能 | 说明 |
 | --- | --- |
+| joyally-diagrams | [第三方声明](skills/design/joyally-diagrams/THIRD_PARTY_NOTICES.md)记录随包 Archify 版本、许可证与修改范围 |
 | tauri-skills | [NOTICE](skills/engineering/tauri-skills/NOTICE) 记录社区参考与 MIT 来源；未许可的参考文本未复制 |
 | joyally-fiction | `references/*attribution.md` 保留小说写作与 deslop 参考的归属及使用说明；`story-human-drafting.md` 标注熊叔的茅草屋视频启发并独立改写工作流，未复制其完整提示词 |
 | joyally-writing | [attribution.md](skills/writing/joyally-writing/references/attribution.md) 保留写作规则来源 |
@@ -17,6 +18,8 @@
 | joyally-macos | [NOTICE](skills/engineering/joyally-macos/NOTICE) 说明 SwiftUI-Agent-Skill 的改编、MIT 许可和未分发的无许可参考材料 |
 | joyally-test（已迁入 JoyStack joy-test） | 原有质量治理分支参考 [Marcello Curto 的 Test Quality Audit](https://github.com/marcellocurto/skills/tree/main/skills/test-quality-audit) 的审查目标；扩展能力融合的 10 个 Agent Skill、固定版本与 MIT、Apache-2.0、CC BY-SA 4.0 边界见[来源复核](https://github.com/youngjunning/joystack/blob/main/skills/engineering/joy-test/references/source-review.md)。全部流程独立编写，未复制无许可原文或上游脚本 |
 | joyally-arch（已晋升为 JoyStack joy-arch） | 渐进式架构分支参考 [Tobi1chi/arch-grower](https://github.com/Tobi1chi/arch-grower)（MIT）的局部切片、待定/储备状态、Walking Skeleton、稳定子图折叠与失败路径学习；现由 [JoyStack joy-arch](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-arch) 维护来源和 MIT 许可证 |
+
+Joyally Image 的真实 3D 能力另见 [专业 Skill 融合来源](skills/design/joyally-image/references/3d-sources.md)：固定版本的 Scenario Blender 七项专项已内置，包含九个 Python 工具和操作参考，保留 MIT 许可证、来源及文件哈希；入口改为本技能内部手册，无外部 Skill 调度。Meshy、VRoid/VRM 与 Three.js 来源按各自能力范围参考。Blender 应用、模型、MCP 和付费服务未随本技能安装；统一加载器与 glTF/VRM 结构检查器独立实现。
 
 Joyally Image 的真实 3D 能力另见 [专业 Skill 融合来源](skills/design/joyally-image/references/3d-sources.md)：固定版本的 Scenario Blender 七项专项已内置，包含九个 Python 工具和操作参考，保留 MIT 许可证、来源及文件哈希；入口改为本技能内部手册，无外部 Skill 调度。Meshy、VRoid/VRM 与 Three.js 来源按各自能力范围参考。Blender 应用、模型、MCP 和付费服务未随本技能安装；统一加载器与 glTF/VRM 结构检查器独立实现。
 

@@ -113,7 +113,7 @@ Dark mode must retain readable mist-white content surfaces and should not become
 
 ## Adapt by asset type
 
-- **Knowledge map / architecture diagram backdrop:** provide a restrained text-free raster layer to `joyally-charts`. If the user explicitly requests Zisheng, provide the approved full-body cutout as a locked separate layer; Joyally Charts places and validates it.
+- **Knowledge map / architecture diagram backdrop:** provide a restrained text-free raster layer to `joyally-diagrams`. If the user explicitly requests Zisheng, provide the approved full-body cutout as a locked separate layer; Joyally Diagrams places and validates it.
 - **Cover / poster:** use mist, water depth, hills, cypress, and dawn light as composition and palette. Preserve a large quiet region for exact overlay text.
 - **Portrait / illustration:** apply the palette through environment, wardrobe accents, lighting, and depth; do not add UI cards or force a lake into the scene.
 - **Logo / transparent icon:** preserve the transparent-background contract. Apply teal/cypress/dawn colors only to the isolated mark; never add a scenic canvas or app tile.
@@ -124,7 +124,7 @@ Dark mode must retain readable mist-white content surfaces and should not become
 
 ## Diagram backdrop
 
-For a Joyally Charts figure, supply only the approved text-free raster background. Diagram tokens, spacing and semantic verification belong to Joyally Charts.
+For a Joyally Diagrams figure, supply only the approved text-free raster background. Diagram tokens, spacing and semantic verification belong to Joyally Diagrams.
 
 ## Verification
 

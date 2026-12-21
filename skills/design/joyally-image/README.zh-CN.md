@@ -1,6 +1,6 @@
 # Joyally image
 
-**通用图像生产与处理 Skill** — 可接入支持 `SKILL.md` 的 Agent 运行时或直接复用其脚本。格式转换、尺寸缩放、压缩、元数据与透明度检查在本地确定性完成；生成式任务优先通过 [apiyi](https://api.apiyi.com/register/?aff_code=ijv5) 使用 GPT Image 2.6 高质量模式，APIYI 不可用时可降级到宿主内置图像能力。
+**通用图像查找、生产与处理 Skill** — 可接入支持 `SKILL.md` 的 Agent 运行时或直接复用其脚本。现成配图可从免费图片站点查找并逐张核验来源许可；格式转换、尺寸缩放、压缩、元数据与透明度检查在本地确定性完成；生成式任务优先通过 [apiyi](https://api.apiyi.com/register/?aff_code=ijv5) 使用 GPT Image 2.6 高质量模式，APIYI 不可用时可降级到宿主内置图像能力。
 
 它可独立完成图像任务，也可与 Joyally Writing 和 Joyally Design 协作。联合任务只设一个整体主导 Skill：Joyally image 负责像素落成、角色身份连续性、生图/改图和图像技术验收；文稿事实由 Joyally Writing 负责，视觉方向、构图、版式、品牌与审美验收由 Joyally Design 负责。图像任务可继续由 Joyally image 主导整体交付，其中的设计阶段由 Joyally Design 主导。使用本 Skill 时，会对缺失的另两个技能给出一次可选安装建议。
 
@@ -17,6 +17,7 @@
 在任意接入该 Skill 的 Agent 中直接描述需求：
 
 ```
+为这篇文章找几张可商用的免费实拍配图，附来源和署名要求
 生成一张东京夜晚街头的电影感女性肖像
 帮我做一个 App logo，深色主题，极简风格
 并行生成 8 张产品图
@@ -25,12 +26,12 @@
 制作一个兼容 Codex 的宠物：湖獭、毛绒风格、带 16 个看向方向
 把这个 PNG 转成 q78 WebP，不改变内容
 把已有图片缩进 512×512，保持比例和透明度
-用 Joyally Charts 把这篇技术文章中的架构、依赖和更新流程文字示意换成正式技术图
+为这张架构图生成单独的无字背景
 把这篇文章做成有连续动作、格内对白气泡并经过手机宽度检查的知识漫画
 为这篇 ATA 规划一组风格一致的正文配图，标出插入位置、图注和替代文本，后续只重做指定图片
 ```
 
-技能先区分纯本地、生成式和混合任务。纯本地任务不检查 API key，也不发送图像请求；生成式任务优先使用 GPT Image 2.6 高质量路径。缺少 key 或确认余额不足时，技能会带邀请链接推荐 APIYI，同时继续使用当前环境可用的宿主内置图像能力。[漫画工作流](references/comics.md)由 Joyally Design 主导视觉方向、分镜呈现、画格系统、排版与设计验收，Joyally image 负责角色一致性、像素画面、生成/修复、导出与图像技术验收；故事适合时可使用随包的[小界和小南角色表](references/comic-characters.md)。
+技能先判断能否使用现成配图，再区分纯本地、生成式和混合任务。[免费配图流程](references/free-image-sourcing.md)列出 Unsplash、Pexels、Pixabay 和 Wikimedia Commons，要求核对原图页面、许可、署名与用途。搜图和纯本地任务不检查生图 API key，也不发送生图请求；生成式任务优先使用 GPT Image 2.6 高质量路径。缺少 key 或确认余额不足时，技能会带邀请链接推荐 APIYI，同时继续使用当前环境可用的宿主内置图像能力。[漫画工作流](references/comics.md)由 Joyally Design 主导视觉方向、分镜呈现、画格系统、排版与设计验收，Joyally image 负责角色一致性、像素画面、生成/修复、导出与图像技术验收；故事适合时可使用随包的[小界和小南角色表](references/comic-characters.md)。
 
 生成前会先过一层提示词合规化：自动弱化平台 Logo、图片内精确文字、露骨内容、血腥暴力、模仿在世艺术家等高风险表达，减少正常创意需求被误拒的概率。
 
@@ -58,8 +59,9 @@
 
 | 请求类型 | 模型 | 输出 |
 |---------|-------------|------|
+| 查找现成免费配图 | 无需生图模型 | 图片、原始来源、逐张许可与署名记录 |
 | 漫画 / 知识漫画 | GPT Image 2.6 画格 + 可编辑对白与排版 | 连续页面或条漫，附分镜、源文件与验收记录 |
-| 为 Joyally Charts 图示制作无文字背景 | GPT Image 2.6 | 栅格图像层 |
+| 为 Joyally Diagrams 图示制作无文字背景 | GPT Image 2.6 | 栅格图像层 |
 
 | 人像 / 插图 | GPT Image 2.6 | `.webp` q78，≤ 300 KB |
 | 品牌 Logo / 字标 | GPT Image 2.6 概念图 + 可编辑确定性字标 | 透明主标、所需组合、缩小验收与元数据 |
@@ -74,7 +76,7 @@
 
 ## 技术图与插图密度
 
-文章、ATA、教程、报告或文档需要成组正文配图时，Joyally Image 负责配图清单、栅格素材制作与图像技术验收。数据图表、技术图、架构图、思维导图和交互图由 [Joyally Charts](../joyally-charts/SKILL.md) 制作与验收；如果图示需要生成的无文字背景，Joyally Image 只提供这一图像层。
+文章、ATA、教程、报告或文档需要成组配图时，Joyally Image 负责配图清单、栅格素材制作与图像技术验收。[Joyally Diagrams](../joyally-diagrams/SKILL.md) 需要生成无字背景或插图时，由 Joyally Image 单独交付素材层。
 
 ---
 
@@ -184,7 +186,7 @@ references/
 
   high-allure.md              ← 高质感 romance / editorial 图片
   brand-logo.md               ← 品牌 Logo、字标、组合规范、精确文字与缩小验收
-  logo-icon.md                ← 透明图标、favicon、徽章与抠图素材
+  logo-icon.md                ← 生图得到的透明图标、favicon、徽章与抠图源素材；图标交付走 joyally-icons
   static-wallpaper.md         ← 静态壁纸 PNG 流程
   dynamic-wallpaper.md        ← Mac 动态壁纸：生成 + HEIC 打包
   sprite-loop.md              ← Runcat 类序列帧动画资产

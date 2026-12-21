@@ -33,7 +33,27 @@ python3 scripts/link-skills.py --dest ~/.codex/skills
 
 使用上面的 `--dest ~/.codex/skills` 安装时，脚本还会在用户级 `~/.codex/AGENTS.md`（或 `$CODEX_HOME/AGENTS.md`）加入 `joyally-answer` 的最终回复规则；`--dry-run` 只预览，重复安装不会重复写入，已有等效规则会原样保留。若已有不明确的同名规则，脚本会在修改前停止并要求人工确认。安装到其他 Agent 的技能目录不会修改 Codex 配置。`npx skills add` 不运行本仓库的安装脚本，使用该方式时需自行配置 `AGENTS.md`。
 
+## 版本与发布
+
+Joyally Skills 按仓库发布。稳定版本以 Git 标签 `vX.Y.Z` 为准，首版为 `v0.1.0`。[GitHub Releases](https://github.com/youngjunning/joyally-skills/releases) 提供发布记录，[CHANGELOG.md](CHANGELOG.md) 保留按日期整理的维护记录。稳定标签发布后，可以用 Git tag 固定整套技能：
+
+```bash
+git clone --branch v0.1.0 https://github.com/youngjunning/joyally-skills.git
+```
+
+[`main` 工作流](.github/workflows/validate.yml) 校验通过后才为通过验证的提交分配版本。Pull Request 只跑校验。首版之后，以最近稳定标签以来的提交决定最大升级幅度：
+
+| 提交 | 版本变化 |
+| --- | --- |
+| `feat!:`、带 `!` 的其他 Conventional Commit，或正文有 `BREAKING CHANGE:` | 主版本 |
+| `feat:` 或 `feat(scope):` | 次版本 |
+| 其他提交，包括修复和文档 | 补丁版本 |
+
+发布串行执行。若标签已创建但 Release 未发出，重跑分配该标签的原工作流；保留原标签和提交。新版本等上一稳定标签的 Release 确认后再发布。
+
 ## 按问题找技能
+
+本页只列出由本仓库 `catalog.json` 管理的技能，不收录其他独立仓库的 Skill。
 
 | 你要解决的问题 | 从这里开始 |
 | --- | --- |
@@ -44,11 +64,14 @@ python3 scripts/link-skills.py --dest ~/.codex/skills
 | PostgreSQL / Prisma 建模、迁移验收、阿里云 RDS 与 DMS 平台专项 | [JoyStack joy-pg](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-pg) |
 | 先回答问题，再用证据判断结果、差距与责任闭环；按需保留汇报回执 | [joyally-answer](skills/engineering/joyally-answer/SKILL.md) |
 | 清理 Codex 上下文与本地资产，或盘点 Mac 磁盘、缓存、应用残留与废弃目录 | [joyally-clean](skills/engineering/joyally-clean/SKILL.md) |
+| 核对 npm 开发版本、registry 标签和消费者锁定版本 | [joyally-package](skills/engineering/joyally-package/SKILL.md) |
 | 设计、实现、运行或治理测试与 AI/Agent evals，判断证据能否挡住真实回归 | [joy-test](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-test) |
 | 判断 Git 改动是否应自动提交和推送，并安全收尾 | [JoyStack joy-git](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-git) |
 | 让独立 reviewer 自动复查、修正并复验实质代码改动 | [JoyStack joy-loop](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-loop) |
 | 生成图像、漫画或真实 3D 资产 | [Joyally image](skills/design/joyally-image/SKILL.md) |
-| 制作数据图表、架构图、流程图或交互图 | [Joyally Charts](skills/design/joyally-charts/SKILL.md) |
+| 设计产品图标、导航图标或 App 图标 | [Joyally Icons](skills/design/joyally-icons/SKILL.md) |
+| 制作统计图、仪表盘或交互数据图表 | [Joyally Charts](skills/design/joyally-charts/SKILL.md) |
+| 制作架构图、流程图、思维导图或交互结构图 | [Joyally Diagrams](skills/design/joyally-diagrams/SKILL.md) |
 | 自动留存关键操作截图、找回写作素材或制作脱敏演示 | [JoyStack Spotlight](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-spotlight)（[旧名兼容入口](skills/design/joyally-spotlight/SKILL.md)） |
 | 统一设计、制作 HTML 报告或 HTML PPT | [Joyally Design 独立仓库](https://github.com/youngjunning/joyally-design) |
 | 设计、实现或评审 Web、产品界面与实时交互动效 | [Joyally Motion](skills/design/joyally-motion/SKILL.md) |
@@ -85,6 +108,7 @@ Joyally Design 只在[独立仓库](https://github.com/youngjunning/joyally-desi
 | [joyally-web-perf](skills/engineering/joyally-web-perf/SKILL.md) | 可复现的 lab/field 性能审计、用户流 Trace、长会话内存分析、基线对比与预算门禁 |
 | [joyally-answer](skills/engineering/joyally-answer/SKILL.md) | 先判断用户问题与结果，再用证据、真实状态和责任闭环作答，按需保留蒸馏、技能与 Git 回执 |
 | [joyally-clean](skills/engineering/joyally-clean/SKILL.md) | Codex 常驻上下文与本地资产、Mac 磁盘缓存、应用残留及废弃目录的分支化盘点、授权清理和回验 |
+| [joyally-package](skills/engineering/joyally-package/SKILL.md) | npm 版本盘点、发布前后核验、dist-tag 检查与消费者锁版 |
 | [tauri-skills](skills/engineering/tauri-skills/SKILL.md) | Tauri 2 安全边界与 Node.js sidecar |
 | [joyally-macos](skills/engineering/joyally-macos/SKILL.md) | 原生 macOS、SwiftUI 与 Instruments 工作流（含许可改编） |
 
@@ -93,7 +117,9 @@ Joyally Design 只在[独立仓库](https://github.com/youngjunning/joyally-desi
 | 技能 | 用途 |
 | --- | --- |
 | [Joyally image](skills/design/joyally-image/SKILL.md) | 图像与漫画制作、真实 3D 建模、角色拓扑材质与骨骼脸部绑定、资产验收 |
-| [Joyally Charts](skills/design/joyally-charts/SKILL.md) | 数据图表与结构化图示的选型、制作、运行时和逐图验收 |
+| [Joyally Icons](skills/design/joyally-icons/SKILL.md) | 产品图标、导航图标、品牌标记及应用图标的小尺寸验收 |
+| [Joyally Charts](skills/design/joyally-charts/SKILL.md) | 数据图表的选型、实现与逐图验收 |
+| [Joyally Diagrams](skills/design/joyally-diagrams/SKILL.md) | 静态架构图、交互结构图、思维导图的制作、运行时与验收 |
 | [Joyally Spotlight](skills/design/joyally-spotlight/SKILL.md) | 关键操作截图私有归档与检索；真实演示素材扫描、遮盖与成品复核 |
 | [Joyally Design](https://github.com/youngjunning/joyally-design) | 独立维护的统一设计、HTML 报告与 HTML PPT 能力 |
 | [Joyally Motion](skills/design/joyally-motion/SKILL.md) | Web 与产品界面动效、交互角色、实时 2D/3D 与物理效果的意图、选型、实现和验收 |
@@ -125,9 +151,9 @@ Joyally Design 只在[独立仓库](https://github.com/youngjunning/joyally-desi
 | [distill-me](https://github.com/youngjunning/distill-me) | 用零部署本地工作台整理材料与草稿，栏目可自由取舍 |
 | [distill-zisheng](https://github.com/youngjunning/distill-zisheng) | 独立维护硅基紫升与硅基俊宁的资料、项目方案、工作脉络与定向内容同步 |
 
-Joyally Design、Joyally Charts、Joyally Motion、Joyally Voice、Joyally Music、Joyally 主题制作、Joyally image、Joyally Writing、Joyally Fiction、Joyally Media、Joyally Answer Page 和 Joyally Clean 的安装与调用标识分别为 `joyally-design`、`joyally-charts`、`joyally-motion`、`joyally-voice`、`joyally-music`、`joyally-theme`、`joyally-image`、`joyally-writing`、`joyally-fiction`、`joyally-media`、`joyally-answer-page` 和 `joyally-clean`。机器可读目录见 [catalog.json](catalog.json)。
+Joyally Design、Joyally Charts、Joyally Diagrams、Joyally Motion、Joyally Voice、Joyally Music、Joyally 主题制作、Joyally image、Joyally Writing、Joyally Fiction、Joyally Media、Joyally Answer Page 和 Joyally Clean 的安装与调用标识分别为 `joyally-design`、`joyally-charts`、`joyally-diagrams`、`joyally-motion`、`joyally-voice`、`joyally-music`、`joyally-theme`、`joyally-image`、`joyally-writing`、`joyally-fiction`、`joyally-media`、`joyally-answer-page` 和 `joyally-clean`。机器可读目录见 [catalog.json](catalog.json)。
 
-视频整片制作与质量整改的总入口为 `joyally-video`：按任务选择上述专项与当前可用的HyperFrames能力，先验证组合短样，再交付实际成片；单独配音、作曲或提取内容仍使用原专项。
+整片制作与质量整改用 `joyally-video`。GPT-6.3 Astra 按现有工程组织分镜、调用工具、检查导出并返修。单一引擎能完成时沿用原工作流，指定双框架时由 Remotion 制作镜头、HyperFrames 总合成。单独配音、作曲或提取内容仍交原专项。
 
 ## 使用与维护
 

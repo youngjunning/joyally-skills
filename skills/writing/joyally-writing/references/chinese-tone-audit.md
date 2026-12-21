@@ -55,3 +55,5 @@ These original cases test editorial decisions rather than phrase substitution.
 | A preferred metaphor has no demonstrable factual contradiction | Retain it or offer a clearly optional alternative; do not infer bad taste from a classifier vote. |
 | A paragraph has no figures and the source provides none | Preserve the supported claim or flag missing evidence; never invent a figure to increase apparent specificity. |
 | “只检查 AI 味，先别改。” versus “直接改自然，保留所有限定条件。” | The first returns findings without mutation; the second completes the bounded rewrite and invariant check without a redundant approval turn. |
+| A map caption repeats “不代表当年的道路”“不代表战线” after already saying it is a present-day map | Replace the defensive tail with the material's actual scope and the relevant unknown, such as “现今道路 · 旧桥位置待考”; keep the source and date nearby. |
+| A legal quotation or a source's exact conclusion says “不代表……” and the distinction changes the claim | Preserve the exact quotation or state that necessary limitation once beside the claim; do not remove it merely to avoid a phrase. |

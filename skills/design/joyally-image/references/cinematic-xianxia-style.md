@@ -25,7 +25,7 @@ For a genuine pose, costume or expression edit, route through `image-edit.md`, a
 
 ## Diagram backdrop
 
-When `joyally-charts` requests this style, produce only a subdued, text-free atmospheric background and keep the locked protagonist outside the reserved semantic area. Joyally Charts places and validates all titles, nodes, labels, arrows, badges and legends.
+When `joyally-diagrams` requests this style, produce only a subdued, text-free atmospheric background and keep the locked protagonist outside the reserved semantic area. Joyally Diagrams places and validates all titles, nodes, labels, arrows, badges and legends.
 
 ## Cover composition
 

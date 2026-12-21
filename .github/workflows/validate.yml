@@ -2,11 +2,18 @@ name: Validate skills
 on:
   push:
   pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
 jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -14,6 +21,7 @@ jobs:
         with:
           node-version: '22'
       - run: python3 scripts/validate.py
+      - run: python3 -m unittest discover -s scripts -p 'test_release_*.py'
       - run: python3 -m unittest discover -s skills/design/joyally-avatar/tests
       - run: python3 -m unittest discover -s tests
       - run: python3 -m unittest discover -s skills/writing/joyally-writing/tests
@@ -26,13 +34,54 @@ jobs:
           mkdir -p "$standalone_root/joyally-image"
           git archive HEAD skills/design/joyally-image | tar -x -C "$standalone_root/joyally-image" --strip-components=3
           python3 -m unittest discover -s "$standalone_root/joyally-image/tests"
-      - run: python3 skills/design/joyally-charts/scripts/validate-diagram-theme.py
-      - run: node skills/design/joyally-charts/scripts/joyally-diagram.mjs doctor
-      - run: node skills/design/joyally-charts/scripts/joyally-diagram.mjs validate workflow skills/design/joyally-charts/runtime/diagram/examples/agent-tool-call.workflow.json --json
+      - run: python3 skills/design/joyally-diagrams/scripts/validate-diagram-theme.py
+      - run: node skills/design/joyally-diagrams/scripts/joyally-diagram.mjs doctor
+      - run: node skills/design/joyally-diagrams/scripts/joyally-diagram.mjs validate workflow skills/design/joyally-diagrams/runtime/diagram/examples/agent-tool-call.workflow.json --json
       - run: |
           standalone_root=$(mktemp -d)
-          mkdir -p "$standalone_root/joyally-charts"
-          git archive HEAD skills/design/joyally-charts | tar -x -C "$standalone_root/joyally-charts" --strip-components=3
-          python3 -m unittest discover -s "$standalone_root/joyally-charts/tests"
-          node "$standalone_root/joyally-charts/scripts/joyally-diagram.mjs" doctor
-      - run: node --test skills/design/joyally-charts/scripts/test_validate_diagram_layout.mjs
+          mkdir -p "$standalone_root/joyally-diagrams"
+          git archive HEAD skills/design/joyally-diagrams | tar -x -C "$standalone_root/joyally-diagrams" --strip-components=3
+          python3 -m unittest discover -s "$standalone_root/joyally-diagrams/tests"
+          node "$standalone_root/joyally-diagrams/scripts/joyally-diagram.mjs" doctor
+      - run: node --test skills/design/joyally-diagrams/scripts/test_*.mjs skills/design/joyally-diagrams/tests/*.mjs
+      - run: python3 skills/design/joyally-diagrams/scripts/test_validate_svg_layout.py
+
+  publish:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    needs: validate
+    concurrency:
+      group: joyally-skills-release
+      queue: max
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Plan the next version
+        id: version
+        env:
+          COMMIT: ${{ github.sha }}
+        shell: bash
+        run: |
+          main_ref=$(git ls-remote --exit-code origin refs/heads/main)
+          args=()
+          if [[ "${main_ref%%$'\t'*}" != "$COMMIT" ]]; then
+            args+=(--resume-only)
+          fi
+          python3 scripts/release_version.py "${args[@]}" >> "$GITHUB_OUTPUT"
+      - name: Publish and verify the release
+        if: steps.version.outputs.tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          COMMIT: ${{ github.sha }}
+          TAG: ${{ steps.version.outputs.tag }}
+          PREVIOUS_TAG: ${{ steps.version.outputs.previous_tag }}
+          ALREADY_TAGGED: ${{ steps.version.outputs.already_tagged }}
+        shell: bash
+        run: bash scripts/publish_release.sh

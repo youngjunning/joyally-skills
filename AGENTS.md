@@ -9,3 +9,4 @@ Joyally Skills 是 JoyStack 的候选库。维护或实际复用候选时，按 
    用户指定保持私有的技能即使可以泛化，也不另建公开通用版；产品专属技能留在所属项目。
 5. 修改项目文本使用 `apply_patch`。运行 `python3 scripts/validate.py`，并执行受影响脚本的现有测试。静态检查不能代替外部服务、目标设备或发布验收。
 6. 提交作者使用 `杨俊宁 <luozhu2021@gmail.com>`。发布、删除旧仓库和修改用户安装只在对应任务明确授权时进行。
+7. 仓库版本以 `vX.Y.Z` Git 标签为准，由 [GitHub Actions](.github/workflows/validate.yml) 在 `main` 校验通过后发布。版本由提交历史计算，沿用同一工作流重试失败的发布。
