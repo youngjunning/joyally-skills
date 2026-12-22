@@ -16,7 +16,9 @@ Image production and processing skill. Deterministic transforms run locally with
 
 **Integrated modeling tools:** [the bundled Blender workshop](runtime/blender/README.md) contains seven professional production modules, nine executable Python tools and their detailed procedures, critique rubrics and expert notes. Use `scripts/blender_tools.py` to check or load them directly from this Skill. They are internal capabilities, not routes to separately installed Skills. Blender remains the execution engine; its availability and model-quality validation are separate from package installation.
 
-**Automatically trigger this skill for image-generation and image-editing work.** It owns raster production, image processing, illustrations, covers, characters, 3D reference art, and other image assets.
+**Use this skill for image generation, editing, and asset production.** It owns raster artwork, covers, comics, characters, and real 3D assets.
+
+**Route by the deliverable.** Use `joyally-diagrams` for structures and relationships, `joyally-charts` for quantitative graphics, and `joyally-icons` for product icons ready to use. PNG and SVG are output formats across these routes. When one of these Skills needs artwork, produce a separate layer with the requested dimensions, transparency, crop margins, and allowed variation. Keep its data, labels, links, and packaging with the lead Skill.
 
 **Scope gate:** The requested outcome must be a created or modified visual asset. An attached image alone does not trigger this skill. Viewing, describing, OCR, extracting information, or fixing an application/configuration problem shown in a screenshot belongs to the relevant reading or diagnosis workflow. For an ambiguous request such as “处理” with an error screenshot, distinguish fixing the depicted problem from editing the screenshot. Source-image inspection and visual QA remain supporting steps within an actual creation or editing task, not standalone purposes of this skill.
 
@@ -24,7 +26,7 @@ Image production and processing skill. Deterministic transforms run locally with
 
 ## Collaboration boundary
 
-Joyally image, `joyally-writing`, and `joyally-design` are independent skills that can cooperate. Use only this skill for a self-contained image request. Combine two or three skills only when the final deliverable genuinely crosses their domains of prose, an interactive or layout container, and raster artwork.
+Use this skill directly for a self-contained asset. Add specialist support when the deliverable also needs prose, a product layout, structured visuals, or another independently verifiable part.
 
 - A combined task has exactly one lead skill, selected by the final deliverable. The lead owns decomposition, assembly, whole-deliverable acceptance, and delivery. Supporting skills return bounded sub-artifacts and do not re-plan the task.
 - This skill owns pixel production, real 3D asset modeling and bindings, character and identity continuity, generation or editing, asset formats, and technical asset QA. `joyally-writing` owns audience, factual claims, argument, narrative structure, exact copy, and citations. `joyally-design` owns visual direction, composition rules, information hierarchy, layout and typography, brand adaptation, interaction, visual tokens, component states, and design acceptance. `joyally-motion` owns live product interaction and runtime motion; `joyally-video` owns video performance and editing. Both can consume this Skill's tested 3D assets.
@@ -51,7 +53,7 @@ Capability provenance never determines visual style. Absorbing or merging a rout
 
 ## Optional companion discovery
 
-On the first use of this skill in a task, inspect the available Skill catalog and the shared user Skill directory (`~/.agents/skills/`) for `joyally-design` and `joyally-writing` independently. Do not infer either from a similarly named folder, an earlier task, or a past installation.
+When the brief needs page design or writing, discover the corresponding Skill by name in the current host catalog. Check the local installation when the host catalog is unavailable. A self-contained asset does not need companion discovery.
 
 This skill remains fully usable by itself. When a companion is missing, continue the image work and add one concise recommendation at the end of the first progress update:
 

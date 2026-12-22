@@ -12,9 +12,9 @@ metadata:
 
 ## Type Routing
 
-- **页面数据图表：** 读[数据图表选型与验收](references/data-charts.md)，从 Recharts、Chart.js、Tremor Raw、TanStack Charts 和 visx 中按每张图的任务选用；Tremor Raw 的图表基于 Recharts。选型不表示五套依赖都要安装。
+- **页面数据图表：** 读[数据图表选型与验收](references/data-charts.md)。小规模对比优先验证现有组件能否表达清楚；需要绘图库时，逐图比较可读性、交互和新增成本，再选实现。
 
-架构图、流程图、思维导图和其他结构化图示使用 [`joyally-diagrams`](../joyally-diagrams/SKILL.md)。历史制图命令需要同级安装 `joyally-diagrams`，由兼容入口直达新 Skill。
+系统拓扑、流程、关系和思维导图使用 `joyally-diagrams`。两类图可并排说明同一主题，例如分开表达任务调用链与各环节耗时。历史制图命令需要同级安装 `joyally-diagrams`，由兼容入口直达新 Skill。
 
 ## Output Convention
 
