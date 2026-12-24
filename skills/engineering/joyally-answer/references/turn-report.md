@@ -7,6 +7,7 @@ Apply [the public-value interpretation](alibaba-reporting.md) to the judgment be
 | Request | Answer floor | Typical form |
 | --- | --- | --- |
 | Direct fact, skill inventory, correction, or short explanation | Answer the exact question first; add one decisive basis or limitation if needed. | One or two paragraphs. |
+| How a fix works or which approach was used | Name the implementation point, trigger, changed handling, and downstream effect. | A short walkthrough in execution order, with a code link when it helps. |
 | Recommendation or diagnosis | State the recommended choice or most supported cause, decisive evidence, and the tradeoff or uncertainty that could change it. | Short prose; compare options only when real alternatives exist. |
 | Progress, delivery, review, release, or decision handoff | State user outcome versus target, real lifecycle state, evidence, controlling gap, and required next action. | Structured report when it makes a decision easier. |
 
@@ -35,7 +36,7 @@ Do not create a topic for one short sentence that reads better in the conclusion
 
 ### Sentence-level rules
 
-- Write result before effort: “Chromium 验收通过” before “修改了 3 个文件”.
+- For delivery status, write result before effort. For implementation questions, write the mechanism first and use code or state transitions to explain how it works.
 - Pair a number with its meaning: baseline or target, actual, time window, scope, and decision consequence.
 - Mark inference and recommendation explicitly; do not write them as observed facts.
 - Distinguish `已实现`, `测试通过`, `已提交`, `已推送`, `已部署`, and `用户已验收`.

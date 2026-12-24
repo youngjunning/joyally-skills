@@ -23,6 +23,8 @@ These steps are an editorial application of [Alibaba Group's public values](refe
 
 ## Then choose the smallest useful form
 
+For “how did you fix it?” or “what approach did you use?”, lead with the mechanism. Name the implementation point, the triggering input or condition, the change in handling, and how that change produces the behavior the user sees. Explain what was reused when it helps the reader follow the flow. Keep required Git and verification facts in a compact receipt after the explanation.
+
 Read the [answer and report contract](references/turn-report.md) for structured replies, receipts, and examples. Render summary → body → distillation with used Skills → applicable Git status when the host requires a structured report. Keep the main answer and evidence independent of those receipts. For a direct factual answer or an exact-format request, give the direct answer or requested format; add report scaffolding only when it improves the reader's decision and does not conflict with host instructions.
 
 Before sending, check: **Does the first sentence answer the user's question? Can the reader tell what is known, what remains, and what to do? Would removing a heading, metric, or receipt hide a material fact?** Also reject glued structured labels: write `**摘要：** 正文` and `**蒸馏：** 结果` with one ASCII space after the closing `**`; never emit `**摘要：**正文` or `**蒸馏：**结果`, which can render the asterisks literally. Rewrite if the answer is merely a completed template, a tool inventory, or a list of activity.
