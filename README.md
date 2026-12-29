@@ -83,7 +83,7 @@ git clone --branch v0.1.0 https://github.com/youngjunning/joyally-skills.git
 | 为产品制作或重做整套主题，避免只换配色 | [Joyally 主题制作](skills/design/joyally-theme/SKILL.md) |
 | 写文章、绘本或建设内容站点 | [Joyally Writing](skills/writing/joyally-writing/SKILL.md)、[Joyally Fiction](skills/writing/joyally-fiction/SKILL.md)、[adsense-site-builder](skills/publishing/adsense-site-builder/SKILL.md) |
 | 从 B 站、微信等视频链接或音视频文件提取字幕、时间点与结构化内容 | [Joyally Media](skills/productivity/joyally-media/SKILL.md) |
-| 把复杂解释、比较或决策做成可回看的一页 HTML 回答 | [Joyally Answer Page](skills/productivity/joyally-answer-page/SKILL.md) |
+| 把复杂解释、比较或决策做成可回看的一页 HTML 回答 | [Joyally Page](skills/productivity/joyally-page/SKILL.md) |
 | 本地整理对话、笔记和资料，不部署也可使用 | [distill-me](https://github.com/youngjunning/distill-me) |
 | 维护硅基紫升与硅基俊宁的资料、项目方案、工作脉络与定向同步 | [distill-zisheng](https://github.com/youngjunning/distill-zisheng) |
 
@@ -149,11 +149,11 @@ Joyally Design 只在[独立仓库](https://github.com/youngjunning/joyally-desi
 | 技能 | 用途 |
 | --- | --- |
 | [Joyally Media](skills/productivity/joyally-media/SKILL.md) | B 站、微信等视频链接和音视频文件的字幕、时间线、关键画面与证据化内容提取 |
-| [Joyally Answer Page](skills/productivity/joyally-answer-page/SKILL.md) | 复杂回答的内容结构、证据与一页 HTML 交付，版式复用 Joyally Design |
+| [Joyally Page](skills/productivity/joyally-page/SKILL.md) | 复杂回答的内容结构、证据与一页 HTML 交付，版式复用 Joyally Design |
 | [distill-me](https://github.com/youngjunning/distill-me) | 用零部署本地工作台整理材料与草稿，栏目可自由取舍 |
 | [distill-zisheng](https://github.com/youngjunning/distill-zisheng) | 独立维护硅基紫升与硅基俊宁的资料、项目方案、工作脉络与定向内容同步 |
 
-Joyally Design、Joyally Charts、Joyally Diagrams、Joyally Motion、Joyally Voice、Joyally Music、Joyally 主题制作、Joyally image、Joyally Writing、Joyally Fiction、Joyally Media、Joyally Answer Page 和 Joyally Clean 的安装与调用标识分别为 `joyally-design`、`joyally-charts`、`joyally-diagrams`、`joyally-motion`、`joyally-voice`、`joyally-music`、`joyally-theme`、`joyally-image`、`joyally-writing`、`joyally-fiction`、`joyally-media`、`joyally-answer-page` 和 `joyally-clean`。机器可读目录见 [catalog.json](catalog.json)。
+Joyally Design、Joyally Charts、Joyally Diagrams、Joyally Motion、Joyally Voice、Joyally Music、Joyally 主题制作、Joyally image、Joyally Writing、Joyally Fiction、Joyally Media、Joyally Page 和 Joyally Clean 的安装与调用标识分别为 `joyally-design`、`joyally-charts`、`joyally-diagrams`、`joyally-motion`、`joyally-voice`、`joyally-music`、`joyally-theme`、`joyally-image`、`joyally-writing`、`joyally-fiction`、`joyally-media`、`joyally-page` 和 `joyally-clean`。机器可读目录见 [catalog.json](catalog.json)。
 
 整片制作与质量整改用 `joyally-video`。GPT-6.3 Astra 按现有工程组织分镜、调用工具、检查导出并返修。单一引擎能完成时沿用原工作流，指定双框架时由 Remotion 制作镜头、HyperFrames 总合成。单独配音、作曲或提取内容仍交原专项。
 

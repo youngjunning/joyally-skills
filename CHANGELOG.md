@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29
+
+1. 将 `joyally-answer-page` 更名为 `joyally-page`，同步安装与调用标识。原有一页 HTML 回答流程继续沿用。
+
 ## 2026-12-15
 
 1. 新增 `joyally-diagrams`，接管静态架构图、交互结构图、Markmap 思维导图和随包 Archify 运行时。`joyally-charts` 负责数据图表并保留旧制图命令的兼容入口。`joyally-image` 按需为图示生成位图素材。

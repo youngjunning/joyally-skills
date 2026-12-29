@@ -1,12 +1,12 @@
 ---
-name: joyally-answer-page
+name: joyally-page
 description: Turn a complex explanation, comparison, decision, or plan into a readable one-page HTML answer when a visual artifact helps the reader revisit or share it. Use Joyally Design's static one-pager workflow for layout and rendering. Keep ordinary short answers in chat; formal reports and product pages follow their own workflows.
 metadata:
   author: 杨俊宁
   email: luozhu2021@gmail.com
 ---
 
-# Joyally Answer Page
+# Joyally Page
 
 Answer the question in chat, then provide a portable one-page HTML when the relationships are easier to understand in a page than in prose. The page carries the conclusion, the minimum explanation needed to understand it, source links, and any limits or open decisions. It is an answer artifact, not a new design system.
 
