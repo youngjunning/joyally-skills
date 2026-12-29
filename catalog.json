@@ -60,6 +60,12 @@
     "summary": "核对 npm 开发版本、registry 标签、发布制品和消费者的精确依赖"
   },
   {
+    "name": "joyally-chrome-extensions",
+    "category": "engineering",
+    "path": "skills/engineering/joyally-chrome-extensions",
+    "summary": "Chrome MV3 扩展开发与验收，包含独立的官方 chrome-extensions 子 Skill 和 Joyally 排障经验"
+  },
+  {
     "name": "joyally-writing",
     "category": "writing",
     "path": "skills/writing/joyally-writing",

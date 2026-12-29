@@ -2,6 +2,7 @@
 
 ## 2026-12-29
 
+2. 新增 `joyally-chrome-extensions`，原样收录固定版本的 Chrome 官方 `chrome-extensions` 子 Skill，另附 CSS 兼容、随包资源、原扩展重载、后台冷启动和页面切换的排障经验。
 1. 将 `joyally-answer-page` 更名为 `joyally-page`，同步安装与调用标识。原有一页 HTML 回答流程继续沿用。
 
 ## 2026-12-15

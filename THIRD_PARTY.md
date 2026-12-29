@@ -1,11 +1,12 @@
 # 第三方来源
 
-本仓库只整合本人维护的技能。第三方技能的本机安装不纳入自有技能源；请按其原仓库维护和许可使用。
+本仓库维护自有技能。随包提供的第三方材料在下表登记，保留各自的维护源和许可证。
 
 各技能内已有来源说明与许可证保留原位：
 
 | 技能 | 说明 |
 | --- | --- |
+| joyally-chrome-extensions | [第三方声明](skills/engineering/joyally-chrome-extensions/NOTICE.md)记录 Google Chrome 官方 `chrome-extensions` 子 Skill 的固定版本、Apache-2.0 许可证和更新方法 |
 | joyally-diagrams | [第三方声明](skills/design/joyally-diagrams/THIRD_PARTY_NOTICES.md)记录随包 Archify 版本、许可证与修改范围 |
 | tauri-skills | [NOTICE](skills/engineering/tauri-skills/NOTICE) 记录社区参考与 MIT 来源；未许可的参考文本未复制 |
 | joyally-fiction | `references/*attribution.md` 保留小说写作与 deslop 参考的归属及使用说明；`story-human-drafting.md` 标注熊叔的茅草屋视频启发并独立改写工作流，未复制其完整提示词 |

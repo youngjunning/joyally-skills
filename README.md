@@ -59,6 +59,7 @@ git clone --branch v0.1.0 https://github.com/youngjunning/joyally-skills.git
 | --- | --- |
 | 判断产品方向、渐进推演系统边界或设计 AI Agent 方案 | [JoyStack joy-arch](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-arch) |
 | 拆解现有网站、App 或游戏，并边研究边实现、验证可玩的功能切片 | [joyally-craft](skills/engineering/joyally-craft/SKILL.md) |
+| 开发、排查或验收 Chrome Manifest V3 扩展 | [joyally-chrome-extensions](skills/engineering/joyally-chrome-extensions/SKILL.md) |
 | 开发或评审 Agent 驱动的浏览器扩展，避免脚本写死业务流程 | [joyally-aice](skills/engineering/joyally-aice/SKILL.md) |
 | 审计网页加载、交互、长会话、内存或发布性能回归 | [joyally-web-perf](skills/engineering/joyally-web-perf/SKILL.md) |
 | PostgreSQL / Prisma 建模、迁移验收、阿里云 RDS 与 DMS 平台专项 | [JoyStack joy-pg](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-pg) |
@@ -105,6 +106,7 @@ Joyally Design 只在[独立仓库](https://github.com/youngjunning/joyally-desi
 | --- | --- |
 | [JoyStack joy-arch](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-arch) | 渐进式业务产品判断、AI 架构与 Skill、Agent、数字员工交付 |
 | [joyally-craft](skills/engineering/joyally-craft/SKILL.md) | 编排 Craft Anything、REA 与按需 Ghidra，边拆解边独立实现并验证纵向切片 |
+| [joyally-chrome-extensions](skills/engineering/joyally-chrome-extensions/SKILL.md) | 独立收录官方 `chrome-extensions` 子 Skill，补充 CSS 兼容、Chrome 重载、后台冷启动和文档切换排障 |
 | [joyally-aice](skills/engineering/joyally-aice/SKILL.md) | Agent 驱动浏览器扩展的 runtime、页面观察、业务 Skill 与受保护工具边界 |
 | [joyally-web-perf](skills/engineering/joyally-web-perf/SKILL.md) | 可复现的 lab/field 性能审计、用户流 Trace、长会话内存分析、基线对比与预算门禁 |
 | [joyally-aliyun](skills/engineering/joyally-aliyun/SKILL.md) | 阿里云官方 Domain CLI 的身份核对、DNS 记录预览、写入与回验 |
