@@ -56,6 +56,8 @@ Astra 负责读项目、定镜头、写代码、调用工具并根据输出返�
 
 需要在 Python、Motion Canvas、Three.js、Blender 之间选择画面实现，或镜头需要真实 3D 遮挡、地形、材质与运镜时，读[视频画面工具选型与 Blender 交接](references/visual-tool-routing.md)。先用代表镜头验证可见收益，再接入当前时间线；工具名单不等于本机已安装或本片已采用。
 
+用 AI 辅助搭建、迭代 3D 镜头，或要把 Blender 资产交到 Three.js，读[Blender 与 Three.js 的 3D 镜头流程](references/blender-threejs-production.md)。保留可编辑源，从镜头帧号驱动场景，逐帧回查后再接入现有总时间线。
+
 本流程不授予子Agent、云端上传、发布或付费调用权限。独立代码复查按当前工程规则；它不能替代观众视听验收。
 
 ## 1. 先定叙事与镜头
