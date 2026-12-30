@@ -8,6 +8,8 @@ metadata:
 
 # Joyally Charts
 
+此目录供旧安装继续使用。现行版本和协作规则见 [Joyally Images](https://github.com/youngjunning/joyally-images)。
+
 先确认读者要从数据中判断什么、真实数据与来源、图表所在的产品、交互要求、目标视口和可编辑源。页面整体布局、品牌方向和语义色由 `joyally-design` 提供；本 Skill 负责图表类型、实现、数据语义、运行时和图表内部验收。同一项目可以按图表任务并用多种方案。已有项目先核对其实际使用的方案。
 
 ## Type Routing

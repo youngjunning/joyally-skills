@@ -15,25 +15,25 @@
     "name": "joyally-image",
     "category": "design",
     "path": "skills/design/joyally-image",
-    "summary": "图像与漫画制作、真实 3D 建模、角色拓扑材质与骨骼脸部绑定、资产验收"
+    "summary": "图像与漫画制作及真实 3D 资产。兼容快照，现行版本在 Joyally Images 维护"
   },
   {
     "name": "joyally-icons",
     "category": "design",
     "path": "skills/design/joyally-icons",
-    "summary": "产品图标、导航图标、品牌标记及应用图标的设计、实现与小尺寸验收"
+    "summary": "产品、导航、品牌和平台图标。兼容快照，现行版本在 Joyally Images 维护"
   },
   {
     "name": "joyally-charts",
     "category": "design",
     "path": "skills/design/joyally-charts",
-    "summary": "数据图表的选型、实现与逐图验收"
+    "summary": "数据图表选型和验收。兼容快照，现行版本在 Joyally Images 维护"
   },
   {
     "name": "joyally-diagrams",
     "category": "design",
     "path": "skills/design/joyally-diagrams",
-    "summary": "技术配图选型、可编辑 draw.io、静态架构图、交互结构图与思维导图"
+    "summary": "技术配图和可编辑结构图。兼容快照，现行版本在 Joyally Images 维护"
   },
   {
     "name": "joyally-spotlight",

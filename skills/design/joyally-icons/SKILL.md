@@ -8,6 +8,8 @@ metadata:
 
 # Joyally Icons
 
+此目录供旧安装继续使用。现行版本和协作规则见 [Joyally Images](https://github.com/youngjunning/joyally-images)。
+
 以实际显示位置和尺寸定义图标，而不是只评价放大的源图。先确认对象、动作或状态、已有品牌和图标体系、平台、背景、交付格式与项目现有资产；存量产品优先延续一致的图标语言。
 
 ## 分工

@@ -18,6 +18,12 @@ npx skills add youngjunning/joyally-skills
 npx skills add youngjunning/joyally-design -g
 ```
 
+Image、Diagrams、Charts 和 Icons 的现行版本统一在 [Joyally Images](https://github.com/youngjunning/joyally-images) 维护。本仓库保留同名技能的兼容快照，便于继续使用已有安装和固定版本。新安装可从新仓库选取技能：
+
+```bash
+npx skills add youngjunning/joyally-images --skill joyally-image -g
+```
+
 `skills` CLI 的 Agent 选择与目标位置以安装时显示的选项为准。安装第三方工具不代表本仓库提供其服务、账号或额度。
 
 维护者也可以使用同一个 checkout，通过软链接安装；以后 `git pull` 即可更新源文件：
@@ -53,7 +59,7 @@ git clone --branch v0.1.0 https://github.com/youngjunning/joyally-skills.git
 
 ## 按问题找技能
 
-本页只列出由本仓库 `catalog.json` 管理的技能，不收录其他独立仓库的 Skill。
+本页提供本仓库的技能目录和已迁移能力的维护入口。
 
 | 你要解决的问题 | 从这里开始 |
 | --- | --- |
@@ -70,10 +76,10 @@ git clone --branch v0.1.0 https://github.com/youngjunning/joyally-skills.git
 | 判断 Git 改动是否应自动提交和推送，并安全收尾 | [JoyStack joy-git](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-git) |
 | 让独立 reviewer 自动复查、修正并复验实质代码改动 | [JoyStack joy-loop](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-loop) |
 | 用阿里云官方 CLI 查询、变更和回验域名 DNS 解析 | [joyally-aliyun](skills/engineering/joyally-aliyun/SKILL.md) |
-| 生成图像、漫画或真实 3D 资产 | [Joyally image](skills/design/joyally-image/SKILL.md) |
-| 设计产品图标、导航图标或 App 图标 | [Joyally Icons](skills/design/joyally-icons/SKILL.md) |
-| 制作统计图、仪表盘或交互数据图表 | [Joyally Charts](skills/design/joyally-charts/SKILL.md) |
-| 选技术文章配图，制作 draw.io、架构图、流程图、思维导图或交互结构图 | [Joyally Diagrams](skills/design/joyally-diagrams/SKILL.md) |
+| 生成图像、漫画或真实 3D 资产 | [Joyally Image](https://github.com/youngjunning/joyally-images/tree/main/skills/design/joyally-image) |
+| 设计产品图标、导航图标或 App 图标 | [Joyally Icons](https://github.com/youngjunning/joyally-images/tree/main/skills/design/joyally-icons) |
+| 制作统计图、仪表盘或交互数据图表 | [Joyally Charts](https://github.com/youngjunning/joyally-images/tree/main/skills/design/joyally-charts) |
+| 选技术文章配图，制作 draw.io、架构图、流程图、思维导图或交互结构图 | [Joyally Diagrams](https://github.com/youngjunning/joyally-images/tree/main/skills/design/joyally-diagrams) |
 | 自动留存关键操作截图、找回写作素材或制作脱敏演示 | [JoyStack Spotlight](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-spotlight)（[旧名兼容入口](skills/design/joyally-spotlight/SKILL.md)） |
 | 统一设计、制作 HTML 报告或 HTML PPT | [Joyally Design 独立仓库](https://github.com/youngjunning/joyally-design) |
 | 设计、实现或评审 Web、产品界面与实时交互动效 | [Joyally Motion](skills/design/joyally-motion/SKILL.md) |
@@ -120,10 +126,10 @@ Joyally Design 只在[独立仓库](https://github.com/youngjunning/joyally-desi
 
 | 技能 | 用途 |
 | --- | --- |
-| [Joyally image](skills/design/joyally-image/SKILL.md) | 图像与漫画制作、真实 3D 建模、角色拓扑材质与骨骼脸部绑定、资产验收 |
-| [Joyally Icons](skills/design/joyally-icons/SKILL.md) | 产品图标、导航图标、品牌标记及应用图标的小尺寸验收 |
-| [Joyally Charts](skills/design/joyally-charts/SKILL.md) | 数据图表的选型、实现与逐图验收 |
-| [Joyally Diagrams](skills/design/joyally-diagrams/SKILL.md) | 技术配图选型、可编辑 draw.io、静态架构图、交互结构图与思维导图 |
+| [Joyally Image 兼容快照](skills/design/joyally-image/SKILL.md) | 图像与漫画制作、真实 3D 建模、角色拓扑材质与骨骼脸部绑定、资产验收 |
+| [Joyally Icons 兼容快照](skills/design/joyally-icons/SKILL.md) | 产品图标、导航图标、品牌标记及应用图标的小尺寸验收 |
+| [Joyally Charts 兼容快照](skills/design/joyally-charts/SKILL.md) | 数据图表的选型、实现与逐图验收 |
+| [Joyally Diagrams 兼容快照](skills/design/joyally-diagrams/SKILL.md) | 技术配图选型、可编辑 draw.io、静态架构图、交互结构图与思维导图 |
 | [Joyally Spotlight](skills/design/joyally-spotlight/SKILL.md) | 关键操作截图私有归档与检索；真实演示素材扫描、遮盖与成品复核 |
 | [Joyally Design](https://github.com/youngjunning/joyally-design) | 独立维护的统一设计、HTML 报告与 HTML PPT 能力 |
 | [Joyally Motion](skills/design/joyally-motion/SKILL.md) | Web 与产品界面动效、交互角色、实时 2D/3D 与物理效果的意图、选型、实现和验收 |

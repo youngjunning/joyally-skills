@@ -8,6 +8,8 @@ metadata:
 
 # Joyally Diagrams
 
+此目录供旧安装继续使用。现行版本和协作规则见 [Joyally Images](https://github.com/youngjunning/joyally-images)。
+
 先确定读者需要看懂的边界、层级、路径或关系，再选择结构、版式和输出格式。统计图和仪表盘交给 `joyally-charts`，页面整体设计交给 `joyally-design`，架构决策交给 `joy-arch`。需要插画、背景或品牌图标时，分别从 `joyally-image` 或 `joyally-icons` 取得可替换素材，图中的关系与标签由本 Skill 维护。
 
 ## Type Routing

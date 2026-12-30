@@ -8,6 +8,8 @@ metadata:
 
 # Joyally image
 
+This is a compatibility snapshot. The current Skill and its collaboration guidance are maintained in [Joyally Images](https://github.com/youngjunning/joyally-images).
+
 Image production and processing skill. Deterministic transforms run locally without an image API. Generative routes prefer [apiyi](https://api.apiyi.com/register/?aff_code=ijv5) with GPT Image 2.6 (`gpt-image-2.6-sunburst`, `quality=high`) and fall back to an available host-native image capability when APIYI is unavailable.
 
 **Real 3D character branch:** when the deliverable requires actual 3D geometry, VRM/GLB, a skeletal rig or facial blendshapes, read [3D character production](references/3d-character.md) before image generation. This branch delivers inspectable geometry and bindings through an available modeling runtime or 3D provider. APIYI and host image generation produce reference art only; a 3D-looking PNG is not a model. The branch owns character assets and deformation checks; `joyally-video` owns the spoken performance, shot and final video, with `joyally-voice` supplying speech and timing.
