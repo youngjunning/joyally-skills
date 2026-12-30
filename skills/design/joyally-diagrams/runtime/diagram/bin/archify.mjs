@@ -2205,7 +2205,7 @@ const COMMAND_USAGE = {
   'visual-check': '<output.html> [--json|--summary] [--require-provenance] [--out-dir <dir>]',
   guide: '[scenario or question] [--json] [--lang en|zh]',
   brands: ['[name, alias, domain, or category] [--json]', 'capture <url> [--json]'],
-  examples: '',
+  examples: '[output-directory]',
   doctor: '',
   demo: '[output-directory]',
 };
@@ -6001,8 +6001,9 @@ async function commandFinalize(rawArgs) {
 function commandExamples(args) {
   const unknown = args.find((arg) => arg.startsWith('--'));
   if (unknown) fail(`Unknown examples option "${unknown}".`);
-  if (args.length) fail(usage());
-  const result = runNode([path.join(skillRoot, 'scripts/render-examples.mjs')], { cwd: skillRoot });
+  if (args.length > 1) fail(usage());
+  const outputDirectory = args.length ? [path.resolve(args[0])] : [];
+  const result = runNode([path.join(skillRoot, 'scripts/render-examples.mjs'), ...outputDirectory], { cwd: skillRoot });
   if (result.status !== 0) exitFrom(result);
 }
 

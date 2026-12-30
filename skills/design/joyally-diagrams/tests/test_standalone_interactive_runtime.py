@@ -48,6 +48,23 @@ class StandaloneInteractiveRuntimeTest(unittest.TestCase):
         result = self.run_cli("doctor")
         self.assertIn("Joyally Diagrams diagrams are ready.", result.stdout)
 
+    def test_examples_render_the_bundled_types_to_a_separate_directory(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            self.run_cli("examples", directory)
+            pages = {file.name for file in Path(directory).glob("*.html")}
+            self.assertEqual(
+                pages,
+                {
+                    "workflow-agent-tool-call-rendered.html", "sequence-cache-miss-request.html",
+                    "dataflow-product-analytics.html", "lifecycle-agent-run.html",
+                    "web-app-rendered.html", "appointment-portal-context.html",
+                    "appointment-portal-containers.html", "erd-orders-rendered.html",
+                    "tree-payment-platform-rendered.html", "class-payments-rendered.html",
+                    "timeline-payment-incident-rendered.html", "waterfall-checkout-request-rendered.html",
+                    "delivery-explainer.html",
+                },
+            )
+
     def test_palette_snapshot_matches_all_runtime_surfaces(self) -> None:
         result = subprocess.run(
             ["python3", str(THEME_VALIDATOR)],
