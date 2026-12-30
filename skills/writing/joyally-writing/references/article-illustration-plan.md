@@ -1,6 +1,6 @@
 # Article illustration planning
 
-Use this workflow when an article, ATA, tutorial, report, or document needs inline figures rather than only a cover. The writing workflow owns why each figure exists, which claims it may express, where it belongs, and the caption and alt text. `joyally-image` owns static or interactive diagram and raster-artwork production; `joyally-design` may supply a broader visual system and design acceptance.
+Use this workflow when an article, ATA, tutorial, report, or document needs inline figures rather than only a cover. Writing owns the reader question, evidence, placement, caption, and alt text. `joyally-diagrams` owns static and interactive structure, labels, and diagram delivery. `joyally-image` owns generated illustrations and optional text-free raster layers. `joyally-design` may supply a broader visual system and design acceptance.
 
 ## Plan from reader questions
 
