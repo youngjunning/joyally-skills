@@ -72,7 +72,7 @@ git clone --branch v0.1.0 https://github.com/youngjunning/joyally-skills.git
 | 生成图像、漫画或真实 3D 资产 | [Joyally image](skills/design/joyally-image/SKILL.md) |
 | 设计产品图标、导航图标或 App 图标 | [Joyally Icons](skills/design/joyally-icons/SKILL.md) |
 | 制作统计图、仪表盘或交互数据图表 | [Joyally Charts](skills/design/joyally-charts/SKILL.md) |
-| 制作架构图、流程图、思维导图或交互结构图 | [Joyally Diagrams](skills/design/joyally-diagrams/SKILL.md) |
+| 选技术文章配图，制作 draw.io、架构图、流程图、思维导图或交互结构图 | [Joyally Diagrams](skills/design/joyally-diagrams/SKILL.md) |
 | 自动留存关键操作截图、找回写作素材或制作脱敏演示 | [JoyStack Spotlight](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-spotlight)（[旧名兼容入口](skills/design/joyally-spotlight/SKILL.md)） |
 | 统一设计、制作 HTML 报告或 HTML PPT | [Joyally Design 独立仓库](https://github.com/youngjunning/joyally-design) |
 | 设计、实现或评审 Web、产品界面与实时交互动效 | [Joyally Motion](skills/design/joyally-motion/SKILL.md) |
@@ -121,7 +121,7 @@ Joyally Design 只在[独立仓库](https://github.com/youngjunning/joyally-desi
 | [Joyally image](skills/design/joyally-image/SKILL.md) | 图像与漫画制作、真实 3D 建模、角色拓扑材质与骨骼脸部绑定、资产验收 |
 | [Joyally Icons](skills/design/joyally-icons/SKILL.md) | 产品图标、导航图标、品牌标记及应用图标的小尺寸验收 |
 | [Joyally Charts](skills/design/joyally-charts/SKILL.md) | 数据图表的选型、实现与逐图验收 |
-| [Joyally Diagrams](skills/design/joyally-diagrams/SKILL.md) | 静态架构图、交互结构图、思维导图的制作、运行时与验收 |
+| [Joyally Diagrams](skills/design/joyally-diagrams/SKILL.md) | 技术配图选型、可编辑 draw.io、静态架构图、交互结构图与思维导图 |
 | [Joyally Spotlight](skills/design/joyally-spotlight/SKILL.md) | 关键操作截图私有归档与检索；真实演示素材扫描、遮盖与成品复核 |
 | [Joyally Design](https://github.com/youngjunning/joyally-design) | 独立维护的统一设计、HTML 报告与 HTML PPT 能力 |
 | [Joyally Motion](skills/design/joyally-motion/SKILL.md) | Web 与产品界面动效、交互角色、实时 2D/3D 与物理效果的意图、选型、实现和验收 |
