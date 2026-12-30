@@ -157,6 +157,8 @@ Joyally Design、Joyally Charts、Joyally Diagrams、Joyally Motion、Joyally Vo
 
 整片制作与质量整改用 `joyally-video`。GPT-6.3 Astra 按现有工程组织分镜、调用工具、检查导出并返修。单一引擎能完成时沿用原工作流，指定双框架时由 Remotion 制作镜头、HyperFrames 总合成。单独配音、作曲或提取内容仍交原专项。
 
+需要代码驱动的 3D 镜头时，见[Blender 与 Three.js 的 3D 镜头流程](skills/design/joyally-video/references/blender-threejs-production.md)。从源资产、GLB 导入和确定性取帧开始，按实际画面回验后接回现有时间线。
+
 ## 使用与维护
 
 按 Agent 支持的方式调用技能，例如 `$joyally-design`，或描述任务让 Agent 按匹配条件选择。部分技能依赖浏览器、Computer Use、图像服务或额外工具，具体前提见对应入口；静态校验不代表这些外部能力已完成验收。
