@@ -1,6 +1,6 @@
 ---
 name: joyally-diagrams
-description: 制作和验收静态架构图、流程图、关系图、思维导图和动态交互结构图。负责可编辑源、随包制图运行时、静态图片与交互 HTML 交付。
+description: 制作和验收技术文章配图、架构图、流程图、关系图、思维导图和交互结构图。负责原生 draw.io、精确 SVG、静态图片与交互 HTML，按文章问题选择构图和交付格式。
 metadata:
   author: 杨俊宁
   email: luozhu2021@gmail.com
@@ -14,6 +14,8 @@ metadata:
 
 先依据用途选静态图或交互图。正文里的说明图优先满足在目标阅读尺寸直接看懂；确需逐层展开、沿路径追踪或让读者筛选时，使用交互图。有多种交付格式时从同一份语义源导出。
 
+- **技术文章、教程、README 配图，或只选图、审图：** 先读[技术配图](references/technical-illustrations.md)。从读者要回答的问题选择画面结构，沿用现有图源或交付所需媒介。独立概念插画交给 `joyally-image`，可核对的关系与文字由本 Skill 绘制。
+- **原生 `.drawio`、拖动节点和修改连线、已有 draw.io 文件编辑或导出：** 读[可编辑 draw.io 图](references/drawio.md)。保留绑定端点的原生图元，按需求附实际预览或导出。
 - **静态架构、知识、流程或关系图：** 读[结构化静态图](references/knowledge-map.md)；系统调用关系可读[系统架构关系图](references/system-architecture-relationships.md)。静态架构图还要读[静态架构分析](references/static-architecture-analysis.md)，在制图前生成语义与路由指导，在制图过程中把布局缺陷归一成可执行诊断，并在成图后提供路径、上下游、循环、枢纽和版本差异分析。图中的节点、文字、连线、方向和状态用确定性 HTML/CSS/SVG 绘制，运行相应布局校验并检查实际导出画面。只有需要生成不含文字的背景时才使用 `joyally-image`。
 - **软件架构视角选型：** 读[架构视角](references/architecture-viewpoints.md)。C4 系统上下文图和容器图使用各自的显式语义画像；组件、代码和部署视角目前单独核对语义，不把通用图形类型当成标准符合性证明。
 - **可点击、缩放、编辑、聚焦或探索的结构化图：** 读[交互图](references/interactive-diagram.md)；嵌入报告或产品时读[嵌入契约](references/embedding.md)。使用本 Skill 的 `scripts/joyally-diagram.mjs` 和 `runtime/diagram`，保留类型化 JSON 源、交互 HTML 与静态预览。
