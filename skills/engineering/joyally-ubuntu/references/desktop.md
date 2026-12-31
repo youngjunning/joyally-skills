@@ -34,7 +34,10 @@ gsettings set org.gnome.desktop.screensaver lock-delay 'uint32 0'
 
 1. 用 `loginctl show-session <会话ID> -p LockedHint -p State` 确认目标桌面会话真的锁住了。用 `journalctl --since` 核对锁屏期间是否发生挂起或恢复。
 2. 分别检查 Wi-Fi、网络隧道、DNS 和任务端点。用 `nmcli -t -f TYPE,STATE device status` 检查连接，`getent ahosts <任务域名>` 检查解析，再从任务实际运行的环境访问验证端点。宿主联网成功只说明宿主路径可用，浏览器内模拟器或容器的中继需要单独排查。
-3. 用 `systemctl --user list-timers` 和 `journalctl --user -u <服务名>` 核对调度与运行输出。真实锁屏测试用一次性定时任务记录时间、锁屏状态、目标操作及结果。涉及表格时检查锁屏期间新增的真实业务数据。仅访问本机 ADB 或写入测试行不足以验证联网查价等业务能力。
-4. 需要依赖常驻浏览器的任务，还要核对标签页是否存活和 ADB 是否在线。存在多台安卓设备时用 `adb devices -l` 核对目标，后续设备命令使用 `adb -s <序列号>`。单纯测试锁屏无需调整开机登录或启用用户服务 linger。
+3. 用 `systemctl --user list-timers` 和 `journalctl --user -u <服务名>` 核对调度与运行输出。真实锁屏测试用一次性定时任务记录时间、锁屏状态、目标操作及结果。涉及表格时检查锁屏期间新增的真实业务数据。单纯测试锁屏无需调整开机登录或启用用户服务 linger。
 
 参考 [systemd.timer](https://www.freedesktop.org/software/systemd/man/latest/systemd.timer.html) 和 [loginctl](https://www.freedesktop.org/software/systemd/man/latest/loginctl.html) 核对计时、会话和日志行为。
+
+## 可选的安卓自动化
+
+明确要使用 WasmDroid 或 ADB 时才读这一节。WasmDroid 任务要核对浏览器标签页是否存活、安卓实例能否联网，以及启用 ADB 时设备是否仍在线。存在多台安卓设备时用 `adb devices -l` 核对目标，后续设备命令使用 `adb -s <序列号>`。ADB 探测成功只验证调试连接，真实业务数据要在目标 App 中核对。

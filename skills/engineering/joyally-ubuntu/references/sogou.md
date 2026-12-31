@@ -2,6 +2,12 @@
 
 先查 [搜狗 Linux 安装指南](https://pinyin.sogou.com/linux/help.php) 和 [软件下载页](https://pinyin.sogou.com/linux/) 的适用版本与架构。Ubuntu 版本升级可能改变 `im-config` 菜单、Qt 依赖和图形会话。下列 Fcitx 4 兼容方式源自本机经验。
 
+## 初始化或恢复桌面
+
+1. 核对 Ubuntu 版本和 `dpkg --print-architecture`，再通过 `dpkg-query -W sogoupinyin fcitx-bin` 检查已有安装。已有可用的搜狗和输入法框架时保留现有配置。
+2. 缺少搜狗时，从官网取得适用的安装包。用 `dpkg-deb -f ./<安装包>.deb Package Version Architecture Depends` 检查包信息，再按对应版本的官方指南安装。使用 APT 安装本地包时，以 `sudo apt install ./<安装包>.deb` 处理依赖。遇到发行版没有的依赖，先定位兼容性问题。
+3. 选用该版本支持的输入法框架，在用户会话中启用搜狗，再按本文末尾的验收方式测试候选、上屏和中英文切换。
+
 ## 按症状排查
 
 | 症状 | 首轮检查 |
