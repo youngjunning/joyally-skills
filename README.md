@@ -59,23 +59,16 @@ git clone --branch v0.1.0 https://github.com/youngjunning/joyally-skills.git
 
 ## 按问题找技能
 
-本页提供本仓库的技能目录和已迁移能力的维护入口。
-
 | 你要解决的问题 | 从这里开始 |
 | --- | --- |
-| 判断产品方向、渐进推演系统边界或设计 AI Agent 方案 | [JoyStack joy-arch](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-arch) |
 | 拆解现有网站、App 或游戏，并边研究边实现、验证可玩的功能切片 | [joyally-craft](skills/engineering/joyally-craft/SKILL.md) |
 | 开发、排查或验收 Chrome Manifest V3 扩展 | [joyally-chrome-extensions](skills/engineering/joyally-chrome-extensions/SKILL.md) |
 | 配置 Ubuntu 桌面、修复搜狗输入法、排查锁屏与后台任务，或学习 Ubuntu 日常操作 | [joyally-ubuntu](skills/engineering/joyally-ubuntu/SKILL.md) |
 | 开发或评审 Agent 驱动的浏览器扩展，避免脚本写死业务流程 | [joyally-aice](skills/engineering/joyally-aice/SKILL.md) |
 | 审计网页加载、交互、长会话、内存或发布性能回归 | [joyally-web-perf](skills/engineering/joyally-web-perf/SKILL.md) |
-| PostgreSQL / Prisma 建模、迁移验收、阿里云 RDS 与 DMS 平台专项 | [JoyStack joy-pg](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-pg) |
 | 先回答问题，再用证据判断结果、差距与责任闭环；按需保留汇报回执 | [joyally-answer](skills/engineering/joyally-answer/SKILL.md) |
 | 清理 Codex 上下文与本地资产，或盘点 Mac 磁盘、缓存、应用残留与废弃目录 | [joyally-clean](skills/engineering/joyally-clean/SKILL.md) |
 | 核对 npm 开发版本、registry 标签和消费者锁定版本 | [joyally-package](skills/engineering/joyally-package/SKILL.md) |
-| 设计、实现、运行或治理测试与 AI/Agent evals，判断证据能否挡住真实回归 | [joy-test](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-test) |
-| 判断 Git 改动是否应自动提交和推送，并安全收尾 | [JoyStack joy-git](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-git) |
-| 让独立 reviewer 自动复查、修正并复验实质代码改动 | [JoyStack joy-loop](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-loop) |
 | 用阿里云官方 CLI 查询、变更和回验域名 DNS 解析 | [joyally-aliyun](skills/engineering/joyally-aliyun/SKILL.md) |
 | 生成图像、漫画或真实 3D 资产 | [Joyally Image](https://github.com/youngjunning/joyally-images/tree/main/skills/joyally-image) |
 | 设计产品图标、导航图标或 App 图标 | [Joyally Icons](https://github.com/youngjunning/joyally-images/tree/main/skills/joyally-icons) |
@@ -97,12 +90,6 @@ git clone --branch v0.1.0 https://github.com/youngjunning/joyally-skills.git
 
 Joyally Writing、Joyally Design 和 Joyally image 可分别独立完成写作、交互/版式设计和栅格图像任务，也可联合交付。联合任务只设一个整体主导 Skill：写作负责读者、事实、论证与准确文案，设计负责视觉方向、构图、信息层级、版式、品牌与审美验收，图像负责像素落成、身份连续性与图像技术验收。图像任务可由 Joyally image 主导整体交付，其中的设计阶段仍由 Joyally Design 主导。跨域变更回到责任 Skill，支持 Skill 不改写上游成果。使用任一 Skill 时，会对当前环境缺失的另两个 Skill 给出一次可选安装建议，不阻塞当前任务。
 
-测试能力于 2026-11-24 从 joyally-test 迁入 JoyStack 并改名 joy-test；本仓库不再分发旧入口，完整测试参考和来源归属随新模块维护。
-
-架构决策能力已从 joyally-arch 晋升为 [JoyStack joy-arch](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-arch)；本仓库不再分发旧入口。仓库名称 `joyally-skills` 保持不变。
-
-迁移安装：`npx skills add youngjunning/joystack --skill joy-arch -g`。已安装的旧 `joyally-arch` 需按原安装方式移除或替换；仓库内容迁移不会自动修改用户安装。
-
 Joyally Design 只在[独立仓库](https://github.com/youngjunning/joyally-design)维护和分发，本仓库不再保留兼容副本。已有的旧副本不会自动迁移；请按原安装方式移除或替换，并使用 `npx skills add youngjunning/joyally-design -g` 安装唯一维护源。
 
 ## 分类索引
@@ -111,7 +98,6 @@ Joyally Design 只在[独立仓库](https://github.com/youngjunning/joyally-desi
 
 | 技能 | 用途 |
 | --- | --- |
-| [JoyStack joy-arch](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-arch) | 渐进式业务产品判断、AI 架构与 Skill、Agent、数字员工交付 |
 | [joyally-craft](skills/engineering/joyally-craft/SKILL.md) | 编排 Craft Anything、REA 与按需 Ghidra，边拆解边独立实现并验证纵向切片 |
 | [joyally-chrome-extensions](skills/engineering/joyally-chrome-extensions/SKILL.md) | 独立收录官方 `chrome-extensions` 子 Skill，补充 CSS 兼容、Chrome 重载、后台冷启动和文档切换排障 |
 | [joyally-aice](skills/engineering/joyally-aice/SKILL.md) | Agent 驱动浏览器扩展的 runtime、页面观察、业务 Skill 与受保护工具边界 |
