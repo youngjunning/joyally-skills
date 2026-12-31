@@ -12,6 +12,12 @@
     "summary": "编排 Craft Anything、REA 与按需 Ghidra，边拆解现有产品、边独立实现并验证可工作的切片"
   },
   {
+    "name": "joyally-ubuntu",
+    "category": "engineering",
+    "path": "skills/engineering/joyally-ubuntu",
+    "summary": "Ubuntu 桌面和本机配置基线、搜狗输入法、锁屏与后台任务的配置、排障和教学"
+  },
+  {
     "name": "joyally-image",
     "category": "design",
     "path": "skills/design/joyally-image",

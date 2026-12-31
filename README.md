@@ -66,6 +66,7 @@ git clone --branch v0.1.0 https://github.com/youngjunning/joyally-skills.git
 | 判断产品方向、渐进推演系统边界或设计 AI Agent 方案 | [JoyStack joy-arch](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-arch) |
 | 拆解现有网站、App 或游戏，并边研究边实现、验证可玩的功能切片 | [joyally-craft](skills/engineering/joyally-craft/SKILL.md) |
 | 开发、排查或验收 Chrome Manifest V3 扩展 | [joyally-chrome-extensions](skills/engineering/joyally-chrome-extensions/SKILL.md) |
+| 配置 Ubuntu 桌面、修复搜狗输入法、排查锁屏与后台任务，或学习 Ubuntu 日常操作 | [joyally-ubuntu](skills/engineering/joyally-ubuntu/SKILL.md) |
 | 开发或评审 Agent 驱动的浏览器扩展，避免脚本写死业务流程 | [joyally-aice](skills/engineering/joyally-aice/SKILL.md) |
 | 审计网页加载、交互、长会话、内存或发布性能回归 | [joyally-web-perf](skills/engineering/joyally-web-perf/SKILL.md) |
 | PostgreSQL / Prisma 建模、迁移验收、阿里云 RDS 与 DMS 平台专项 | [JoyStack joy-pg](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-pg) |
@@ -121,6 +122,7 @@ Joyally Design 只在[独立仓库](https://github.com/youngjunning/joyally-desi
 | [joyally-package](skills/engineering/joyally-package/SKILL.md) | npm 版本盘点、发布前后核验、dist-tag 检查与消费者锁版 |
 | [tauri-skills](skills/engineering/tauri-skills/SKILL.md) | Tauri 2 安全边界与 Node.js sidecar |
 | [joyally-macos](skills/engineering/joyally-macos/SKILL.md) | 原生 macOS、SwiftUI 与 Instruments 工作流（含许可改编） |
+| [joyally-ubuntu](skills/engineering/joyally-ubuntu/SKILL.md) | Ubuntu 桌面与本机配置基线、搜狗输入法、故障排查与操作教学 |
 
 ### Design
 

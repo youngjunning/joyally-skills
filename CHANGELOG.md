@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-31
+
+1. 新增 `joyally-ubuntu`，提供 Ubuntu 桌面配置、搜狗输入法兼容排查、锁屏与后台任务验证和操作教学。本机基线保存在用户配置目录，由技能按需读取。
+
 ## 2026-12-29
 
 2. 新增 `joyally-chrome-extensions`，原样收录固定版本的 Chrome 官方 `chrome-extensions` 子 Skill，另附 CSS 兼容、随包资源、原扩展重载、后台冷启动和页面切换的排障经验。
