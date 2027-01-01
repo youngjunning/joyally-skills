@@ -37,6 +37,39 @@ bake_breeze(controls, x=root_x, seed=plant_id, period=96,
 
 `x` 是根部沿风向的投影，`travel` 是一个循环内阵风前进的距离，两者单位一致。相隔一个场景单位、`travel=4` 时，同一阵风相差四分之一周期。各株用稳定且不同的种子，保留共同的阵风，再叠加小幅错相。每个控制点绕局部 Y 写旋转关键帧，位置和段长不变。改变参数时从未烘焙的副本重做。远景密集植被先测实例与关键帧开销，必要时用顶点权重和着色器共用风场。
 
+## 从静态花园到局部风动
+
+使用 Blender 5.2.1 和 Joyally Images 单独提供的 `scripts/blender_garden.py`。输入为它生成的原始花园，包含 88 株地栽、12 枝切花和 9 个投影控制点。内置 meadow 练习、任意同名物件和导入的 GLB 不适用。进入本 Skill，设置 `GARDEN_SKILL` 为实际包含该脚本的技能根目录（按安装版本检查 `joyally-3d` 或 `joyally-image`），`OUT` 为不存在的绝对目录。以下命令生成可编辑副本和近景检查帧。
+
+```sh
+set -eu
+: "${BLENDER:?set Blender executable}" "${GARDEN_SKILL:?set garden generator skill path}" "${OUT:?set new output directory}"
+"$BLENDER" -b --factory-startup --python-exit-code 1 \
+  -P "$GARDEN_SKILL/scripts/blender_garden.py" -- --out "$OUT" --look sunbreak
+"$BLENDER" -b "$OUT/garden.blend" --python-exit-code 1 \
+  -P scripts/botanical_motion.py -- --from-static --out "$OUT/detail.blend"
+"$BLENDER" -b "$OUT/detail.blend" --python-exit-code 1 \
+  --python-expr 'import bpy; bpy.context.scene.camera=bpy.data.objects["Portrait"]' \
+  -o "$OUT/near/####" -f 1,25,49,73,96,97
+```
+
+- [局部运动脚本](../scripts/botanical_motion.py) 用 `--from-static` 添加主风和树影，设为 24 fps、96 帧。若输入已用同一风场烘焙主风，去掉此开关，保留原帧范围。核实阵风沿 +X、每周期前进 4 个场景单位。不要对输出重复烘焙。换相机用 `Street`，每台相机使用独立输出目录，把 `-f` 及帧号换成 `-a` 渲染完整周期。
+- 保持花茎动画不变。雏菊与矢车菊花盘按方位弯曲，茎上叶片沿长度弯曲，两路形态键共享阵风包络并错相。检查局部空间的花心和叶基固定、梢端有位移。花苞、钟形花和小花簇随枝整体运动。草丛共享网格，绕根部按世界 Y 轴倾斜。用初始朝向相反的两丛草复核波峰时都向 +X 倒。近景形态键会增加文件和求值开销，不能替代碰撞求解。移植时先核对网格原点与尺度，脚本假设花盘和叶片伸展在本地 XY 面，半径约为 1。
+- 默认 `--glow 0.68` 在显示变换前扩散高亮、轻微提冷暗部。已有合成树时用 `--glow 0` 保留原树。固定曝光、种子和帧号，分别检查开关效果。白花纹路消失或树荫泛灰时降低强度。先比较同一镜头的定帧，再看叶尖运动时有无高光闪烁。
+
+### 环境声与切镜
+
+用原创或有权使用的环境录音。先听底噪和孤立瞬态，按素材实测调节增益，不把固定增益套到另一条录音。远处鸟声提供空间感，阵风只轻推连续的风声。两个机位连续时跨切点保留一条声床。以下示例给已拼接的 8 秒无声短样配一条已调好电平、至少 8 秒的环境声。
+
+```sh
+ffmpeg -nostdin -n -i silent.mp4 -i air.wav -map 0:v:0 -map 1:a:0 \
+  -af 'atrim=duration=8,afade=t=in:d=0.35,afade=t=out:st=7.6:d=0.4' \
+  -c:v copy -c:a aac -b:a 256k -movflags +faststart garden.mp4
+ffmpeg -i garden.mp4 -vn -af ebur128=peak=true -f null -
+```
+
+回听编码后的开头、切点与结尾。淡入淡出只用于有起止的短片。要声画循环，另选稳定底声，跨边界交叠，连播检查鸟鸣间隔和风声是否跳变。
+
 ## 观看和返修
 
 1. 定帧看花心、花瓣、枝叶、背景层级和小屏焦点。纯黑阴影先查补光，塑料感先查粗糙度、透光与轮廓。离焦不能掩盖穿插。
