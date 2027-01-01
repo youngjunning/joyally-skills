@@ -28,7 +28,7 @@ class CPA(unittest.TestCase):
     def test_index(self):
         index = (SCRIPTS.parent / "references/workflows.md").read_text()
         self.assertFalse((SCRIPTS.parent / "vendor").exists())
-        self.assertEqual(len(cpa.OPERATIONS), 46)
+        self.assertEqual(len(cpa.OPERATIONS), 48)
         for name, module in cpa.OPERATIONS.items():
             with self.subTest(name=name):
                 self.assertIn(f"`{name}`", index)

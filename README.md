@@ -83,7 +83,7 @@ git clone --branch v0.1.0 https://github.com/youngjunning/joyally-skills.git
 | 作曲、写歌、音乐生成、歌声合成、分轨、混音或母带 | [Joyally Music](skills/design/joyally-music/SKILL.md) |
 | 为产品制作或重做整套主题，避免只换配色 | [Joyally 主题制作](skills/design/joyally-theme/SKILL.md) |
 | 写文章、绘本或建设内容站点 | [Joyally Writing](skills/writing/joyally-writing/SKILL.md)、[Joyally Fiction](skills/writing/joyally-fiction/SKILL.md)、[adsense-site-builder](skills/publishing/adsense-site-builder/SKILL.md) |
-| 编制货币资金审计底稿、核对银行流水、审计抽样与财务分析 | [Joyally CPA](skills/productivity/joyally-cpa/SKILL.md) |
+| 编制货币资金审计底稿、[解析银行 PDF、批量对账、筛查异常流水、检查资金池及复算利息](skills/productivity/joyally-cpa/references/cash-analysis.md)、审计抽样与财务分析 | [Joyally CPA](skills/productivity/joyally-cpa/SKILL.md) |
 | 从 B 站、微信等视频链接或音视频文件提取字幕、时间点与结构化内容 | [Joyally Media](skills/productivity/joyally-media/SKILL.md) |
 | 把复杂解释、比较或决策做成可回看的一页 HTML 回答 | [Joyally Page](skills/productivity/joyally-page/SKILL.md) |
 | 本地整理对话、笔记和资料，不部署也可使用 | [distill-me](https://github.com/youngjunning/distill-me) |

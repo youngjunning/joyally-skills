@@ -12,6 +12,7 @@ metadata:
 按交付物选工作流。涉及主体、期间、币种、准则和税务辖区时优先从原始资料确认。仅在缺项会改变处理方式时向用户确认。
 
 - 中国企业货币资金底稿、现金监盘、银行函证和受限资金走下面的 A0–A9 流程。
+- 银行 PDF 结构化、资金池归集、大额异常流水、存款利息复算和批量对账，按[专项检查](references/cash-analysis.md)运行。遇同日同额先核对手方和交易编号，无法唯一确定时保留待核，禁止按行序消项。
 - 银行流水与总账核对，或需要将未达账项写进 A5，按[银行对账与底稿衔接](references/bank.md)操作。已有调节表可直接选 bank-rec-review。
 - 审计抽样、一般科目底稿、异常分录、月结、财务分析、纳税申报等按[业务指南](references/workflows.md)选择命令和核对步骤。多步骤任务逐项交接输入、控制总数和异常明细。
 - 在技能目录运行 `python3 scripts/cpa.py list` 查看可用命令，运行 `python3 scripts/cpa.py bank-rec-to-gl --help` 查看参数。工作目录使用项目独立的输出目录，脚本路径可用绝对路径。优先使用已有 Python 3.12、openpyxl 3.1 和提取 PDF 所需的 pdfplumber。扫描件按需用本地 OCRmyPDF。

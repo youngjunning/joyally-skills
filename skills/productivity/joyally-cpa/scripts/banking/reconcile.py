@@ -2,9 +2,8 @@
 Match bank transactions to GL cash detail and build a four-column bank
 reconciliation workpaper.
 
-The matcher is a cascade: strongest evidence first, and a matched transaction
-leaves the pool so a weaker rule can never steal it from a stronger one. Every
-match records the rule that produced it.
+Require a unique mutual best candidate before considering unambiguous splits.
+Never resolve a tie by file order.
 
 What this script does NOT do: classify unmatched items. Deposit-in-transit vs.
 book error vs. unidentified withdrawal is judgment. Pass your classifications
@@ -23,6 +22,7 @@ Input CSVs (both sides, same shape):
     check_no    optional
     reference   optional
     doc_id      optional, your own row key
+    counterparty optional, stable counterparty identifier
 
 --classifications CSV (produced after you review unmatched.csv):
     side, key, classification, expected_resolution, je_required, notes
@@ -46,6 +46,7 @@ from shared.sheets import HDR_FILL, HDR_FONT, hdr28 as hdr, widths
 import argparse
 import csv
 import itertools
+import unicodedata
 import re
 import sys
 from collections import defaultdict
@@ -106,17 +107,40 @@ def pdate(raw) -> date:
 
 def tokens(text: str) -> set[str]:
     words = re.findall(r"[a-z0-9]+", (text or "").lower())
-    return {w for w in words if len(w) > 2 and w not in STOPWORDS and not w.isdigit()}
+    result = {w for w in words if len(w) > 2 and w not in STOPWORDS and not w.isdigit()}
+    for part in re.findall(r"[一-鿿]+", text or ""):
+        part = re.sub("股份有限公司|有限公司|公司|货款|转账|付款|收款", "", part)
+        if part:
+            result.update(part[i:i+2] for i in range(max(1, len(part)-1)))
+    return result
+
+
+def identity(value):
+    return re.sub(r"\s+", "", unicodedata.normalize("NFKC", value or "")).casefold()
+
+
+def party(row, description):
+    name = identity(row.get("counterparty"))
+    if name:
+        return name
+    match = re.fullmatch(r"(?:支付|收到|付|收)?([一-鿿]+?公司)(?:货款|转账)?", identity(description))
+    return match[1] if match else ""
 
 
 def load_side(path: Path, side: str) -> list[dict]:
     with path.open(newline="", encoding="utf-8-sig") as fh:
-        raw = list(csv.DictReader(fh))
+        reader = csv.DictReader(fh)
+        names = reader.fieldnames or []
+        if len(names) != len(set(names)) or not {"date", "amount"} <= set(names):
+            raise ValueError("Missing or duplicate transaction columns")
+        raw = list(reader)
     if not raw:
         sys.exit(f"No rows in {path}")
     prefix = "BNK" if side == "bank" else "GL"
     out = []
     for i, r in enumerate(raw, start=1):
+        if None in r or None in r.values():
+            raise ValueError(f"{side} row {i}: inconsistent column count")
         amt = dec(r.get("amount"))
         if amt is None:
             raise ValueError(f"{side} row {i}: amount is required and must be signed "
@@ -131,10 +155,12 @@ def load_side(path: Path, side: str) -> list[dict]:
             "doc_id": (r.get("doc_id") or "").strip(),
             "date": pdate(r.get("date")),
             "description": desc,
-            "check_no": re.sub(r"\D", "", str(r.get("check_no") or "")) or "",
+            "check_no": identity(r.get("check_no")),
+            "party": party(r, desc),
+            "scope": tuple(r.get(k, "").strip() for k in ("entity", "account", "currency")),
             "reference": (r.get("reference") or "").strip(),
             "amount": amt,
-            "tokens": tokens(desc),
+            "tokens": tokens(identity(desc) if re.search("[一-鿿]", desc) else desc),
             "matched": False,
             "match_rule": "",
             "match_keys": [],
@@ -166,98 +192,88 @@ def match_all(bank: list[dict], book: list[dict], tol: int,
         _link(a, b, rule)
         pairs.append({"rule": rule, "bank": a, "book": b})
 
-    # Pass 1 - check number + amount
-    idx = defaultdict(list)
-    for bk in book:
-        if bk["check_no"]:
-            idx[(bk["check_no"], bk["amount"])].append(bk)
-    for bn in bank:
-        if bn["matched"] or not bn["check_no"]:
-            continue
-        for cand in idx.get((bn["check_no"], bn["amount"]), []):
-            if not cand["matched"]:
-                record(bn, cand, "1 check# + amount")
-                break
+    if tol < 0 or not 0 <= token_thresh <= 1 or not 0 <= subset_cap <= 20:
+        raise ValueError("Invalid tolerance, threshold or subset cap (0..20)")
 
-    # Pass 2 - exact amount + exact date
-    idx = defaultdict(list)
-    for bk in open_side(book):
-        idx[(bk["amount"], bk["date"])].append(bk)
-    for bn in open_side(bank):
-        for cand in idx.get((bn["amount"], bn["date"]), []):
-            if not cand["matched"]:
-                record(bn, cand, "2 amount + date")
-                break
+    def compatible(a, b):
+        return a["scope"] == b["scope"] and all(
+            not a[k] or not b[k] or a[k] == b[k]
+            for k in ("party", "check_no", "reference"))
 
-    # Pass 3 - exact amount within date tolerance (nearest date wins)
-    idx = defaultdict(list)
-    for bk in open_side(book):
-        idx[bk["amount"]].append(bk)
-    for bn in open_side(bank):
-        cands = [c for c in idx.get(bn["amount"], [])
-                 if not c["matched"] and abs((bn["date"] - c["date"]).days) <= tol]
-        if cands:
-            best = min(cands, key=lambda c: abs((bn["date"] - c["date"]).days))
-            record(bn, best, f"3 amount, date within {tol}d")
+    # Rank each side independently. Never break a tie by input order.
+    best = {}
+    def offer(row, other, score, rule):
+        key = row["key"]
+        if key not in best or score > best[key][0]:
+            best[key] = (score, other, rule)
+        elif score == best[key][0]:
+            best[key] = (score, None, "ambiguous")
 
-    # Pass 4 - amount + description token overlap
-    for bn in open_side(bank):
-        best, best_score = None, 0.0
-        for bk in open_side(book):
-            if bk["amount"] != bn["amount"]:
+    index = defaultdict(list)
+    for b in book:
+        index[b["scope"], b["amount"]].append(b)
+    for a in bank:
+        for b in index[a["scope"], a["amount"]]:
+            days = abs((a["date"] - b["date"]).days)
+            if days > tol:
                 continue
-            if not bn["tokens"] or not bk["tokens"]:
+            a["review"] = b["review"] = "同额候选冲突或不唯一，核对对手方与交易编号"
+            if not compatible(a, b):
                 continue
-            inter = len(bn["tokens"] & bk["tokens"])
-            score = inter / min(len(bn["tokens"]), len(bk["tokens"]))
-            if score > best_score:
-                best, best_score = bk, score
-        if best and best_score >= token_thresh:
-            record(bn, best, f"4 amount + description ({best_score:.0%} overlap)")
+            proof = [k for k in ("check_no", "reference", "party") if a[k] and b[k]]
+            exact = bool(a["description"]) and identity(a["description"]) == identity(b["description"])
+            overlap = len(a["tokens"] & b["tokens"]) / max(1, len(a["tokens"] | b["tokens"]))
+            if not proof and not exact and (not overlap or overlap < token_thresh):
+                continue
+            similarity = overlap if overlap >= token_thresh else 0
+            score = ("check_no" in proof, "reference" in proof, "party" in proof,
+                     exact, similarity, -days)
+            rule = "amount + " + " + ".join(proof + [
+                "description" if exact else f"overlap {similarity:.0%}", f"{days}d"])
+            offer(a, b, score, rule)
+            offer(b, a, score, rule)
+    for a in bank:
+        if a["key"] in best:
+            _, b, rule = best[a["key"]]
+            if b and best[b["key"]][1] is a:
+                record(a, b, rule)
 
-    # Pass 5 - many book rows -> one bank row (batched deposits)
-    for bn in open_side(bank):
-        pool = [b for b in open_side(book)
-                if (b["amount"] > ZERO) == (bn["amount"] > ZERO)
-                and abs((bn["date"] - b["date"]).days) <= tol
-                and abs(b["amount"]) <= abs(bn["amount"])]
-        pool.sort(key=lambda b: abs(b["amount"]), reverse=True)
-        pool = pool[:subset_cap]
-        found = None
-        for size in range(2, min(len(pool), 6) + 1):
-            for combo in itertools.combinations(pool, size):
-                if sum((c["amount"] for c in combo), ZERO) == bn["amount"]:
-                    found = combo
-                    break
-            if found:
-                break
-        if found:
-            rule = f"5 many-to-one ({len(found)} GL items batched)"
-            for c in found:
-                record(bn, c, rule)
-            bn["matched"] = True
+    # Consider both split directions together. A row used by two possible
+    # groups cannot safely settle either. Never truncate and claim uniqueness.
+    groups = []
+    used = defaultdict(int)
+    blocked = set()
+    def splits(parents, children):
+        for a in parents:
+            if "review" in a:
+                continue
+            pool = [b for b in children if "review" not in b and compatible(a, b)
+                    and (a["amount"] > ZERO) == (b["amount"] > ZERO)
+                    and abs(b["amount"]) < abs(a["amount"])
+                    and abs((a["date"] - b["date"]).days) <= tol]
+            if len(pool) > subset_cap:
+                blocked.update(b["key"] for b in [a] + pool)
+                continue
+            for size in range(2, min(len(pool), 6) + 1):
+                for combo in itertools.combinations(pool, size):
+                    if sum(b["amount"] for b in combo) == a["amount"]:
+                        groups.append((a, combo))
+                        for row in (a,) + combo:
+                            used[row["key"]] += 1
 
-    # Pass 6 - one book row -> many bank rows (split settlement)
-    for bk in open_side(book):
-        pool = [b for b in open_side(bank)
-                if (b["amount"] > ZERO) == (bk["amount"] > ZERO)
-                and abs((b["date"] - bk["date"]).days) <= tol
-                and abs(b["amount"]) <= abs(bk["amount"])]
-        pool.sort(key=lambda b: abs(b["amount"]), reverse=True)
-        pool = pool[:subset_cap]
-        found = None
-        for size in range(2, min(len(pool), 6) + 1):
-            for combo in itertools.combinations(pool, size):
-                if sum((c["amount"] for c in combo), ZERO) == bk["amount"]:
-                    found = combo
-                    break
-            if found:
-                break
-        if found:
-            rule = f"6 one-to-many ({len(found)} bank items)"
-            for c in found:
-                record(c, bk, rule)
-            bk["matched"] = True
+    left, right = open_side(bank), open_side(book)
+    splits(left, right)
+    splits(right, left)
+    for a, combo in groups:
+        if all(used[r["key"]] == 1 and r["key"] not in blocked for r in (a,) + combo):
+            for b in combo:
+                if a["side"] == "bank":
+                    record(a, b, f"5 many-to-one ({len(combo)} GL items batched)")
+                else:
+                    record(b, a, f"6 one-to-many ({len(combo)} bank items)")
+    for row in left + right:
+        if not row["matched"] and (row["key"] in blocked or row["key"] in used):
+            row["review"] = "拆分组合冲突或超出候选上限"
 
     return pairs
 
@@ -509,14 +525,16 @@ def sheet_jes(wb, unmatched, cls):
 def sheet_matched(wb, pairs):
     ws = wb.create_sheet("Matched Detail")
     heads = ["Rule", "Bank key", "Bank date", "Bank description", "Bank amount",
-             "Book key", "Book date", "Book description", "Book amount", "Day var"]
+             "Book key", "Book date", "Book description", "Book amount", "Day var",
+             "Bank party", "Book party", "Bank doc", "Book doc", "Bank reference", "Book reference"]
     ws.append(heads)
     hdr(ws, len(heads))
     for p in sorted(pairs, key=lambda x: x["rule"]):
         bn, bk = p["bank"], p["book"]
         ws.append([p["rule"], bn["key"], bn["date"], bn["description"], float(bn["amount"]),
                    bk["key"], bk["date"], bk["description"], float(bk["amount"]),
-                   (bn["date"] - bk["date"]).days])
+                   (bn["date"] - bk["date"]).days, bn["party"], bk["party"],
+                   bn["doc_id"], bk["doc_id"], bn["reference"], bk["reference"]])
     for row in ws.iter_rows(min_row=2, max_row=ws.max_row):
         row[2].number_format = DATEF
         row[6].number_format = DATEF
@@ -527,7 +545,8 @@ def sheet_matched(wb, pairs):
     if ws.max_row == 1:
         ws.cell(row=2, column=1, value="No matches.")
     ws.freeze_panes = "A2"
-    ws.auto_filter.ref = f"A1:J{max(ws.max_row, 2)}"
+    ws.auto_filter.ref = f"A1:P{max(ws.max_row, 2)}"
+    widths(ws, {i: 20 for i in range(11, 17)})
     widths(ws, {1: 30, 2: 9, 3: 12, 4: 42, 5: 14, 6: 9, 7: 12, 8: 42, 9: 14, 10: 9})
 
 
@@ -645,6 +664,8 @@ def main(argv=None) -> int:
 
     bank = load_side(Path(args.bank), "bank")
     book = load_side(Path(args.book), "book")
+    if len({r["scope"] for r in bank + book}) != 1:
+        raise ValueError("对账单限同一主体、账户、币种，跨户请用 cash-analysis batch")
     closing_bank, closing_book = dec(args.closing_bank), dec(args.closing_book)
 
     # integrity: does each side's activity roll to its stated closing balance?
@@ -712,7 +733,7 @@ def main(argv=None) -> int:
                             r["check_no"], amount_text,
                             info.get("classification", ""),
                             info.get("expected_resolution", ""),
-                            info.get("je_required", ""), info.get("notes", "")])
+                            info.get("je_required", ""), info.get("notes") or r.get("review", "")])
 
     if rec["buckets"]["unidentified"]["items"]:
         flags.append(
@@ -756,6 +777,12 @@ def main(argv=None) -> int:
     if not rec["reconciled"]:
         out = out.with_name(out.stem + " [NOT RECONCILED]" + out.suffix)
     out.parent.mkdir(parents=True, exist_ok=True)
+    for sheet in wb:
+        for row in sheet:
+            for cell in row:
+                if cell.data_type == "f" and not (
+                        sheet.title == "Proposed Journal Entries" and cell.column in (4, 5)):
+                    cell.data_type = "s"
     wb.save(str(out))
 
     # ---- console

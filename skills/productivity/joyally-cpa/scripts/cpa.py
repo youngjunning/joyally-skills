@@ -3,6 +3,8 @@ import sys
 from importlib import import_module
 
 OPERATIONS = {
+    "cash-analysis": "banking.analysis",
+    "statement-to-csv": "banking.statement",
     "cash": "cash",
     "import-a5": "import_a5",
     "extract-pdf": "shared.pdf",

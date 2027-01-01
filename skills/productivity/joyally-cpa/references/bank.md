@@ -1,5 +1,7 @@
 # 银行对账与 A5 衔接
 
+有独立笔数及期初、期末时，优先按[专项检查](cash-analysis.md)用 statement-to-csv 解析 PDF。两侧尽量提供 counterparty 和可比的 reference。跨账户先跑 cash-analysis batch，随后逐户完成余额调节。下文第 1 步用于版式无法识别或控制数缺失的情形。
+
 每批只含一个主体、账户、币种和截止日。原始行号和文件版本随批次号留在项目资料台账。下例金额、日期及代号为模拟值。假设在独立工作目录运行，CPA 指向技能根目录。
 
 1. PDF 先执行 `python3 "$CPA/scripts/cpa.py" extract-pdf --input statement.pdf --out extracted/`，再按[资金与往来](workflows.md#资金与往来)准备 bank-statement-to-excel 的交易明细。提取文本后逐页整理交易，核对期初、收支、期末和页数。检查 OCR 的负号及小数点。已提供 CSV 时直接映射。
