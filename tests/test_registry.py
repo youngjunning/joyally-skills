@@ -128,7 +128,7 @@ class DirectoryTest(unittest.TestCase):
         repos = {
             'motion': ('motion',),
             'images': ('image', 'charts', 'icons', 'diagrams', '3d'),
-            'audiovisual': ('music', 'voice', 'video', 'avatar', 'media'),
+            'studio': ('music', 'voice', 'video', 'avatar', 'media'),
         }
         self.assertFalse(any('snapshot' in row for row in self.catalog))
         for repo, suffixes in repos.items():

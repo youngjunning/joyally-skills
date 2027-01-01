@@ -25,7 +25,7 @@ Joyally Skills 是一套可以独立使用、组合交付的 Agent 专业技能�
 | Design · 设计 | Design、Theme、Icons |
 | Images · 视觉资产与信息表达 | Image、3D、Charts、Diagrams |
 | Motion · 运动与反馈 | [Motion](https://github.com/youngjunning/joyally-motion) |
-| [Audiovisual · 音视频](https://github.com/youngjunning/joyally-audiovisual) | 配乐 Music、人声 Voice、成片 Video、角色表演 Avatar、素材提取 Media |
+| [Studio · 音视频工作室](https://github.com/youngjunning/joyally-studio) | 配乐 Music、人声 Voice、成片 Video、角色表演 Avatar、素材提取 Media |
 | Writing · 写作 | Writing、Fiction |
 | CPA · 财会 | CPA |
 
@@ -50,11 +50,11 @@ npx skills add youngjunning/joyally-cpa -g
 ```bash
 npx skills add youngjunning/joyally-design -g
 npx skills add youngjunning/joyally-motion --skill joyally-motion -g
-npx skills add youngjunning/joyally-audiovisual --skill joyally-video -g
+npx skills add youngjunning/joyally-studio --skill joyally-video -g
 npx skills add youngjunning/joyally-skills --skill joyally-browser-extension -g
 ```
 
-[Joyally Audiovisual](https://github.com/youngjunning/joyally-audiovisual) 统一维护 Music、Voice、Video、Avatar 和 Media。安装时把示例中的 `joyally-video` 换成目标技能名即可。[Joyally Images](https://github.com/youngjunning/joyally-images) 统一维护 Image、3D、Diagrams、Charts 和 Icons。
+[Joyally Studio](https://github.com/youngjunning/joyally-studio) 统一维护 Music、Voice、Video、Avatar 和 Media。安装时把示例中的 `joyally-video` 换成目标技能名即可。[Joyally Images](https://github.com/youngjunning/joyally-images) 统一维护 Image、3D、Diagrams、Charts 和 Icons。
 
 ```bash
 npx skills add youngjunning/joyally-images --skill joyally-image -g
@@ -127,14 +127,14 @@ git clone --branch v0.1.0 https://github.com/youngjunning/joyally-skills.git
 | 自动留存关键操作截图、找回写作素材或制作脱敏演示 | [JoyStack Spotlight](https://github.com/youngjunning/joystack/tree/main/skills/joy-spotlight) |
 | 设计完整仪表盘页面、统一产品设计、制作 HTML 报告或 HTML PPT | [Joyally Design 独立仓库](https://github.com/youngjunning/joyally-design) |
 | 设计界面交互动效、状态反馈或物体运动规律 | [Joyally Motion](https://github.com/youngjunning/joyally-motion) |
-| 制作或整改视频，统筹脚本、美术、动画与音频，以短样和成片视听验收驱动交付 | [Joyally Video](https://github.com/youngjunning/joyally-audiovisual/tree/main/skills/joyally-video) |
-| 制作 Live2D 或 3D 口播主播，让角色随配音说话并输出可合成人物层 | [Joyally Avatar](https://github.com/youngjunning/joyally-audiovisual/tree/main/skills/joyally-avatar) |
-| 录音、配音、人声修复、TTS、声音克隆、音色转换或转写对齐 | [Joyally Voice](https://github.com/youngjunning/joyally-audiovisual/tree/main/skills/joyally-voice) |
-| 作曲、写歌、音乐生成、歌声合成、分轨、混音或母带 | [Joyally Music](https://github.com/youngjunning/joyally-audiovisual/tree/main/skills/joyally-music) |
+| 制作或整改视频，统筹脚本、美术、动画与音频，以短样和成片视听验收驱动交付 | [Joyally Video](https://github.com/youngjunning/joyally-studio/tree/main/skills/joyally-video) |
+| 制作 Live2D 或 3D 口播主播，让角色随配音说话并输出可合成人物层 | [Joyally Avatar](https://github.com/youngjunning/joyally-studio/tree/main/skills/joyally-avatar) |
+| 录音、配音、人声修复、TTS、声音克隆、音色转换或转写对齐 | [Joyally Voice](https://github.com/youngjunning/joyally-studio/tree/main/skills/joyally-voice) |
+| 作曲、写歌、音乐生成、歌声合成、分轨、混音或母带 | [Joyally Music](https://github.com/youngjunning/joyally-studio/tree/main/skills/joyally-music) |
 | 为产品制作或重做整套主题，避免只换配色 | [Joyally 主题制作](skills/design/joyally-theme/SKILL.md) |
 | 写论文、文章、小说或绘本 | [Joyally Writing](skills/writing/joyally-writing/SKILL.md)、[Joyally Fiction](skills/writing/joyally-fiction/SKILL.md) |
 | 编制货币资金审计底稿、[解析银行 PDF、批量对账、筛查异常流水、检查资金池及复算利息](https://github.com/youngjunning/joyally-cpa/blob/main/references/cash-analysis.md)、审计抽样与财务分析 | [Joyally CPA](https://github.com/youngjunning/joyally-cpa) |
-| 从 B 站、微信等视频链接或音视频文件提取字幕、时间点与结构化内容 | [Joyally Media](https://github.com/youngjunning/joyally-audiovisual/tree/main/skills/joyally-media) |
+| 从 B 站、微信等视频链接或音视频文件提取字幕、时间点与结构化内容 | [Joyally Media](https://github.com/youngjunning/joyally-studio/tree/main/skills/joyally-media) |
 | 把复杂解释、比较或决策做成可回看的一页 HTML 回答 | [Joyally Page](skills/productivity/joyally-page/SKILL.md) |
 | 本地整理对话、笔记和资料，不部署也可使用 | [distill-me](https://github.com/youngjunning/distill-me) |
 | 维护硅基紫升与硅基俊宁的资料、项目方案、工作脉络与定向同步 | [distill-zisheng](https://github.com/youngjunning/distill-zisheng) |
@@ -187,9 +187,9 @@ Joyally Design 只在[独立仓库](https://github.com/youngjunning/joyally-desi
 
 整片制作与质量整改用 `joyally-video`。GPT-6.3 Astra 按现有工程组织分镜、调用工具、检查导出并返修。单一引擎能完成时沿用原工作流，指定双框架时由 Remotion 制作镜头、HyperFrames 总合成。单独配音、作曲或提取内容仍交原专项。
 
-需要代码驱动的 3D 镜头时，见[Blender 与 Three.js 的 3D 镜头流程](https://github.com/youngjunning/joyally-audiovisual/blob/main/skills/joyally-video/references/blender-threejs-production.md)。从源资产、GLB 导入和确定性取帧开始，按实际画面回验后接回现有时间线。
+需要代码驱动的 3D 镜头时，见[Blender 与 Three.js 的 3D 镜头流程](https://github.com/youngjunning/joyally-studio/blob/main/skills/joyally-video/references/blender-threejs-production.md)。从源资产、GLB 导入和确定性取帧开始，按实际画面回验后接回现有时间线。
 
-花草随风、树影和静机位循环可从[自然环境镜头](https://github.com/youngjunning/joyally-audiovisual/blob/main/skills/joyally-video/references/natural-environment.md)开始。Video 负责分镜、剪辑、环境声与成片验收。[Joyally 3D](https://github.com/youngjunning/joyally-images/blob/main/skills/joyally-3d/references/blender-animation.md) 可独立完成建景、风动、运镜和离线渲染。已有脚本调用请将 `joyally-video/scripts/` 换为 `joyally-3d/scripts/`，文件名和参数不变。
+花草随风、树影和静机位循环可从[自然环境镜头](https://github.com/youngjunning/joyally-studio/blob/main/skills/joyally-video/references/natural-environment.md)开始。Video 负责分镜、剪辑、环境声与成片验收。[Joyally 3D](https://github.com/youngjunning/joyally-images/blob/main/skills/joyally-3d/references/blender-animation.md) 可独立完成建景、风动、运镜和离线渲染。已有脚本调用请将 `joyally-video/scripts/` 换为 `joyally-3d/scripts/`，文件名和参数不变。
 
 ## 使用与维护
 
