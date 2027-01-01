@@ -8,11 +8,12 @@ from datetime import date, datetime
 from decimal import Decimal
 from pathlib import Path
 
+from banking.timing import BY_LABEL, adjusted_balances
+
 TEMPLATE = Path(__file__).resolve().parents[1] / "assets" / "cash.xlsx"
 LIMITS = [35, 31, 69, 34, 69, 89, 69, 49, 69, 49]
 INPUTS = ["", "", "BCDEFGHJLM", "BCDEFGHMN", "BHMN", "BCDEFGHIJK",
           "BCEFGHJLMN", "BCDEFGHIJKL", "BCDEFGHIJLMN", "BCDEFGIL"]
-TYPES = ("银收企未收", "银付企未付", "企收银未收", "企付银未付")
 SUBJECTS = ("库存现金", "银行存款", "其他货币资金")
 
 
@@ -145,15 +146,15 @@ def review(book, register=None):
             continue
         if subject == SUBJECTS[1] and register is not None and ident not in external:
             flag(2, row, "独立清单缺此银行账户，核查差异")
-        items = [Decimal(0)] * 4
+        items = defaultdict(Decimal)
         valid = True
         for r, item in groups[5][ident]:
             value = money(item["G"])
-            if item["C"] not in TYPES or value is None or value <= 0:
+            if item["C"] not in BY_LABEL or value is None or value <= 0:
                 flag(5, r, "未达类型或金额无效")
                 valid = False
             else:
-                items[TYPES.index(item["C"])] += value
+                items[item["C"]] += value
             issued, cleared = day(item["D"]), day(item["H"])
             if not issued or not cutoff or issued > cutoff:
                 flag(5, r, "核实是否属于期末未达")
@@ -169,7 +170,8 @@ def review(book, register=None):
             if bank is None or not rec["M"]:
                 flag(4, r, "缺对账单金额或索引")
             if valid and bank is not None and amount is not None:
-                diff = amount + items[0] - items[1] - bank - items[2] + items[3]
+                book_total, bank_total = adjusted_balances(amount, bank, items)
+                diff = book_total - bank_total
                 if diff:
                     flag(4, r, f"调节后账面减银行 {diff} 原币")
         if not groups[6][ident]:
@@ -214,12 +216,12 @@ def review(book, register=None):
             "范围": "仅核对可读取的输入值。需人工核实证据真实性、清单完整性、列报及最终判断。"}
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("mode", choices=["new", "review"])
     parser.add_argument("file", type=Path)
     parser.add_argument("--register", type=Path)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if args.mode == "new":
         with TEMPLATE.open("rb") as source, args.file.open("xb") as dest:
             shutil.copyfileobj(source, dest)

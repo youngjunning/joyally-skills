@@ -144,7 +144,7 @@ Joyally Design 只在[独立仓库](https://github.com/youngjunning/joyally-desi
 
 | 技能 | 用途 |
 | --- | --- |
-| [Joyally CPA](skills/productivity/joyally-cpa/SKILL.md) | 中国企业货币资金审计工作簿与 [43 个会计工作流](skills/productivity/joyally-cpa/references/workflows.md)，含对账、月结、税表和审计复核 |
+| [Joyally CPA](skills/productivity/joyally-cpa/SKILL.md) | [会计与审计业务指南](skills/productivity/joyally-cpa/references/workflows.md)，从银行流水匹配到货币资金底稿复核，覆盖月结、取证、经营分析和美国税表 |
 | [Joyally Media](skills/productivity/joyally-media/SKILL.md) | B 站、微信等视频链接和音视频文件的字幕、时间线、关键画面与证据化内容提取 |
 | [Joyally Page](skills/productivity/joyally-page/SKILL.md) | 复杂回答的内容结构、证据与一页 HTML 交付，版式复用 Joyally Design |
 | [distill-me](https://github.com/youngjunning/distill-me) | 用零部署本地工作台整理材料与草稿，栏目可自由取舍 |

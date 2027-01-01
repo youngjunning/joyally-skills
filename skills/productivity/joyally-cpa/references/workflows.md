@@ -1,61 +1,84 @@
-# 工作流索引
+# Joyally CPA 业务指南
 
-按业务选指南。调用格式为 `python3 scripts/cpa.py 工作流名 [脚本名] --help`。同一工作流包含多个脚本时指定文件名。指南内保留上游示例，示例数据仅用于说明。
+在技能根目录用 `python3 scripts/cpa.py list` 查看命令。用 `python3 scripts/cpa.py 命令名 --help` 查看实际参数、输入字段与示例。项目资料放在独立目录，命令传绝对路径。支持 `--template` 或 `--validate-only` 的操作可先生成样例或核对总体。原有的“工作流名 + 脚本名”形式继续可用。
 
-## 资金、往来及付款
+按目标选择下表的一行或一组。保留文件版本、原始行号、主体、期间、币种、控制数及例外编号。每次跨表传递先核字段含义、符号、行数与金额，再复算接收方合计。命令产生文件后仍要核对退出码、工作簿中的差异和异常行。保留未查明事项和相应证据，不能用补差项消平。
 
-- 银行或信用卡对账单转表 [bank-statement-to-excel](../vendor/adoptai/bank-statement-to-excel/GUIDE.md)
-- 银行流水与总账匹配 [bank-rec-to-gl](../vendor/adoptai/bank-rec-to-gl/GUIDE.md)
-- 银行调节表复核 [bank-rec-review](../vendor/adoptai/bank-rec-review/GUIDE.md)
-- 现金流量表勾稽 [cash-flow-tieout](../vendor/adoptai/cash-flow-tieout/GUIDE.md)
-- 十三周现金预测 [thirteen-week-cash-forecast](../vendor/adoptai/thirteen-week-cash-forecast/GUIDE.md)
-- 收款核销 [cash-application](../vendor/adoptai/cash-application/GUIDE.md)
-- 应收账龄勾稽 [ar-aging-tie-out](../vendor/adoptai/ar-aging-tie-out/GUIDE.md)
-- 供应商对账 [vendor-statement-recon](../vendor/adoptai/vendor-statement-recon/GUIDE.md)
-- 内部往来核对 [intercompany-recon](../vendor/adoptai/intercompany-recon/GUIDE.md)
-- 重复付款扫描 [duplicate-payment-scan](../vendor/adoptai/duplicate-payment-scan/GUIDE.md)
-- 采购订单收货发票三单匹配 [three-way-match](../vendor/adoptai/three-way-match/GUIDE.md)
+## 资金与往来
 
-## 审计与取证
+收到银行 PDF 时，先提取、整形成流水、与对账单核对，再与企业账匹配。未达项分类后接入[货币资金底稿](bank.md)。已有调节表可从复核步骤开始。
 
-- 审计资料清单与交付包 [pbc-assembler](../vendor/adoptai/pbc-assembler/GUIDE.md)
-- 试算平衡检查 [trial-balance-integrity](../vendor/adoptai/trial-balance-integrity/GUIDE.md)
-- 审计抽样 [audit-sampling](../vendor/adoptai/audit-sampling/GUIDE.md)
-- 通用审计底稿 [audit-workpaper](../vendor/adoptai/audit-workpaper/GUIDE.md)
-- 异常分录扫描 [journal-entry-anomaly-scan](../vendor/adoptai/journal-entry-anomaly-scan/GUIDE.md)
-- 截止与未入账负债 [cutoff-and-unrecorded-liabilities](../vendor/adoptai/cutoff-and-unrecorded-liabilities/GUIDE.md)
-- 收入追溯至原始凭据 [revenue-trace-to-source](../vendor/adoptai/revenue-trace-to-source/GUIDE.md)
-- 费用政策检查 [expense-policy-testing](../vendor/adoptai/expense-policy-testing/GUIDE.md)
+| 命令 | 输入与核对 | 输出或下一步 |
+|---|---|---|
+| `cash` | new 创建 [A0–A9](layout.md)，review 按账户编号匹配外部清单 | 复算结果、公式变化和待补证据 |
+| `extract-pdf` | 银行、票据及 K-1 共用。每批避免同名文件。扫描件按需加 --ocr | 逐页文本、坐标和元信息。对空页、日期、金额和负号回看原图 |
+| `bank-statement-to-excel` | 将逐页记录整理为交易明细，期初加收减付对期末，分核存取合计 | 保存账户、期间和原页索引，转至流水匹配 |
+| `bank-rec-to-gl` | 同户同币种匹配流水与日记账，核对两边余额滚动 | 配对明细和未匹配清单。保留多对一及同额候选供复核 |
+| `import-a5` | 逐项确认未匹配清单的分类，验证方向、日期、批次与币种 | 写入新副本，接续 cash review 核实 A4 差异及 A6 回函 |
+| `bank-rec-review` | 独立录入双方余额及调节明细，追查长期未达、重复和期后结清 | 将复核例外与 A5 逐笔交叉索引 |
+| `cash-flow-tieout` | 两期资产负债表、损益表及非现金事项 | 经营、投资、筹资活动合计与现金变动核对，另查受限资金口径 |
+| `thirteen-week-cash-forecast` | 可动用期初现金、应收应付、工资与固定收支 | 周末余额结转下周，标出资金不足周及收付假设 |
+| `cash-application` | 到账、发票、付款通知和客户别名 | 分拆收款，未分配额和争议款保留。更新应收前核实对应发票 |
+| `ar-aging-tie-out` | 应收明细按基准日重算账龄，对总账 | 分开追查负数、超期和未分配收款，提供催收候选 |
+| `vendor-statement-recon` | 对方对账单和应付子账双向逐单匹配 | 对期后付款和单边发票追加截止测试 |
+| `intercompany-recon` | 分主体核对对手、原币和折算金额 | 先解释两边差异，再将确认数交合并抵销 |
+| `duplicate-payment-scan` | 付款登记簿按单号、对手、金额和时间窗口查重 | 核实冲销、分期和周期性付款，逐组确认 |
+| `three-way-match` | 发票、采购单和收货单按行匹配 | 分列数量差、价差、缺单与部分收货 |
+
+## 审计取证
+
+以资料请求号连接来源、总体、样本、发现和底稿。选样前确认抽样单位、测试目标和范围，保留未进入总体的记录与理由。金额抽样和属性抽样分别评价错报和偏差率。
+
+| 命令 | 输入与核对 | 输出或下一步 |
+|---|---|---|
+| `pbc-assembler` | 对请求清单核对收到的文件、版本及期间 | 缺件、重复和错期列表供跟进，已收文件另行评价充分性 |
+| `trial-balance-integrity` | 试算平衡表、科目映射、上期审定数 | 先核借贷、期初衔接和未映射科目，再确定分析总体 |
+| `audit-sampling` | 总体 item_id、description、book_value 与独立控制数核对。指定方法、负数处理、参数依据和种子 | 保存选择与未选择行。按原编号回填测试结果后再推断。定向测试单列 |
+| `audit-workpaper` | 表头、实际程序、证据、例外及结论记录 | 输出通用科目底稿。货币资金专项明细以 A0–A9 为准 |
+| `journal-entry-anomaly-scan` | 分录完整性、借贷平衡、录入人和期间 | 追查异常时点、整额、特殊组合等命中项的审批和商业依据 |
+| `cutoff-and-unrecorded-liabilities` | 期后付款追至收货、服务期间和期末应付 | 标明应归属期间、潜在漏记和缺证据项目 |
+| `revenue-trace-to-source` | 样本追至合同、交付、验收、发票和回款 | 分别判断发生、金额和截止，单列期后退回 |
+| `expense-policy-testing` | 费用总体对总账，按适用政策版本检查票据和审批 | 逐笔记录适用条款、例外授权及待核金额 |
 
 ## 月结与计量
 
-- 月结清单 [month-end-close-checklist](../vendor/adoptai/month-end-close-checklist/GUIDE.md)
-- 资产负债表科目调节包 [balance-sheet-recon-pack](../vendor/adoptai/balance-sheet-recon-pack/GUIDE.md)
-- 应计费用建议 [accrual-proposals](../vendor/adoptai/accrual-proposals/GUIDE.md)
-- 预付费用摊销 [prepaid-amortization](../vendor/adoptai/prepaid-amortization/GUIDE.md)
-- 折旧复核 [depreciation-tie-out](../vendor/adoptai/depreciation-tie-out/GUIDE.md)
-- 租赁明细复核 [lease-schedule-tie-out](../vendor/adoptai/lease-schedule-tie-out/GUIDE.md)
-- 外币重估 [fx-revaluation](../vendor/adoptai/fx-revaluation/GUIDE.md)
-- 递延收入结转 [deferred-revenue-waterfall](../vendor/adoptai/deferred-revenue-waterfall/GUIDE.md)
-- 年度经常性收入变动 [arr-waterfall](../vendor/adoptai/arr-waterfall/GUIDE.md)
-- 合并汇总 [consolidation-rollup](../vendor/adoptai/consolidation-rollup/GUIDE.md)
-- 债务契约指标 [debt-covenant-check](../vendor/adoptai/debt-covenant-check/GUIDE.md)
+先锁定试算平衡表版本和会计政策。各科目按期初、本期变动、期末和总账差额留痕。建议分录经采纳后再进入更新版试算平衡表。
 
-## 费用与管理报告
+| 命令 | 处理及复核 |
+|---|---|
+| `month-end-close-checklist` | 将任务、负责人和依赖排入结账日历，以实际证据记录完成情况 |
+| `balance-sheet-recon-pack` | 各资产负债表账户对接支持明细与调节项，列出缺明细和未清差异 |
+| `accrual-proposals` | 用应付历史、服务期间及后续发票识别应计项，排除已入账金额，记录冲回安排 |
+| `prepaid-amortization` | 按受益期复算摊销，核对新增、终止与期末未摊余额 |
+| `depreciation-tie-out` | 固定资产卡片、成本、累计折旧与总账勾稽，检查新增处置和使用年限 |
+| `lease-schedule-tie-out` | 合同、付款计划及总账核对租赁负债和使用权资产，分开追查重估与终止 |
+| `fx-revaluation` | 复核原币、汇率方向及日期，区分结算、期末重估和报表折算 |
+| `deferred-revenue-waterfall` | 按合同核对期初递延、新增账单、确认收入与期末余额 |
+| `arr-waterfall` | 将两期订阅数据按客户拆为新增、扩张、收缩和流失，另解释与会计收入的口径差 |
+| `consolidation-rollup` | 核对主体范围、科目映射和折算，逐笔记录内部抵销后复核合并平衡 |
+| `debt-covenant-check` | 按协议定义和试算表重算指标，对照证书及临界值，分母为零或需豁免时提请复核 |
 
-- 发票科目建议 [invoice-coding](../vendor/adoptai/invoice-coding/GUIDE.md)
-- 票据转费用表 [receipts-to-expense](../vendor/adoptai/receipts-to-expense/GUIDE.md)
-- 佣金复算 [commission-recalc](../vendor/adoptai/commission-recalc/GUIDE.md)
-- 预算与实际差异 [budget-vs-actual](../vendor/adoptai/budget-vs-actual/GUIDE.md)
-- 科目变动说明 [flux-narrative](../vendor/adoptai/flux-narrative/GUIDE.md)
-- 董事会报告 [board-package-builder](../vendor/adoptai/board-package-builder/GUIDE.md)
-- 催款函草稿 [dunning-drafts](../vendor/adoptai/dunning-drafts/GUIDE.md)
+## 费用与经营报告
+
+| 命令 | 处理及复核 |
+|---|---|
+| `invoice-coding` | 根据发票、科目表和历史映射提出编码建议，低置信度或多义项目待确认 |
+| `receipts-to-expense` | 将提取后的票据行按日期、商户、币种、税额和总额整理，查重后再交政策检查 |
+| `commission-recalc` | 按适用计划、订单、退回和工资记录重算佣金，逐人核对阶梯和冲回 |
+| `budget-vs-actual` | 对齐期间与预算版本，核实费用和收入的有利方向，零基数单独说明 |
+| `flux-narrative` | 对两期余额筛选重大变动，区分已证实的原因和待询问事项 |
+| `board-package-builder` | 用锁定的试算表、指标定义与变动说明构建报告，追溯每个重要数字 |
+| `dunning-drafts` | 按已核账龄、联系人、争议状态和政策生成催款草稿，核实期后收款并等待发送授权 |
 
 ## 美国税务与申报比较
 
-- 美国纳税申报复核 [tax-return-review](../vendor/adoptai/tax-return-review/GUIDE.md)
-- 美国K-1表提取汇总 [k1-extract-summarize](../vendor/adoptai/k1-extract-summarize/GUIDE.md)
-- 美国申报表同比 [return-yoy-variance](../vendor/adoptai/return-yoy-variance/GUIDE.md)
-- 申报版本差异 [filing-diff](../vendor/adoptai/filing-diff/GUIDE.md)
-- 美国工资税核对 [payroll-tax-reconciliation](../vendor/adoptai/payroll-tax-reconciliation/GUIDE.md)
-- 美国销售税核对 [sales-tax-reconciliation](../vendor/adoptai/sales-tax-reconciliation/GUIDE.md)
+先确定税年、辖区、申报主体和申报版本。税率、限制和表号回查该期间正式说明。交付复核记录或差异清单，保留原申报版本。
+
+| 命令 | 处理及复核 |
+|---|---|
+| `tax-return-review` | 依事务所清单或[逐项核对表](tax-checklists.md)将来源、申报行、差异及证据写入 notes，再生成复核表 |
+| `k1-extract-summarize` | 逐页核实收件人、栏位代码和补充附件，核对人数与实体合计 |
+| `return-yoy-variance` | 比较两年同口径字段和结转金额，追查缺失行与重大波动 |
+| `filing-diff` | 对照原申报与修订稿，核实新增、删除、变动和不变行覆盖全部字段 |
+| `payroll-tax-reconciliation` | 工资登记簿逐季核对 941，再接年度 W-2、W-3 和总账 |
+| `sales-tax-reconciliation` | 按辖区、期间核对销售、免税、代收和申报金额，单列未映射地区 |

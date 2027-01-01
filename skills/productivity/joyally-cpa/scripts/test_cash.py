@@ -26,7 +26,7 @@ class ReviewTest(unittest.TestCase):
         self.put(0, C5="模拟主体", F5=date(2025, 12, 31), D12=0, D13=1000, D14=0)
         self.put(2, B10="B01", C10="银行存款", F10="CNY", G10=1000, J10=1000, M10="S")
         self.put(4, B10="B01", H10=995, M10="statement")
-        for row, (kind, value) in enumerate(zip(cash.TYPES, (10, 5, 13, 3)), 10):
+        for row, (kind, value) in enumerate(zip(("银收企未收", "银付企未付", "企收银未收", "企付银未付"), (10, 5, 13, 3)), 10):
             for col, item in zip("BCDGHIJ", ("B01", kind, date(2025, 12, 30), value, date(2026, 1, 2), "已结清", "V")):
                 self.s[5][f"{col}{row}"] = item
         self.put(6, B10="B01", C10="R", E10=date(2026, 1, 2), F10=date(2026, 1, 9),

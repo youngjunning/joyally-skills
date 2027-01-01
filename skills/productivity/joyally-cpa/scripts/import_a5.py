@@ -11,12 +11,7 @@ from openpyxl import load_workbook
 
 from cash import TEMPLATE, day, key, money
 
-RULES = {
-    "deposit_in_transit": ("book", 1, "企收银未收"),
-    "outstanding_check": ("book", -1, "企付银未付"),
-    "unrecorded_bank_credit": ("bank", 1, "银收企未收"),
-    "unrecorded_bank_debit": ("bank", -1, "银付企未付"),
-}
+from banking.timing import RULES
 
 
 def read_items(path, cutoff):
@@ -96,13 +91,17 @@ def transfer(source, csv_path, output, account, currency, cutoff, batch):
     print(f"已写入 {len(items)} 笔，期后清算和证据待核实")
 
 
-if __name__ == "__main__":
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     for field in ("source", "reviewed", "output"):
         parser.add_argument(field, type=Path)
     for field in ("account", "currency", "batch"):
         parser.add_argument("--" + field, required=True)
     parser.add_argument("--as-of", required=True, type=date.fromisoformat)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     transfer(args.source, args.reviewed, args.output, args.account,
              args.currency, args.as_of, args.batch)
+
+
+if __name__ == "__main__":
+    main()

@@ -13,10 +13,10 @@ metadata:
 
 - 中国企业货币资金底稿、现金监盘、银行函证和受限资金走下面的 A0–A9 流程。
 - 银行流水与总账核对，或需要将未达账项写进 A5，按[银行对账与底稿衔接](references/bank.md)操作。已有调节表可直接选 bank-rec-review。
-- 审计抽样、一般科目底稿、异常分录、月结、财务分析、纳税申报等从[中文工作流索引](references/workflows.md)选择，只读对应 GUIDE.md。各指南中的 scripts 和 references 相对于该指南所在目录。多步骤任务逐项交接输入、控制总数和异常明细。
-- 在技能目录运行 `python3 scripts/cpa.py list` 查看可用脚本，运行 `python3 scripts/cpa.py bank-rec-to-gl --help` 查看参数。工作目录使用项目独立的输出目录，脚本路径可用绝对路径。优先使用已有 Python 3.12、openpyxl 3.1 和提取 PDF 所需的 pdfplumber。扫描件按需用本地 OCRmyPDF。
+- 审计抽样、一般科目底稿、异常分录、月结、财务分析、纳税申报等按[业务指南](references/workflows.md)选择命令和核对步骤。多步骤任务逐项交接输入、控制总数和异常明细。
+- 在技能目录运行 `python3 scripts/cpa.py list` 查看可用命令，运行 `python3 scripts/cpa.py bank-rec-to-gl --help` 查看参数。工作目录使用项目独立的输出目录，脚本路径可用绝对路径。优先使用已有 Python 3.12、openpyxl 3.1 和提取 PDF 所需的 pdfplumber。扫描件按需用本地 OCRmyPDF。
 
-上游原文与脚本来源见[署名与版本](NOTICE.md)。其中美元格式、日期、阈值、US GAAP 和税表清单有适用范围。按项目约定核实币种、精度、会计规则、税年和申报表版本，保留原始字段与转换记录。涉及税法判断需查对应年度主管机关正式资料。中国项目仅复用适用的计算方法，避免将美国表号和判断标准套入中国底稿。
+改编来源见[署名与许可](NOTICE.md)。美元格式、日期、阈值、US GAAP 和税表清单有适用范围。按项目约定核实币种、精度、会计规则、税年和申报表版本，保留原始字段与转换记录。涉及税法判断需查对应年度主管机关正式资料。中国项目仅复用适用的计算方法，避免将美国表号和判断标准套入中国底稿。
 
 ## 中国企业货币资金审计
 
@@ -32,8 +32,8 @@ metadata:
 在技能目录运行，文件名可替换。new 只用 Python 标准库。review 需要 Python 3.10+ 和 openpyxl 3.1，优先使用已有表格运行环境。
 
 ```sh
-python3 scripts/cash.py new 项目底稿.xlsx
-python3 scripts/cash.py review 项目底稿.xlsx --register 独立账户清单.csv
+python3 scripts/cpa.py cash new 项目底稿.xlsx
+python3 scripts/cpa.py cash review 项目底稿.xlsx --register 独立账户清单.csv
 ```
 
 ## 通用交付标准
