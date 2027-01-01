@@ -52,6 +52,63 @@ class DirectoryTest(unittest.TestCase):
         self.assertEqual(result.returncode, code, result.stderr)
         return json.loads(result.stdout)
 
+    def test_entry_overview_lists_all_groups_and_preserves_json_and_detail(self):
+        def render(*args):
+            return subprocess.check_output([sys.executable, self.skill / 'find.py', *args],
+                                           cwd=self.root, text=True)
+        overview = render()
+        self.assertIn('--task', overview)
+        self.assertNotIn('npx skills add', overview)
+        for row in self.entries:
+            self.assertIn(row['name'], overview)
+            self.assertIn(row['group'], overview)
+        self.assertEqual(self.query(), self.entries)
+        self.assertEqual(self.query('--all'), self.entries)
+        self.assertIn('npx skills add', render('--all'))
+
+    def test_existing_assets_skip_only_the_named_work(self):
+        steps = self.query('--task', '网页', '--have', '配音', '--have', '配 音',
+                           '--need', '配音', '--need', '人声修复', '--need', '音乐')
+        self.assertEqual([(s['role'], s['status']) for s in steps],
+                         [('lead', 'candidate'), ('input', 'reuse'),
+                          ('support', 'candidate'), ('support', 'candidate')])
+        self.assertEqual([[c['name'] for c in s['candidates']] for s in steps],
+                         [['joyally-design'], [], ['joyally-voice'], ['joyally-music']])
+        plan = self.query('--task', '视频', '--have', '视频', '--have', '已授权片头',
+                          '--need', '剪辑', '--need', '未知能力', code=1)
+        self.assertEqual([s['status'] for s in plan],
+                         ['candidate', 'reuse', 'reuse', 'covered', 'missing'])
+        for args in [('--have', '音乐'), ('--task', '视频', '--have', '  ')]:
+            result = subprocess.run([sys.executable, self.skill / 'find.py', *args],
+                                    cwd=self.root, capture_output=True)
+            self.assertEqual(result.returncode, 2)
+
+    def test_handoff_text_distinguishes_reuse_and_pending_leads(self):
+        def render(*args, code=0):
+            result = subprocess.run([sys.executable, self.skill / 'find.py', *args],
+                                    cwd=self.root, capture_output=True, text=True)
+            self.assertEqual(result.returncode, code, result.stderr)
+            return result.stdout
+        text = render('--task', '网页', '--have', '配音', '--need', '背景音乐')
+        self.assertIn('复用 · 配音', text)
+        self.assertNotIn('joyally-voice', text)
+        self.assertIn('协作 · 背景音乐 · joyally-music', text)
+        self.assertIn('最终验收 · joyally-design', text)
+        for target in ('仪表盘', '未知成果'):
+            unresolved = render('--task', target, '--need', '背景音乐', code=1)
+            self.assertIn('主导方待确认', unresolved)
+            self.assertNotIn('最终验收 ·', unresolved)
+
+    def test_dashboard_needs_a_scope_before_assigning_a_lead(self):
+        step, = self.query('--task', '仪表盘', code=1)
+        self.assertEqual(step['status'], 'ambiguous')
+        self.assertEqual({x['name'] for x in step['candidates']},
+                         {'joyally-design', 'joyally-charts'})
+        for task, skill in [('仪表盘页面', 'design'), ('仪表盘图表', 'charts'),
+                            ('技能选型', 'skills'), ('安装来源', 'skills')]:
+            step, = self.query('--task', task)
+            self.assertEqual([x['name'] for x in step['candidates']], ['joyally-' + skill])
+
     def test_browser_extension_has_one_entry_for_mv3_and_agent_work(self):
         name = 'joyally-browser-extension'
         plan = self.query('--task', '浏览器扩展', '--need', 'MV3', '--need', '浏览器 Agent')

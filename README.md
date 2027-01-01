@@ -1,8 +1,20 @@
 # Joyally Skills
 
-Joyally Skills 帮助 Agent 按专业标准交付界面、图表、文章、视频、审计底稿等成果。各领域可以独立安装和演进。本仓库提供[技能发现与协作入口](skills/productivity/joyally-skills/SKILL.md)，也维护部分专业技能。[JoyStack](https://github.com/youngjunning/joystack) 负责工程实现、验证和交付流程。
+Joyally Skills 是一套可以独立使用、组合交付的 Agent 专业技能，覆盖产品设计、图像与视频制作、写作、财会等领域。
 
-先看要验收什么。例如整页仪表盘找 Design，图中单位与读数找 Charts，解释服务调用关系找 Diagrams。即使最后都导出 PNG，专业验收的依据也不同。见[领域分工与仓库边界](docs/skill-boundaries.md)。
+**从 [`joyally-skills`](skills/productivity/joyally-skills/SKILL.md) 开始。** 说清你要的成果、已有材料和不能改的部分。主入口负责选主导技能、复用已有成果、补齐协作缺口，并跟进最终验收。知道要用哪个专业技能时，可以直接使用。
+
+> 用 $joyally-skills 做一个有声网页。旁白已录好，保留原音，另做背景音乐。
+
+这项任务交给 Design 负责整页，复用已有旁白，按需由 Music 制作配乐。最后在网页里检查播放、暂停和音轨衔接。若只问「应该用哪些技能」，主入口只给选型和依据。
+
+| 谁负责 | 负责到哪里 |
+| --- | --- |
+| [Joyally Skills 主入口](skills/productivity/joyally-skills/SKILL.md) | 判断交付目标、查找来源、划分职责，检查缺口与交接结果 |
+| 各专业技能 | 决定专业方法、完成制作和专项检查。每项独立成果由一个主导技能组装并验收 |
+| [JoyStack](https://github.com/youngjunning/joystack) | 涉及工程改动时，按项目协议推进实现、测试、评审与发布 |
+
+[安装主入口](#安装) · [按问题找技能](#按问题找技能) · [容易选错的场景](skills/productivity/joyally-skills/references/selection.md) · [领域分工与仓库边界](docs/skill-boundaries.md)
 
 俊宁，阿里高级工程师、AI 开发者，拥有 10 年研发经验，现专注 AI 应用、AI 浏览器、Agent、AI Infra 与软件工程。
 
@@ -20,11 +32,9 @@ Joyally Skills 帮助 Agent 按专业标准交付界面、图表、文章、视�
 
 通用工具与专项技术仍可按 General、Technology 查询。专业分组用于查找，安装按[目录](skills/productivity/joyally-skills/registry.json)里的 repository。例如 Icons 在 Design 分组，安装源是 Joyally Images。
 
-用自然语言描述想拿到的成果与已有材料，Agent 按需找专业支持。例如做带旁白和新配乐的网页，Design 负责界面，Voice 和 Music 交音轨。已有音轨只做播放器时，直接复用素材。视频也可复用 Design 做美术指导、Motion 做物体运动，Video 保留运镜与剪辑决策。
-
 ## 安装
 
-只安装发现入口。它提供随包目录和分工指南，不会自动安装其他技能。
+下面的命令只安装主入口，随包提供跨仓目录和分工指南。实际制作前需要核对宿主可用的专业技能、工具和权限。
 
 ```bash
 npx skills add youngjunning/joyally-skills --skill joyally-skills
@@ -58,10 +68,16 @@ npx skills add youngjunning/joyally-images --skill joyally-3d -g
 ```bash
 git clone https://github.com/youngjunning/joyally-skills.git
 cd joyally-skills
+python3 skills/productivity/joyally-skills/find.py
 python3 skills/productivity/joyally-skills/find.py 仪表盘
 python3 skills/productivity/joyally-skills/find.py --group Audio
-python3 skills/productivity/joyally-skills/find.py --task 网页 --need 配音 --need 背景音乐
+python3 skills/productivity/joyally-skills/find.py --task 网页 --have 配音 --need 背景音乐
 python3 skills/productivity/joyally-skills/find.py --task 视频 --need 物体运动 --need 建模 --json
+```
+
+无参数时按分组浏览，`--all` 展开全部详情。`--task` 指定成果，`--have` 标记可复用输入，`--need` 指定缺口。查询只生成建议，不执行安装。下面是维护者批量链接本仓技能的独立操作。
+
+```bash
 python3 scripts/link-skills.py --dest ~/.codex/skills --dry-run
 python3 scripts/link-skills.py --dest ~/.codex/skills
 ```
@@ -92,6 +108,7 @@ git clone --branch v0.1.0 https://github.com/youngjunning/joyally-skills.git
 
 | 你要解决的问题 | 从这里开始 |
 | --- | --- |
+| 不确定用哪个技能、从哪安装，或要协调多个领域完成一项交付 | [joyally-skills 主入口](skills/productivity/joyally-skills/SKILL.md) |
 | 拆解现有网站、App 或游戏，并边研究边实现、验证可玩的功能切片 | [joyally-craft](skills/engineering/joyally-craft/SKILL.md) |
 | 开发、排查或验收浏览器扩展，含 Chrome Manifest V3 和 Agent 驱动的扩展 | [joyally-browser-extension](skills/engineering/joyally-browser-extension/SKILL.md) |
 | 配置 Ubuntu 桌面、修复搜狗输入法、排查锁屏与后台任务，或学习 Ubuntu 日常操作 | [joyally-ubuntu](skills/engineering/joyally-ubuntu/SKILL.md) |
@@ -172,6 +189,7 @@ Joyally Design 只在[独立仓库](https://github.com/youngjunning/joyally-desi
 
 | 技能 | 用途 |
 | --- | --- |
+| [Joyally Skills](skills/productivity/joyally-skills/SKILL.md) | 专业技能主入口，按成果和缺口跨仓选型、分工与交接 |
 | [Joyally CPA](https://github.com/youngjunning/joyally-cpa) | [会计与审计业务指南](https://github.com/youngjunning/joyally-cpa/blob/main/references/workflows.md)，从银行流水匹配到货币资金底稿复核，覆盖月结、取证、经营分析和美国税表 |
 | [Joyally Media](skills/productivity/joyally-media/SKILL.md) | B 站、微信等视频链接和音视频文件的字幕、时间线、关键画面与证据化内容提取 |
 | [Joyally Page](skills/productivity/joyally-page/SKILL.md) | 复杂回答的内容结构、证据与一页 HTML 交付，版式复用 Joyally Design |

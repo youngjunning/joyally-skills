@@ -4,6 +4,8 @@
 
 ## 从任务选择专业能力
 
+[主入口](../skills/productivity/joyally-skills/SKILL.md)负责选型、来源核对与分工。主导技能掌握最终成果的专业判断，协作者负责约定的子产物。JoyStack 处理工程流程。已有负责方时直接继续，避免入口之间相互转交同一个问题。
+
 以最终交付物和验收条件决定主导方，按已有输入排除无须重做的部分。需要新的专业能力时，从完整目录匹配，跨分组、跨仓库都可以。每项具体决策由一方负责。协作者只处理约定范围，同一能力在同一任务中复用已有结果。
 
 | 同一场景中的不同需求 | 主导与支持 | 不应触发 |
@@ -15,6 +17,10 @@
 | 文章或视频沿用已有版式 | Writing 或 Video 验收整体。遇到新的层级或构图问题再找 Design | 每轮都重新做视觉设计 |
 
 脚本按已拆分的能力词提供候选，实际选用取决于宿主、现有素材与用户授权。未知能力保持未匹配，多候选先结合输入和验收标准消歧。找到登记项不代表执行过对应技能。
+
+比如查「仪表盘」时，Design 与 Charts 都有可能。验收整页筛选、布局和状态时用「仪表盘页面」，只验图中单位和读数时用「仪表盘图表」。若每一张图都已经验证通过，页面接入时复用组件，并在实际容器里检查筛选联动和布局。
+
+入口设计参考了 [Agent Skills 的分层加载](https://agentskills.io/specification#progressive-disclosure)、[Find Skills 的发现与安装流程](https://github.com/vercel-labs/skills/blob/main/skills/find-skills/SKILL.md)和 [OpenAI Agents SDK 的交接机制](https://openai.github.io/openai-agents-python/handoffs/)。这里保留随包离线目录，将长案例移到按需阅读的指南。通常由当前 Agent 按领域读取指南，交给协作者一项子任务时，整体交付责任仍归原主导方。
 
 ## Joyally Images 的五个入口
 
