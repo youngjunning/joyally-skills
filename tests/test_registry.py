@@ -66,6 +66,9 @@ class DirectoryTest(unittest.TestCase):
             ('网页', [], ['design']),
             ('配音', ['界面'], ['voice', 'design']),
             ('视频', ['物体运动', '建模', '美术指导'], ['video', 'motion', '3d', 'design']),
+            ('视频', ['运动规律', 'Blender 动画'], ['video', 'motion', '3d']),
+            ('运镜设计', ['Blender 运镜'], ['video', '3d']),
+            ('Blender 渲染', [], ['3d']),
             ('3D 风格插画', [], ['image']),
             ('网页', ['3d 模型'], ['design', '3d']),
         ]:

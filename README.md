@@ -100,7 +100,7 @@ git clone --branch v0.1.0 https://github.com/youngjunning/joyally-skills.git
 | 清理 Codex 上下文与本地资产，或盘点 Mac 磁盘、缓存、应用残留与废弃目录 | [joyally-clean](skills/engineering/joyally-clean/SKILL.md) |
 | 核对 npm 开发版本、registry 标签和消费者锁定版本 | [joyally-package](skills/engineering/joyally-package/SKILL.md) |
 | 用阿里云官方 CLI 查询、变更和回验域名 DNS 解析 | [joyally-aliyun](skills/engineering/joyally-aliyun/SKILL.md) |
-| 制作真实 3D 模型、材质、骨骼和可编辑 Blender 场景 | [Joyally 3D](https://github.com/youngjunning/joyally-images/tree/main/skills/joyally-3d) |
+| 制作真实 3D 模型、材质、骨骼和可编辑 Blender 场景、相机动画与渲染序列 | [Joyally 3D](https://github.com/youngjunning/joyally-images/tree/main/skills/joyally-3d) |
 | 生成图像、漫画或 3D 风格插画 | [Joyally Image](https://github.com/youngjunning/joyally-images/tree/main/skills/joyally-image) |
 | 设计产品图标、导航图标或 App 图标 | [Joyally Icons](https://github.com/youngjunning/joyally-images/tree/main/skills/joyally-icons) |
 | 制作统计图、仪表盘中的数据图表或交互数据图表 | [Joyally Charts](https://github.com/youngjunning/joyally-images/tree/main/skills/joyally-charts) |
@@ -187,7 +187,7 @@ Joyally Design 只在[独立仓库](https://github.com/youngjunning/joyally-desi
 
 需要代码驱动的 3D 镜头时，见[Blender 与 Three.js 的 3D 镜头流程](skills/design/joyally-video/references/blender-threejs-production.md)。从源资产、GLB 导入和确定性取帧开始，按实际画面回验后接回现有时间线。
 
-花草随风、树影和静机位循环可从[自然环境镜头](skills/design/joyally-video/references/natural-environment.md)开始。内置 Blender 花丛练习可独立运行。配合 Joyally 3D 的花园场景可烘焙花瓣和叶尖运动、街景横移与近景推进，另有柔光合成与跨镜头环境声示例。
+花草随风、树影和静机位循环可从[自然环境镜头](skills/design/joyally-video/references/natural-environment.md)开始。Video 负责分镜、剪辑、环境声与成片验收。[Joyally 3D](https://github.com/youngjunning/joyally-images/blob/main/skills/joyally-3d/references/blender-animation.md) 可独立完成建景、风动、运镜和离线渲染。已有脚本调用请将 `joyally-video/scripts/` 换为 `joyally-3d/scripts/`，文件名和参数不变。
 
 ## 使用与维护
 

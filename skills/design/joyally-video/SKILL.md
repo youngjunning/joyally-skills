@@ -1,6 +1,6 @@
 ---
 name: joyally-video
-description: 制作、优化或交付视频，含 Blender 自然环境镜头、植被风动画与无缝循环；适配 GPT-6.3 Astra，按工程选用 Remotion、HyperFrames 或已有媒体工具，统筹脚本、美术、动画、人声、配乐与合成，覆盖 vibe-wiki／Vibe 知识大赏无旁白知识短片，并诊断AI味、PPT味、静态地图和粗糙动效。单独提取内容、作曲或配音使用对应专项。
+description: 制作、优化或交付视频，规划自然环境运镜、剪辑与无缝循环，Blender 实现交 joyally-3d；适配 GPT-6.3 Astra，按工程选用 Remotion、HyperFrames 或已有媒体工具，统筹脚本、美术、动画、人声、配乐与合成，覆盖 vibe-wiki／Vibe 知识大赏无旁白知识短片，并诊断AI味、PPT味、静态地图和粗糙动效。单独提取内容、作曲或配音使用对应专项。
 metadata:
   author: 杨俊宁
   email: luozhu2021@gmail.com
@@ -39,8 +39,8 @@ Astra 负责读项目、定镜头、写代码、调用工具并根据输出返�
 | --- | --- |
 | 冷开场、叙事弧线、文案、事实组织 | joyally-writing：准确口播和转折；只读口播行做删句检查，制作说明与史料备注留在工程文档 |
 | 视觉方向、构图、信息层级 | joyally-design：分层画面和美术标准；可渲染不等于审美达标 |
-| 可编辑三维资产 | joyally-3d：模型、材质、骨骼、形变与运行时验收。只做风格插画时直接用 Image |
-| 物体运动 | 可按需由 joyally-motion 提供动作约束和可取帧的轨迹，角色口播交 Avatar。本技能保留运镜、剪辑与全片节奏 |
+| 三维资产与 Blender 镜头 | joyally-3d 负责建模、材质灯光、绑定、形变、相机动画、离线渲染与运行时验收。只做风格插画时直接用 Image |
+| 物体运动 | 可按需由 joyally-motion 提供动作约束和可取帧的轨迹，角色口播交 Avatar。本技能决定运镜意图、起止构图、剪辑与全片节奏 |
 | 插画、地图、角色原画或动画帧 | joyally-image：生成或绘制可复用素材，准确关系与标签由确定性层承担 |
 | 人声、TTS、克隆、表演、对齐 | joyally-voice：干声、身份与表演证据；配乐不塞进人声生成器 |
 | 口播数字人／虚拟主播 | joyally-avatar：接收角色资产与最终干声，制作口型、表情、视线与手势，交回可合成人物层和同步短样；本技能保留全片镜头与剪辑决策 |
@@ -58,7 +58,7 @@ Astra 负责读项目、定镜头、写代码、调用工具并根据输出返�
 
 需要在 Python、Motion Canvas、Three.js、Blender 之间选择画面实现，或镜头需要真实 3D 遮挡、地形、材质与运镜时，读[视频画面工具选型与 Blender 交接](references/visual-tool-routing.md)。先用代表镜头验证可见收益，再接入当前时间线；工具名单不等于本机已安装或本片已采用。
 
-花草随风、斑驳树影、自然环境氛围片或无缝循环，先读[自然环境镜头与循环动画](references/natural-environment.md)。内置 Blender 练习可单独运行。用 `blender_garden.py` 生成的花园可继续做花瓣与叶尖弯曲、树影、柔光合成、街景横移、近景推进和跨镜头环境声。静音或纯环境声镜头按简报验收，无需补旁白、字幕或配乐。
+花草随风、斑驳树影、自然环境氛围片或无缝循环，先读[自然环境镜头与循环动画](references/natural-environment.md)。本技能给出镜头意图、节奏和验收标准。草地与花园的 Blender 动画和渲染由 joyally-3d 独立完成。收到序列后再剪辑和铺设跨镜头环境声。静音或纯环境声镜头按简报验收，无需补旁白、字幕或配乐。
 
 用 AI 辅助搭建、迭代 3D 镜头，或要把 Blender 资产交到 Three.js，读[Blender 与 Three.js 的 3D 镜头流程](references/blender-threejs-production.md)。保留可编辑源，从镜头帧号驱动场景，逐帧回查后再接入现有总时间线。
 

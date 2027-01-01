@@ -20,7 +20,7 @@ metadata:
 
 ```sh
 python3 find.py --task 网页 --need 背景音乐 --need 配音 --need 交互动效
-python3 find.py --task 视频 --need 美术指导 --need 物体运动 --need 可编辑模型
+python3 find.py --task 视频 --need 运动规律 --need Blender动画
 ```
 
 例如已有配乐的网页只增加播放控件，不再生产音乐。做配音工具的操作页由 Design 主导，只有需要制作试听语音才找 Voice。若只交旁白，Voice 可直接完成。统一视觉方向可以复用 Design，沿用已批准的版式时无需重复设计。
@@ -36,7 +36,8 @@ python3 find.py --task 视频 --need 美术指导 --need 物体运动 --need 可
 | 做浏览器扩展图标 | Icons 验收小尺寸和安装包接入 | Image 按需交透明源图。已有 SVG 可直接适配 |
 | 制作角色口播视频 | Video 负责镜头运动并验收最终声画 | 3D 交模型与骨骼、脸部绑定，Image 交分层原画，Avatar 交 Live2D Cubism 绑定或接入已有模型并制作表演层，Voice 交配音。只要模型时由 3D 主导 |
 | 制作 3D 风格海报 | Image 验收像素与构图 | 只有需要真实几何体、可旋转模型或改材质时找 3D |
-| 制作有风吹草动的镜头 | Video 决定分镜、相机路径和剪辑 | 3D 交草地与控制点，Motion 可协助枝叶的形变与运动。Video 验收最终镜头 |
+| 制作有风吹草动的镜头 | Video 决定分镜、构图、焦点和时长 | Motion 按需给出风场规律，3D 在 Blender 内完成草地、形变、相机动画和渲染。Video 剪辑并验收成片 |
+| 单独交付 Blender 动画 | 3D 验收可编辑工程与渲染序列 | 已有运动参数时直接制作，无需先加载 Video 或 Motion |
 | 根据旧视频写文章 | Writing 验收事实与叙事 | Media 提取原片证据。只要时间线时由 Media 主导 |
 | 比较两套方案并交一页 HTML | Page 负责结论、依据与可回看页面 | Design 提供版式。简短聊天回答交 Answer，正式演示稿交 Design |
 | 为产品制作一整套主题 | Theme 验收同内容下的布局、组件和语义色 | Design 核对平台与可用性。局部界面修改直接交 Design |
