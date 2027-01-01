@@ -58,7 +58,7 @@ Astra 负责读项目、定镜头、写代码、调用工具并根据输出返�
 
 需要在 Python、Motion Canvas、Three.js、Blender 之间选择画面实现，或镜头需要真实 3D 遮挡、地形、材质与运镜时，读[视频画面工具选型与 Blender 交接](references/visual-tool-routing.md)。先用代表镜头验证可见收益，再接入当前时间线；工具名单不等于本机已安装或本片已采用。
 
-花草随风、斑驳树影、自然环境氛围片或无缝循环，先读[自然环境镜头与循环动画](references/natural-environment.md)。内置 Blender 练习可单独运行。用 `blender_garden.py` 生成的花园可继续做花瓣与叶尖弯曲、树影、柔光合成和跨镜头环境声。静音或纯环境声镜头按简报验收，无需补旁白、字幕或配乐。
+花草随风、斑驳树影、自然环境氛围片或无缝循环，先读[自然环境镜头与循环动画](references/natural-environment.md)。内置 Blender 练习可单独运行。用 `blender_garden.py` 生成的花园可继续做花瓣与叶尖弯曲、树影、柔光合成、街景横移、近景推进和跨镜头环境声。静音或纯环境声镜头按简报验收，无需补旁白、字幕或配乐。
 
 用 AI 辅助搭建、迭代 3D 镜头，或要把 Blender 资产交到 Three.js，读[Blender 与 Three.js 的 3D 镜头流程](references/blender-threejs-production.md)。保留可编辑源，从镜头帧号驱动场景，逐帧回查后再接入现有总时间线。
 

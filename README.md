@@ -187,7 +187,7 @@ Joyally Design 只在[独立仓库](https://github.com/youngjunning/joyally-desi
 
 需要代码驱动的 3D 镜头时，见[Blender 与 Three.js 的 3D 镜头流程](skills/design/joyally-video/references/blender-threejs-production.md)。从源资产、GLB 导入和确定性取帧开始，按实际画面回验后接回现有时间线。
 
-花草随风、树影和静机位循环可从[自然环境镜头](skills/design/joyally-video/references/natural-environment.md)开始。内置 Blender 花丛练习可独立运行。配合 Joyally Images 的花园场景可烘焙花瓣和叶尖运动，另有柔光合成与跨镜头环境声示例。
+花草随风、树影和静机位循环可从[自然环境镜头](skills/design/joyally-video/references/natural-environment.md)开始。内置 Blender 花丛练习可独立运行。配合 Joyally 3D 的花园场景可烘焙花瓣和叶尖运动、街景横移与近景推进，另有柔光合成与跨镜头环境声示例。
 
 ## 使用与维护
 
