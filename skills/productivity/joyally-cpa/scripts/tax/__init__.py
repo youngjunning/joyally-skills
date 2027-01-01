@@ -1,1 +1,0 @@
-"""Joyally CPA tax operations."""

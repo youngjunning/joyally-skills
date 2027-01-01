@@ -12,6 +12,12 @@
 npx skills add youngjunning/joyally-skills
 ```
 
+Joyally CPA 已迁到[独立仓库](https://github.com/youngjunning/joyally-cpa)。新安装使用下方的独立来源。旧安装不会自动切换，更新前请核对来源，避免同名副本。原仓库的 [v1.1.0](https://github.com/youngjunning/joyally-skills/tree/v1.1.0/skills/productivity/joyally-cpa) 保留迁移前的版本。
+
+```bash
+npx skills add youngjunning/joyally-cpa -g
+```
+
 安装单个技能：
 
 ```bash
@@ -83,7 +89,7 @@ git clone --branch v0.1.0 https://github.com/youngjunning/joyally-skills.git
 | 作曲、写歌、音乐生成、歌声合成、分轨、混音或母带 | [Joyally Music](skills/design/joyally-music/SKILL.md) |
 | 为产品制作或重做整套主题，避免只换配色 | [Joyally 主题制作](skills/design/joyally-theme/SKILL.md) |
 | 写文章、绘本或建设内容站点 | [Joyally Writing](skills/writing/joyally-writing/SKILL.md)、[Joyally Fiction](skills/writing/joyally-fiction/SKILL.md)、[adsense-site-builder](skills/publishing/adsense-site-builder/SKILL.md) |
-| 编制货币资金审计底稿、[解析银行 PDF、批量对账、筛查异常流水、检查资金池及复算利息](skills/productivity/joyally-cpa/references/cash-analysis.md)、审计抽样与财务分析 | [Joyally CPA](skills/productivity/joyally-cpa/SKILL.md) |
+| 编制货币资金审计底稿、[解析银行 PDF、批量对账、筛查异常流水、检查资金池及复算利息](https://github.com/youngjunning/joyally-cpa/blob/main/references/cash-analysis.md)、审计抽样与财务分析 | [Joyally CPA](https://github.com/youngjunning/joyally-cpa) |
 | 从 B 站、微信等视频链接或音视频文件提取字幕、时间点与结构化内容 | [Joyally Media](skills/productivity/joyally-media/SKILL.md) |
 | 把复杂解释、比较或决策做成可回看的一页 HTML 回答 | [Joyally Page](skills/productivity/joyally-page/SKILL.md) |
 | 本地整理对话、笔记和资料，不部署也可使用 | [distill-me](https://github.com/youngjunning/distill-me) |
@@ -144,7 +150,7 @@ Joyally Design 只在[独立仓库](https://github.com/youngjunning/joyally-desi
 
 | 技能 | 用途 |
 | --- | --- |
-| [Joyally CPA](skills/productivity/joyally-cpa/SKILL.md) | [会计与审计业务指南](skills/productivity/joyally-cpa/references/workflows.md)，从银行流水匹配到货币资金底稿复核，覆盖月结、取证、经营分析和美国税表 |
+| [Joyally CPA](https://github.com/youngjunning/joyally-cpa) | [会计与审计业务指南](https://github.com/youngjunning/joyally-cpa/blob/main/references/workflows.md)，从银行流水匹配到货币资金底稿复核，覆盖月结、取证、经营分析和美国税表 |
 | [Joyally Media](skills/productivity/joyally-media/SKILL.md) | B 站、微信等视频链接和音视频文件的字幕、时间线、关键画面与证据化内容提取 |
 | [Joyally Page](skills/productivity/joyally-page/SKILL.md) | 复杂回答的内容结构、证据与一页 HTML 交付，版式复用 Joyally Design |
 | [distill-me](https://github.com/youngjunning/distill-me) | 用零部署本地工作台整理材料与草稿，栏目可自由取舍 |
