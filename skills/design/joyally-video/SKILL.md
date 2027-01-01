@@ -1,6 +1,6 @@
 ---
 name: joyally-video
-description: 制作、优化或交付视频的总入口；适配 GPT-6.3 Astra，按工程选用 Remotion、HyperFrames 或已有媒体工具，统筹脚本、美术、动画、人声、配乐与合成，覆盖 vibe-wiki／Vibe 知识大赏无旁白知识短片，并诊断AI味、PPT味、静态地图和粗糙动效。单独提取内容、作曲或配音使用对应专项。
+description: 制作、优化或交付视频，含 Blender 自然环境镜头、植被风动画与无缝循环；适配 GPT-6.3 Astra，按工程选用 Remotion、HyperFrames 或已有媒体工具，统筹脚本、美术、动画、人声、配乐与合成，覆盖 vibe-wiki／Vibe 知识大赏无旁白知识短片，并诊断AI味、PPT味、静态地图和粗糙动效。单独提取内容、作曲或配音使用对应专项。
 metadata:
   author: 杨俊宁
   email: luozhu2021@gmail.com
@@ -55,6 +55,8 @@ Astra 负责读项目、定镜头、写代码、调用工具并根据输出返�
 需要为某种画风或镜头能力寻找代码动画实现、现有工具明显不足时，读[代码动画画风索引](references/code-animation-index.md)筛选候选。索引用于发现项目，不授予安装、替换工程或使用素材的许可。
 
 需要在 Python、Motion Canvas、Three.js、Blender 之间选择画面实现，或镜头需要真实 3D 遮挡、地形、材质与运镜时，读[视频画面工具选型与 Blender 交接](references/visual-tool-routing.md)。先用代表镜头验证可见收益，再接入当前时间线；工具名单不等于本机已安装或本片已采用。
+
+花草随风、斑驳树影、自然环境氛围片或无缝循环，先读[自然环境镜头与循环动画](references/natural-environment.md)。由本技能组织光影、风和运镜，按需交 `joyally-image` 制作资产。可用内置 Blender 脚本做原创运动试验。静音或纯环境声镜头按简报验收，无需补旁白、字幕或配乐。
 
 用 AI 辅助搭建、迭代 3D 镜头，或要把 Blender 资产交到 Three.js，读[Blender 与 Three.js 的 3D 镜头流程](references/blender-threejs-production.md)。保留可编辑源，从镜头帧号驱动场景，逐帧回查后再接入现有总时间线。
 

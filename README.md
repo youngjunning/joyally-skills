@@ -162,6 +162,8 @@ Joyally Design、Joyally Charts、Joyally Diagrams、Joyally Motion、Joyally Vo
 
 需要代码驱动的 3D 镜头时，见[Blender 与 Three.js 的 3D 镜头流程](skills/design/joyally-video/references/blender-threejs-production.md)。从源资产、GLB 导入和确定性取帧开始，按实际画面回验后接回现有时间线。
 
+花草随风、树影和静机位循环可从[自然环境镜头](skills/design/joyally-video/references/natural-environment.md)开始。内置 Blender 花丛场景和可复用的风动画脚本，可生成可编辑工程与无声运动短样。
+
 ## 使用与维护
 
 按 Agent 支持的方式调用技能，例如 `$joyally-design`，或描述任务让 Agent 按匹配条件选择。部分技能依赖浏览器、Computer Use、图像服务或额外工具，具体前提见对应入口；静态校验不代表这些外部能力已完成验收。
