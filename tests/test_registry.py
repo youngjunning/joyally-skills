@@ -83,13 +83,23 @@ class DirectoryTest(unittest.TestCase):
         self.assertTrue({'joyally-3d', 'joyally-media'} <= set(by_name['joyally-video']))
         self.assertIn('joyally-media', by_name['joyally-writing'])
 
-    def test_illustration_migration_and_hero_roles(self):
+    def test_illustration_migration(self):
         for term in ('joyally-animated-illustration', 'joyally-illust', '做一幅动态插画',
                      '水彩绘本动态插画', '2.5D 动态插画'):
             lead = self.query('--task', term)[0]
             self.assertEqual([r['name'] for r in lead['candidates']], ['joyally-illust'])
-        for hero in ('Scenic Narrative Hero', '场景叙事型 Hero'):
+
+    def test_scenic_hero_is_owned_by_illust(self):
+        for hero in ('Scenic Narrative Hero', '场景叙事型 Hero', '场景叙事型首屏',
+                     '静态场景叙事型 Hero', '动态场景叙事型 Hero'):
+            self.assertEqual([r['name'] for r in self.query(hero)], ['joyally-illust'])
             plan = self.query('--task', hero, '--need', '动态插画')
+            self.assertEqual([(s['status'], [r['name'] for r in s['candidates']]) for s in plan],
+                             [('candidate', ['joyally-illust']), ('covered', ['joyally-illust'])])
+
+    def test_landing_page_integrates_scenic_hero(self):
+        for page in ('落地页', '网页设计'):
+            plan = self.query('--task', page, '--need', '场景叙事型 Hero')
             self.assertEqual([(s['role'], s['candidates'][0]['name']) for s in plan],
                              [('lead', 'joyally-design'), ('support', 'joyally-illust')])
 

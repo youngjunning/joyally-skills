@@ -13,7 +13,7 @@
     "name": "joyally-design",
     "repository": "youngjunning/joyally-design",
     "group": "Design",
-    "provides": ["页面设计", "网页设计", "Web", "Web页面", "UI", "界面", "布局", "视觉方向", "产品交互", "视觉层级", "美术指导", "页面", "网页", "仪表盘", "仪表盘页面", "HTML报告", "演示稿", "主题", "主题制作", "主题设计", "整套主题", "语义色", "组件变体", "场景叙事型 Hero", "Scenic Narrative Hero"],
+    "provides": ["页面设计", "网页设计", "Web", "Web页面", "UI", "界面", "布局", "视觉方向", "产品交互", "视觉层级", "美术指导", "页面", "网页", "仪表盘", "仪表盘页面", "HTML报告", "演示稿", "主题", "主题制作", "主题设计", "整套主题", "语义色", "组件变体", "落地页", "落地页设计"],
     "inputs": "用户任务、内容、平台、视口、品牌约束与已有组件",
     "outcome": "产品界面、仪表盘页面、HTML 报告、演示稿与整套主题设计",
     "acceptance": "目标尺寸可读可操作，核对状态、焦点和反馈。主题用相同内容对照布局、语义色与组件变体",
@@ -83,10 +83,10 @@
     "name": "joyally-illust",
     "repository": "youngjunning/joyally-studio",
     "group": "Video",
-    "provides": ["动态插画", "Animated Illustration", "混合渲染插画", "插画动画", "互动插画", "2.5D 插画", "2.5D 动态插画", "水彩绘本动态插画", "做一幅动态插画"],
-    "inputs": "场景、原画、动作与回应、交互条件和播放环境",
-    "outcome": "可播放或可交互的动态插画，含图层、时钟与静态替代",
-    "acceptance": "核对遮挡、交互响应、循环、裁切、暂停与故障回退",
+    "provides": ["场景叙事型 Hero", "Scenic Narrative Hero", "场景叙事型首屏", "静态场景叙事型 Hero", "动态场景叙事型 Hero", "动态插画", "Animated Illustration", "混合渲染插画", "插画动画", "互动插画", "2.5D 插画", "2.5D 动态插画", "水彩绘本动态插画", "做一幅动态插画"],
+    "inputs": "品牌材料、访客目标、首屏主行动或独立插画需求、可用原画和展示环境",
+    "outcome": "场景叙事型首屏（静态或动态）或可播放、可交互的动态插画",
+    "acceptance": "首屏核对品牌线索、标题与主行动、窄屏取景。动画另查遮挡、交互、循环、暂停与故障回退",
     "helpers": ["joyally-image", "joyally-motion", "joyally-design", "joyally-video", "joyally-3d"]
   },
   {
