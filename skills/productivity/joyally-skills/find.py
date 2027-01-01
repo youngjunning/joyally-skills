@@ -23,7 +23,7 @@ def show(item, hints=False):
     print("  输入  " + item['inputs'])
     print("  验收  " + item['acceptance'])
     print(f"  公开来源  npx skills add {repo} --skill {name}" if repo else
-          '  未登记现行公开安装源，请核对宿主可用版本，不能用历史快照代替。')
+          '  未登记公开安装源，请核对宿主已有的技能与版本。')
     if hints and item.get('helpers'):
         print("  常见协作（可选）  " + ", ".join(item['helpers']))
 

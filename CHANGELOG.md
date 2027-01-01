@@ -2,6 +2,8 @@
 
 ## 2027-01-02
 
+4. `joyally-chrome-extensions` 与 `joyally-aice` 合并为 [joyally-browser-extension](skills/engineering/joyally-browser-extension/SKILL.md)。旧安装需切换到新名称，Agent 扩展指南随包提供。移除主仓的 Motion 兼容快照，目录仍能发现宿主已有的 Motion。
+
 3. Blender 实现迁至 [Joyally 3D](https://github.com/youngjunning/joyally-images/blob/main/skills/joyally-3d/references/blender-animation.md)。旧命令需安装 `joyally-3d` 并把 `meadow.py`、`breeze.py`、`botanical_motion.py`、`garden_camera.py` 的脚本目录和模块搜索路径从 `joyally-video/scripts/` 改为 `joyally-3d/scripts/`。Video 保留分镜、剪辑与成片验收。
 
 2. 按专业分组查询技能，按主成果和未满足的需求跨仓发现协作者。Audio 可独立为网页提供声音，Video 保留镜头控制。真实三维模型改用 Joyally Images 的 `joyally-3d`，原 Image 继续交付图像和分层原画。

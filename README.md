@@ -40,6 +40,7 @@ npx skills add youngjunning/joyally-cpa -g
 
 ```bash
 npx skills add youngjunning/joyally-design -g
+npx skills add youngjunning/joyally-skills --skill joyally-browser-extension -g
 ```
 
 Image、Diagrams、Charts 和 Icons 的现行版本统一在 [Joyally Images](https://github.com/youngjunning/joyally-images) 维护。本仓库保留同名技能的兼容快照，便于继续使用已有安装和固定版本。新安装可从新仓库选取技能：
@@ -92,9 +93,8 @@ git clone --branch v0.1.0 https://github.com/youngjunning/joyally-skills.git
 | 你要解决的问题 | 从这里开始 |
 | --- | --- |
 | 拆解现有网站、App 或游戏，并边研究边实现、验证可玩的功能切片 | [joyally-craft](skills/engineering/joyally-craft/SKILL.md) |
-| 开发、排查或验收 Chrome Manifest V3 扩展 | [joyally-chrome-extensions](skills/engineering/joyally-chrome-extensions/SKILL.md) |
+| 开发、排查或验收浏览器扩展，含 Chrome Manifest V3 和 Agent 驱动的扩展 | [joyally-browser-extension](skills/engineering/joyally-browser-extension/SKILL.md) |
 | 配置 Ubuntu 桌面、修复搜狗输入法、排查锁屏与后台任务，或学习 Ubuntu 日常操作 | [joyally-ubuntu](skills/engineering/joyally-ubuntu/SKILL.md) |
-| 开发或评审 Agent 驱动的浏览器扩展，避免脚本写死业务流程 | [joyally-aice](skills/engineering/joyally-aice/SKILL.md) |
 | 审计网页加载、交互、长会话、内存或发布性能回归 | [joyally-web-perf](skills/engineering/joyally-web-perf/SKILL.md) |
 | 先回答问题，再用证据判断结果、差距与责任闭环；按需保留汇报回执 | [joyally-answer](skills/engineering/joyally-answer/SKILL.md) |
 | 清理 Codex 上下文与本地资产，或盘点 Mac 磁盘、缓存、应用残留与废弃目录 | [joyally-clean](skills/engineering/joyally-clean/SKILL.md) |
@@ -107,7 +107,6 @@ git clone --branch v0.1.0 https://github.com/youngjunning/joyally-skills.git
 | 选技术文章配图，制作 draw.io、架构图、流程图、思维导图或交互结构图 | [Joyally Diagrams](https://github.com/youngjunning/joyally-images/tree/main/skills/joyally-diagrams) |
 | 自动留存关键操作截图、找回写作素材或制作脱敏演示 | [JoyStack Spotlight](https://github.com/youngjunning/joystack/tree/main/skills/joy-spotlight) |
 | 设计完整仪表盘页面、统一产品设计、制作 HTML 报告或 HTML PPT | [Joyally Design 独立仓库](https://github.com/youngjunning/joyally-design) |
-| 回看产品界面与实时交互动效的历史方法 | [Joyally Motion 兼容快照](skills/design/joyally-motion/SKILL.md)，未登记现行公开安装源 |
 | 制作或整改视频，统筹脚本、美术、动画与音频，以短样和成片视听验收驱动交付 | [Joyally Video](skills/design/joyally-video/SKILL.md) |
 | 制作 Live2D 或 3D 口播主播，让角色随配音说话并输出可合成人物层 | [Joyally Avatar](skills/design/joyally-avatar/SKILL.md) |
 | 录音、配音、人声修复、TTS、声音克隆、音色转换或转写对齐 | [Joyally Voice](skills/design/joyally-voice/SKILL.md) |
@@ -131,8 +130,7 @@ Joyally Design 只在[独立仓库](https://github.com/youngjunning/joyally-desi
 | 技能 | 用途 |
 | --- | --- |
 | [joyally-craft](skills/engineering/joyally-craft/SKILL.md) | 编排 Craft Anything、REA 与按需 Ghidra，边拆解边独立实现并验证纵向切片 |
-| [joyally-chrome-extensions](skills/engineering/joyally-chrome-extensions/SKILL.md) | 独立收录官方 `chrome-extensions` 子 Skill，补充 CSS 兼容、Chrome 重载、后台冷启动和文档切换排障 |
-| [joyally-aice](skills/engineering/joyally-aice/SKILL.md) | Agent 驱动浏览器扩展的 runtime、页面观察、业务 Skill 与受保护工具边界 |
+| [joyally-browser-extension](skills/engineering/joyally-browser-extension/SKILL.md) | 收录官方 `chrome-extensions` 子 Skill，补充重载、冷启动与导航排障。Agent 扩展另有页面观察、宿主适配和受保护工具指南 |
 | [joyally-web-perf](skills/engineering/joyally-web-perf/SKILL.md) | 可复现的 lab/field 性能审计、用户流 Trace、长会话内存分析、基线对比与预算门禁 |
 | [joyally-aliyun](skills/engineering/joyally-aliyun/SKILL.md) | 阿里云官方 Domain CLI 的身份核对、DNS 记录预览、写入与回验 |
 | [joyally-answer](skills/engineering/joyally-answer/SKILL.md) | 先判断用户问题与结果，再用证据、真实状态和责任闭环作答，按需保留蒸馏、技能与 Git 回执 |
@@ -151,7 +149,6 @@ Joyally Design 只在[独立仓库](https://github.com/youngjunning/joyally-desi
 | [Joyally Charts 兼容快照](skills/design/joyally-charts/SKILL.md) | 数据图表的选型、实现与逐图验收 |
 | [Joyally Diagrams 兼容快照](skills/design/joyally-diagrams/SKILL.md) | 技术配图选型、可编辑 draw.io、静态架构图、交互结构图与思维导图 |
 | [Joyally Design](https://github.com/youngjunning/joyally-design) | 独立维护的统一设计、HTML 报告与 HTML PPT 能力 |
-| [Joyally Motion 兼容快照](skills/design/joyally-motion/SKILL.md) | 历史动效与交互角色指南，仅供兼容 |
 | [Joyally Video](skills/design/joyally-video/SKILL.md) | 视频总流程：专项交接、组合短样确认、成片实际音轨与观看验收、可追溯交付 |
 | [Joyally Avatar](skills/design/joyally-avatar/SKILL.md) | Live2D 分层绑定与模型包检查、3D 角色接入、配音驱动的口型表情与手势，交付人物层及带声短样 |
 | [Joyally Voice](skills/design/joyally-voice/SKILL.md) | 人声录制、修复、合成、配音、克隆、音色转换、转写对齐与授权验收 |

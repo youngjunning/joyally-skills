@@ -70,10 +70,10 @@
     "summary": "核对 npm 开发版本、registry 标签、发布制品和消费者的精确依赖"
   },
   {
-    "name": "joyally-chrome-extensions",
+    "name": "joyally-browser-extension",
     "category": "engineering",
-    "path": "skills/engineering/joyally-chrome-extensions",
-    "summary": "Chrome MV3 扩展开发与验收，包含独立的官方 chrome-extensions 子 Skill 和 Joyally 排障经验"
+    "path": "skills/engineering/joyally-browser-extension",
+    "summary": "浏览器扩展开发与验收，包含官方 chrome-extensions 子 Skill、MV3 排障和 Agent 扩展的职责边界"
   },
   {
     "name": "joyally-writing",
@@ -110,19 +110,6 @@
     "category": "engineering",
     "path": "skills/engineering/joyally-aliyun",
     "summary": "用阿里云官方 Domain CLI 查询、变更与回验托管 DNS 解析记录"
-  },
-  {
-    "name": "joyally-aice",
-    "category": "engineering",
-    "path": "skills/engineering/joyally-aice",
-    "summary": "开发和评审 Agent 驱动的浏览器扩展，区分 runtime、页面观察、业务 Skill 与受保护工具边界"
-  },
-  {
-    "name": "joyally-motion",
-    "snapshot": true,
-    "category": "design",
-    "summary": "动效与交互角色的历史公开快照，仅供兼容，不代表现行版本",
-    "path": "skills/design/joyally-motion"
   },
   {
     "name": "joyally-voice",

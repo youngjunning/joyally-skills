@@ -101,7 +101,10 @@ def validate_registry(root, catalog):
         if (repo == 'youngjunning/joyally-skills') != (
                 name in local and not local[name].get('snapshot')):
             errors.append(f'local source mismatch: {name}')
-        if repo is None and not local.get(name, {}).get('snapshot'):
+        if item.get('hostOnly') is True:
+            if repo is not None or name in local:
+                errors.append(f'invalid host-only entry: {name}')
+        elif repo is None and not local.get(name, {}).get('snapshot'):
             errors.append(f'missing public source: {name}')
         for field in ('group', 'inputs', 'acceptance'):
             if not isinstance(item.get(field), str) or not item[field].strip():

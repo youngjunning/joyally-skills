@@ -53,7 +53,7 @@
     "name": "joyally-icons",
     "repository": "youngjunning/joyally-images",
     "group": "Design",
-    "provides": ["图标", "产品图标", "favicon"],
+    "provides": ["图标", "产品图标", "扩展图标", "favicon"],
     "inputs": "语义、目标尺寸、平台与品牌",
     "outcome": "扩展图标、App 图标、导航图标与 favicon 的小尺寸识别和接入",
     "acceptance": "在实际背景、尺寸和目标容器检查识别与接入",
@@ -82,6 +82,7 @@
   {
     "name": "joyally-motion",
     "repository": null,
+    "hostOnly": true,
     "group": "Motion",
     "provides": ["动效", "交互动效", "物体运动", "角色步态", "动态插画", "运动约束", "运动规律", "运动", "动画"],
     "inputs": "对象、起止状态、约束、触发条件与时钟",
@@ -200,24 +201,14 @@
     "helpers": ["joyally-design"]
   },
   {
-    "name": "joyally-chrome-extensions",
+    "name": "joyally-browser-extension",
     "repository": "youngjunning/joyally-skills",
     "group": "Technology",
-    "provides": ["浏览器扩展", "MV3"],
-    "inputs": "目标浏览器、清单及扩展源码",
-    "outcome": "Chrome 扩展、Manifest V3、打包、重载和冷启动",
-    "acceptance": "重载后核对权限、冷启动与页面行为",
+    "provides": ["浏览器扩展", "Chrome扩展", "Edge扩展", "MV3", "Manifest V3", "Chrome Manifest V3 扩展", "浏览器Agent", "Agent扩展", "Agent驱动的浏览器扩展", "AICE"],
+    "inputs": "目标浏览器、清单及扩展源码，Agent 场景另给业务任务、工具边界与页面状态",
+    "outcome": "浏览器扩展、Chrome Manifest V3 打包与排障、Agent 页面观察与受保护工具设计",
+    "acceptance": "重载后核对权限、冷启动与页面行为，Agent 扩展另验观察、动作、恢复和业务边界",
     "helpers": ["joyally-icons"]
-  },
-  {
-    "name": "joyally-aice",
-    "repository": "youngjunning/joyally-skills",
-    "group": "Technology",
-    "provides": ["浏览器Agent"],
-    "inputs": "业务任务、工具边界与页面状态",
-    "outcome": "Agent 驱动的浏览器扩展、网页观察、执行工具与业务边界",
-    "acceptance": "验证观察、动作、恢复及权限边界",
-    "helpers": ["joyally-chrome-extensions"]
   },
   {
     "name": "joyally-web-perf",

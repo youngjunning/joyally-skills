@@ -37,7 +37,7 @@ Image 负责风格化像素，3D 负责可编辑几何、材质与形变。Icons
 | 生成角色、驱动角色、输出视频、分析原片 | Image 交原画，3D 交模型与骨骼、脸部绑定，Avatar 负责 Live2D Cubism 绑定、3D 接入和口播表演，Video 收口声画，Media 提取证据 | Video 与 Avatar 可按共同短样组织。Media、Music、Voice 保留可独立使用的入口 |
 | 设计动效、设置反馈、制作动画镜头 | Design 判断何时反馈，Motion 处理交互与物体运动，Video 制定并验收镜头运动与时间线，3D 实现 Blender 相机路径 | 通过时间、状态和输出规格交接，避免让 Design 或 Video 各养一份运动指南 |
 | 写文章和连载小说 | Writing 管事实、结构与表达，Fiction 管人物、世界观和章节连续性 | 可共用编辑检查。阅读站实现仍按工程验收 |
-| 开发浏览器扩展和 Agent 执行环境 | Chrome Extensions 管平台生命周期，AICE 管观察与工具边界 | 可共用扩展回归样例，通用 MV3 排障只维护一份 |
+| 开发普通扩展或 Agent 驱动的扩展 | [Browser Extension](../skills/engineering/joyally-browser-extension/SKILL.md) 统一处理平台生命周期、打包和验收 | 仅在 Agent 操作网页时读取[运行时与工具边界](../skills/engineering/joyally-browser-extension/references/agent-runtime.md)，业务决策留在业务 Skill |
 | 财会底稿、可视化与工程交付 | CPA 对数据来源、勾稽关系和底稿负责。Charts 管图，JoyStack 管工程交付 | CPA 保留独立模板、评测与发行周期。npm 版本核对由 Package 提供，发布验收由 JoyStack 负责 |
 
 以上是分工与归并评估，不改变仓库、安装或发布归属。迁移时先在新源验证独立安装，再切换登记和调用方，最后处理旧入口。对照同一案例验证新旧用户都能找到正确版本。

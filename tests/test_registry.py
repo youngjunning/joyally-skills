@@ -52,6 +52,32 @@ class DirectoryTest(unittest.TestCase):
         self.assertEqual(result.returncode, code, result.stderr)
         return json.loads(result.stdout)
 
+    def test_browser_extension_has_one_entry_for_mv3_and_agent_work(self):
+        name = 'joyally-browser-extension'
+        plan = self.query('--task', '浏览器扩展', '--need', 'MV3', '--need', '浏览器 Agent')
+        self.assertEqual([step['status'] for step in plan], ['candidate', 'covered', 'covered'])
+        for step in plan:
+            self.assertEqual([row['name'] for row in step['candidates']], [name])
+        self.assertIn('--skill ' + name, self.lookup('AICE'))
+        for old in ('joyally-chrome-extensions', 'joyally-aice'):
+            self.assertNotIn(old, {row['name'] for row in self.catalog + self.entries})
+
+    def test_host_only_motion_is_discoverable_without_bundling_it(self):
+        name = 'joyally-motion'
+        self.assertNotIn(name, {row['name'] for row in self.catalog})
+        self.assertFalse((ROOT / 'skills/design' / name / 'SKILL.md').exists())
+        motion, = self.query('joyally-motion')
+        self.assertIsNone(motion['repository'])
+        self.assertIs(motion['hostOnly'], True)
+        self.assertEqual(validate_registry(self.root, self.catalog), [])
+        entry = next(row for row in self.entries if row['name'] == name)
+        entry.pop('hostOnly')
+        self.file.write_text(json.dumps(self.entries))
+        self.assertIn('missing public source: ' + name, validate_registry(self.root, self.catalog))
+        entry.update(hostOnly=True, repository='youngjunning/example')
+        self.file.write_text(json.dumps(self.entries))
+        self.assertIn('invalid host-only entry: ' + name, validate_registry(self.root, self.catalog))
+
     def test_keyword_search_stays_broad_when_a_capability_matches_exactly(self):
         for keyword, expected in [('视频', {'joyally-video', 'joyally-media'}),
                                   ('审计', {'joyally-cpa', 'joyally-web-perf', 'joyally-clean'}),
@@ -64,6 +90,7 @@ class DirectoryTest(unittest.TestCase):
         for target, needs, expected in [
             ('网页', ['配乐', '配音', '动效'], ['design', 'music', 'voice', 'motion']),
             ('网页', [], ['design']),
+            ('Chrome Manifest V3 扩展', ['扩展图标'], ['browser-extension', 'icons']),
             ('配音', ['界面'], ['voice', 'design']),
             ('视频', ['物体运动', '建模', '美术指导'], ['video', 'motion', '3d', 'design']),
             ('视频', ['运动规律', 'Blender 动画'], ['video', 'motion', '3d']),
@@ -133,3 +160,7 @@ class DirectoryTest(unittest.TestCase):
         for suffix in legacy:
             self.assertEqual((dest / ('joyally-' + suffix)).read_text(), 'keep')
         self.assertEqual((dest / 'joyally-skills').resolve(), ROOT / DIRECTORY)
+        extension = 'joyally-browser-extension'
+        self.assertEqual((dest / extension).resolve(), ROOT / 'skills/engineering' / extension)
+        self.assertTrue((dest / extension / 'references/agent-runtime.md').is_file())
+        self.assertTrue((dest / extension / 'vendor/modern-web-guidance/chrome-extensions/SKILL.md').is_file())
