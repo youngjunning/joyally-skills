@@ -49,13 +49,13 @@
 
 ## 2026-11-22
 
-14. 将 `joyally-loop` 晋升并迁移为独立 [JoyStack `joy-loop`](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-loop)：有限轮次、finding ledger 与停止条件归 Loop，评审、修正、验证和 Git 交付分别复用 `joy-review`、`joy-build`、`joy-verify` 与 `joy-git`；本仓库移除重复实体、目录项与许可副本。
+14. 将 `joyally-loop` 晋升并迁移为独立 [JoyStack `joy-loop`](https://github.com/youngjunning/joystack/tree/main/skills/joy-loop)：有限轮次、finding ledger 与停止条件归 Loop，评审、修正、验证和 Git 交付分别复用 `joy-review`、`joy-build`、`joy-verify` 与 `joy-git`；本仓库移除重复实体、目录项与许可副本。
 13. 将 `distill-me` 迁至独立仓库维护并保留原目录 Git 历史；本仓库移除重复实体和目录项，改为链接 [youngjunning/distill-me](https://github.com/youngjunning/distill-me)。
 12. 删除 `joyally-send` 与 `joyally-stop`：两者原本服务显式触发的 PR 合并与停在合并前工作流；移除 PR 语义后分别与全局执行约定和 JoyStack `joy-git` 重复。保留职责独立的 `joyally-loop` 代码复查闭环。
 11. 重整 `joyally-loop`、`joyally-send` 与 `joyally-stop`：从 PR 和分支编排改为 Codex 可自动选择的工程完成闭环；分别负责独立复查修正、既有授权内完成交付，以及完成本地验证后停在 Git 与外部交付之前。保留 t3dotgg/tstack 的 MIT 来源与署名。
 10. `joyally-report` 的收尾技能清单改为逐项附带本轮具体作用，避免只罗列技能名而无法判断各技能实际贡献。
 9. 将 `distill-zisheng` 迁至独立仓库维护；本仓库保留外部入口，不再重复发布本地副本。
-8. 删除重复维护的 `joyally-git`；Git 交付能力统一迁移到独立 [JoyStack `joy-git`](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-git)，并同步更新仍在使用的跨 Skill 引用。
+8. 删除重复维护的 `joyally-git`；Git 交付能力统一迁移到独立 [JoyStack `joy-git`](https://github.com/youngjunning/joystack/tree/main/skills/joy-git)，并同步更新仍在使用的跨 Skill 引用。
 5. 优化 YingMusic-Singer 的旋律保持：分段对齐参考、目标与 VAE 时间轴，裁掉条件间隔；增加连续 F0 保音、原始人声对照、修正范围门禁与产物记录。固定 MIDI 短样和授权导唱副歌的自动音高校验通过，保留对原生模型偏移、音色与自然度验收的边界。
 4. 接入 `joyally-music` 与 YingMusic-Singer V1 本地试验入口，固定代码、权重与依赖版本，补充 CPU 注意力和音频读取适配及产物记录；MIDI、旋律音频与不同采样参数已实际出声。短句歌词检查通过，旋律保持和本人音色尚未验收；官方权重为 CC-BY-NC-4.0，不将试验能力标为成品质量。
 1. 将 `joyally-media-reading` 更名为 `joyally-media`，同步目录、Skill 名称、安装入口、UI 元数据与公开索引；能力与触发范围保持不变。

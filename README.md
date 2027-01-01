@@ -80,7 +80,7 @@ git clone --branch v0.1.0 https://github.com/youngjunning/joyally-skills.git
 | 设计产品图标、导航图标或 App 图标 | [Joyally Icons](https://github.com/youngjunning/joyally-images/tree/main/skills/joyally-icons) |
 | 制作统计图、仪表盘或交互数据图表 | [Joyally Charts](https://github.com/youngjunning/joyally-images/tree/main/skills/joyally-charts) |
 | 选技术文章配图，制作 draw.io、架构图、流程图、思维导图或交互结构图 | [Joyally Diagrams](https://github.com/youngjunning/joyally-images/tree/main/skills/joyally-diagrams) |
-| 自动留存关键操作截图、找回写作素材或制作脱敏演示 | [JoyStack Spotlight](https://github.com/youngjunning/joystack/tree/main/skills/engineering/joy-spotlight) |
+| 自动留存关键操作截图、找回写作素材或制作脱敏演示 | [JoyStack Spotlight](https://github.com/youngjunning/joystack/tree/main/skills/joy-spotlight) |
 | 统一设计、制作 HTML 报告或 HTML PPT | [Joyally Design 独立仓库](https://github.com/youngjunning/joyally-design) |
 | 设计、实现或评审 Web、产品界面与实时交互动效 | [Joyally Motion](skills/design/joyally-motion/SKILL.md) |
 | 制作或整改视频，统筹脚本、美术、动画与音频，以短样和成片视听验收驱动交付 | [Joyally Video](skills/design/joyally-video/SKILL.md) |
