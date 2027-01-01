@@ -2,6 +2,8 @@
 
 ## 2027-01-02
 
+8. `joyally-clean` 支持 `clean tab` 和 `clean chrome`。在当前 Chrome 中按窗口筛选重复页和空白页，确认具体批次后逐页复查、关闭并回验。整机清理保留大文件盘点。
+
 7. 暂时退役 `tauri-skills` 与 `adsense-site-builder`，从技能发现与安装清单移除。需要恢复时可查阅 [v5.0.0 的 Tauri](https://github.com/youngjunning/joyally-skills/tree/v5.0.0/skills/engineering/tauri-skills) 和 [AdSense](https://github.com/youngjunning/joyally-skills/tree/v5.0.0/skills/publishing/adsense-site-builder) 原目录及许可。
 
 6. [Motion](https://github.com/youngjunning/joyally-motion) 开放安装。Music、Voice、Video、Avatar 和 Media 迁至 [Joyally Audiovisual](https://github.com/youngjunning/joyally-audiovisual)，保留原技能名与 Audio、Video 查询分组。移除 Image、Icons、Charts、Diagrams 四个兼容副本，统一从 [Joyally Images](https://github.com/youngjunning/joyally-images) 安装。升级前请备份本地改动，将原主仓目录的软链接切换到对应仓库的 `skills/<技能名>`。

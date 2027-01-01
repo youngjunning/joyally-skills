@@ -17,8 +17,17 @@ class CleanContractTests(unittest.TestCase):
         self.assertNotIn("name: joyally-clear-codex", skill)
         self.assertNotIn("name: joyally-clear-mac", skill)
 
-    def test_both_branches_ship_their_resources(self):
+    def test_chrome_commands_are_discoverable(self):
+        for name in ("SKILL.md", "agents/openai.yaml"):
+            entry = (ROOT / name).read_text()
+            for trigger in ("clean tab", "clean chrome"):
+                self.assertIn(trigger, entry)
+        self.assertIn("references/chrome-tabs.md", (ROOT / "SKILL.md").read_text())
+
+    def test_branches_ship_their_resources(self):
         required = (
+            "scripts/chrome-tabs.mjs",
+            "references/chrome-tabs.md",
             "scripts/audit_codex.py",
             "scripts/inventory_codex.py",
             "scripts/find_app_residue.py",

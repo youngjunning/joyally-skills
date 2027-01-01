@@ -27,7 +27,7 @@
     "name": "joyally-clean",
     "category": "engineering",
     "path": "skills/engineering/joyally-clean",
-    "summary": "统一审计并清理 Codex 上下文、本地资产或 Mac 磁盘、缓存、应用残留与废弃目录，按授权保全与回验"
+    "summary": "clean tab 或 clean chrome 筛选并经确认清理 Chrome 标签页，另可审计和清理 Codex 上下文、本地资产与 Mac 磁盘、缓存和应用残留"
   },
   {
     "name": "joyally-package",

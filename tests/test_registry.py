@@ -52,6 +52,11 @@ class DirectoryTest(unittest.TestCase):
         self.assertEqual(result.returncode, code, result.stderr)
         return json.loads(result.stdout)
 
+    def test_chrome_cleanup_routes(self):
+        for command in ("clean tab", "clean tabs", "Clean Chrome", "清理 Chrome 标签页"):
+            row, = self.query("--task", command)
+            self.assertEqual([c["name"] for c in row["candidates"]], ["joyally-clean"])
+
     def test_entry_overview_lists_all_groups_and_preserves_json_and_detail(self):
         def render(*args):
             return subprocess.check_output([sys.executable, self.skill / 'find.py', *args],

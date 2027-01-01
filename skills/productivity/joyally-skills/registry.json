@@ -263,10 +263,10 @@
     "name": "joyally-clean",
     "repository": "youngjunning/joyally-skills",
     "group": "General",
-    "provides": ["缓存清理"],
-    "inputs": "设备、清理范围和保留清单",
-    "outcome": "本机磁盘、缓存和上下文审计与清理",
-    "acceptance": "回读空间和保留项，不越权删除",
+    "provides": ["缓存清理", "clean tab", "clean tabs", "clean chrome", "清理 Chrome 标签页"],
+    "inputs": "设备或 Chrome 会话、清理范围和保留清单",
+    "outcome": "本机磁盘、缓存和上下文审计与清理，或 Chrome 标签页筛选与关闭",
+    "acceptance": "按范围回读空间或标签去留，保护在用项，只关闭已确认的候选",
     "helpers": []
   }
 ]

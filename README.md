@@ -116,7 +116,7 @@ git clone --branch v0.1.0 https://github.com/youngjunning/joyally-skills.git
 | 配置 Ubuntu 桌面、修复搜狗输入法、排查锁屏与后台任务，或学习 Ubuntu 日常操作 | [joyally-ubuntu](skills/engineering/joyally-ubuntu/SKILL.md) |
 | 审计网页加载、交互、长会话、内存或发布性能回归 | [joyally-web-perf](skills/engineering/joyally-web-perf/SKILL.md) |
 | 先回答问题，再用证据判断结果、差距与责任闭环；按需保留汇报回执 | [joyally-answer](skills/engineering/joyally-answer/SKILL.md) |
-| 清理 Codex 上下文与本地资产，或盘点 Mac 磁盘、缓存、应用残留与废弃目录 | [joyally-clean](skills/engineering/joyally-clean/SKILL.md) |
+| 说 `clean tab` 或 `clean chrome` 安全清理 Chrome 标签页，或另行清理 Codex 上下文、本地资产和 Mac 磁盘 | [joyally-clean](skills/engineering/joyally-clean/SKILL.md) |
 | 核对 npm 开发版本、registry 标签和消费者锁定版本 | [joyally-package](skills/engineering/joyally-package/SKILL.md) |
 | 用阿里云官方 CLI 查询、变更和回验域名 DNS 解析 | [joyally-aliyun](skills/engineering/joyally-aliyun/SKILL.md) |
 | 制作真实 3D 模型、材质、骨骼和可编辑 Blender 场景、相机动画与渲染序列 | [Joyally 3D](https://github.com/youngjunning/joyally-images/tree/main/skills/joyally-3d) |
@@ -154,7 +154,7 @@ Joyally Design 只在[独立仓库](https://github.com/youngjunning/joyally-desi
 | [joyally-web-perf](skills/engineering/joyally-web-perf/SKILL.md) | 可复现的 lab/field 性能审计、用户流 Trace、长会话内存分析、基线对比与预算门禁 |
 | [joyally-aliyun](skills/engineering/joyally-aliyun/SKILL.md) | 阿里云官方 Domain CLI 的身份核对、DNS 记录预览、写入与回验 |
 | [joyally-answer](skills/engineering/joyally-answer/SKILL.md) | 先判断用户问题与结果，再用证据、真实状态和责任闭环作答，按需保留蒸馏、技能与 Git 回执 |
-| [joyally-clean](skills/engineering/joyally-clean/SKILL.md) | Codex 常驻上下文与本地资产、Mac 磁盘缓存、应用残留及废弃目录的分支化盘点、授权清理和回验 |
+| [joyally-clean](skills/engineering/joyally-clean/SKILL.md) | [Chrome 标签页](skills/engineering/joyally-clean/references/chrome-tabs.md)按窗口筛选重复页与空白页，整批确认后逐页复核关闭。另支持 Codex 上下文与本地资产、Mac 磁盘缓存、应用残留及废弃目录的盘点、授权清理和回验 |
 | [joyally-package](skills/engineering/joyally-package/SKILL.md) | npm 版本盘点、发布前后核验、dist-tag 检查与消费者锁版 |
 | [joyally-macos](skills/engineering/joyally-macos/SKILL.md) | 原生 macOS、SwiftUI 与 Instruments 工作流（含许可改编） |
 | [joyally-ubuntu](skills/engineering/joyally-ubuntu/SKILL.md) | Ubuntu 桌面与本机配置基线、搜狗输入法、故障排查与操作教学 |
