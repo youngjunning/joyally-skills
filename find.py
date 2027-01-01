@@ -10,6 +10,8 @@ def key(text):
 
 def lookup_key(query):
     term = key(query)
+    if term == 'joyally-animated-illustration':
+        return 'joyally-illust'
     return 'joyally-design' if term in ('theme', 'joyally-theme') else term
 
 

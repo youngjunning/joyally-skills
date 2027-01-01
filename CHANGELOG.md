@@ -2,6 +2,8 @@
 
 ## 2027-01-02
 
+13. 动态插画更名为 `joyally-illust`。旧名可在目录中查询新安装命令，见[迁移说明](README.md#从旧版迁移)。
+
 12. 动态插画由 Studio 的独立技能 `joyally-animated-illustration` 主导，支持实时、预渲染和混合渲染。单独调整动作仍由 Motion 负责。
 
 11. 主入口从 `skills/productivity/joyally-skills/` 移到仓库根目录，技能名和安装命令保持不变。旧软链接需改指根目录。清除并忽略 `.codex-tmp/` 临时文件。

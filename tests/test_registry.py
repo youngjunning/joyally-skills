@@ -48,8 +48,9 @@ class DirectoryTest(unittest.TestCase):
         self.assertIn('joyally-motion', video.split('常见协作（可选）')[1])
         self.assertEqual(video.count('--skill'), 1)
         self.assertIn('--skill joyally-video', self.lookup('镜头运动'))
-        for query in ('动态插画', 'Animated Illustration', '互动插画'):
-            self.assertIn('youngjunning/joyally-studio --skill joyally-animated-illustration',
+        for query in ('动态插画', 'Animated Illustration', '互动插画',
+                      'joyally-illust', 'joyally-animated-illustration'):
+            self.assertIn('youngjunning/joyally-studio --skill joyally-illust',
                           self.lookup(query))
             self.assertEqual(self.lookup(query).count('--skill'), 1)
         self.assertIn('youngjunning/joyally-motion --skill joyally-motion', self.lookup('动效'))
@@ -82,11 +83,21 @@ class DirectoryTest(unittest.TestCase):
         self.assertTrue({'joyally-3d', 'joyally-media'} <= set(by_name['joyally-video']))
         self.assertIn('joyally-media', by_name['joyally-writing'])
 
+    def test_illustration_migration_and_hero_roles(self):
+        for term in ('joyally-animated-illustration', 'joyally-illust', '做一幅动态插画',
+                     '水彩绘本动态插画', '2.5D 动态插画'):
+            lead = self.query('--task', term)[0]
+            self.assertEqual([r['name'] for r in lead['candidates']], ['joyally-illust'])
+        for hero in ('Scenic Narrative Hero', '场景叙事型 Hero'):
+            plan = self.query('--task', hero, '--need', '动态插画')
+            self.assertEqual([(s['role'], s['candidates'][0]['name']) for s in plan],
+                             [('lead', 'joyally-design'), ('support', 'joyally-illust')])
+
     def test_studio_browsing_does_not_create_a_lead(self):
         for args in [('Studio',), ('音视频',), ('--group', 'STUDIO'), ('--group', '音视频')]:
             self.assertEqual({r['name'] for r in self.query(*args)},
                              {'joyally-' + n for n in ('video', 'avatar', 'media', 'voice', 'music',
-                                                       'animated-illustration')})
+                                                       'illust')})
         self.assertEqual(self.query('--task', 'Studio', code=1)[0]['status'], 'missing')
 
     def test_chrome_cleanup_routes(self):
@@ -170,7 +181,7 @@ class DirectoryTest(unittest.TestCase):
                       'package', 'web-perf', 'macos', 'ubuntu', 'aliyun'),
             'motion': ('motion',),
             'images': ('image', 'charts', 'icons', 'diagrams', '3d'),
-            'studio': ('music', 'voice', 'video', 'avatar', 'media', 'animated-illustration'),
+            'studio': ('music', 'voice', 'video', 'avatar', 'media', 'illust'),
         }
         self.assertEqual([(r['name'], r['path']) for r in self.catalog], [('joyally-skills', '.')])
         self.assertFalse((ROOT / 'skills').exists())
@@ -184,7 +195,7 @@ class DirectoryTest(unittest.TestCase):
                     self.assertNotIn(name, {row['name'] for row in self.catalog})
                     self.assertIn(f'youngjunning/joyally-{repo} --skill {name}', self.lookup(name))
         self.assertEqual({row['name'] for row in self.query('--group', 'Video')},
-                         {'joyally-video', 'joyally-avatar', 'joyally-media', 'joyally-animated-illustration'})
+                         {'joyally-video', 'joyally-avatar', 'joyally-media', 'joyally-illust'})
 
     def test_source_checkout_detects_drift(self):
         repo = self.root / 'joyally-test'
