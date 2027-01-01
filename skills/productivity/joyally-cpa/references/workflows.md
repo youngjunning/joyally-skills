@@ -33,7 +33,7 @@
 |---|---|---|
 | `pbc-assembler` | 对请求清单核对收到的文件、版本及期间 | 缺件、重复和错期列表供跟进，已收文件另行评价充分性 |
 | `trial-balance-integrity` | 试算平衡表、科目映射、上期审定数 | 先核借贷、期初衔接和未映射科目，再确定分析总体 |
-| `audit-sampling` | 总体 item_id、description、book_value 与独立控制数核对。指定方法、负数处理、参数依据和种子 | 保存选择与未选择行。按原编号回填测试结果后再推断。定向测试单列 |
+| `audit-sampling` | 总体 item_id、description、book_value 与独立控制数核对。指定方法、负数处理、参数依据和种子 | 保存选择与未选择行。复现时在技能副本根目录放入同名总体文件，核对摘要后运行 Reproducibility 页的 Replay command，另存复演结果。按原编号回填测试结果后再推断。定向测试单列 |
 | `audit-workpaper` | 表头、实际程序、证据、例外及结论记录 | 输出通用科目底稿。货币资金专项明细以 A0–A9 为准 |
 | `journal-entry-anomaly-scan` | 分录完整性、借贷平衡、录入人和期间 | 追查异常时点、整额、特殊组合等命中项的审批和商业依据 |
 | `cutoff-and-unrecorded-liabilities` | 期后付款追至收货、服务期间和期末应付 | 标明应归属期间、潜在漏记和缺证据项目 |

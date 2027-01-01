@@ -3,6 +3,7 @@ import contextlib
 import csv
 import io
 import json
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -66,6 +67,30 @@ class CPA(unittest.TestCase):
         self.assertIsNone(module.eval_formula("Debt / 0", metrics))
         with self.assertRaises(ValueError):
             module.eval_formula("Debt ** 2", metrics)
+
+    def test_replay_sampling(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "scripts").symlink_to(SCRIPTS, target_is_directory=True)
+            pop = root / "sample population.csv"
+            pop.write_text("item_id,description,book_value\n" +
+                           "".join(f"A{i},Item {i},{i * 10}\n" for i in range(1, 21)))
+            for method, params in [
+                ("attribute", ["--sample-size", "5"]),
+                ("stratified", ["--strata-bounds", "100", "--strata-sizes", "3,2"]),
+            ]:
+                output = root / (method + " selection.xlsx")
+                subprocess.run([sys.executable, "scripts/cpa.py", "audit-sampling",
+                                "--population", pop.name, "--control-total", "2100",
+                                "--method", method, *params, "--seed", "42", "--out", output],
+                               cwd=root, check=True, capture_output=True)
+                original = load_workbook(output)
+                command = next(row[2] for row in original["Reproducibility"].values
+                               if row[1] == "Replay command")
+                _, *args = shlex.split(command)
+                subprocess.run([sys.executable, *args], cwd=root, check=True, capture_output=True)
+                replay = load_workbook(root / args[-1])
+                self.assertEqual(list(original["Selection"].values), list(replay["Selection"].values))
 
     def test_bank(self):
         with tempfile.TemporaryDirectory() as folder:

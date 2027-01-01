@@ -44,6 +44,7 @@ from shared.values import clean, dec
 from shared.sheets import HDR_FILL, HDR_FONT, hdr, widths
 
 import argparse
+import shlex
 import csv
 import hashlib
 import math
@@ -489,11 +490,12 @@ def sheet_reproducibility(wb, command, seed, pop_path, pop_hash, plan_meta):
         ws.cell(row=r, column=3, value=str(v))
         r += 1
     r += 1
-    ws.cell(row=r, column=2, value="Exact command").font = Font(bold=True)
+    ws.cell(row=r, column=2, value="Replay command").font = Font(bold=True)
     c = ws.cell(row=r, column=3, value=command)
     c.alignment = Alignment(wrap_text=True, vertical="top")
     r += 2
     for line in [
+        "Run from the Joyally CPA root with a copy of the named population file.",
         "Re-running this command against the same population file reproduces the same",
         "selection exactly. If the hash differs, the population changed after selection",
         "and the sample must be re-performed - a selection binds to the population as it",
@@ -756,17 +758,15 @@ def main(argv=None) -> int:
         "Population hash": file_hash(pop_path),
     }
 
-    command = ("python3 scripts/cpa.py audit-sampling "
-               + " ".join(f"--{k} {v}" for k, v in [
-                   ("population", pop_path.name),
-                   ("control-total", args.control_total),
-                   ("method", args.method),
-                   ("tolerable-misstatement", args.tolerable_misstatement or "-"),
-                   ("expected-misstatement", args.expected_misstatement),
-                   ("risk", args.risk),
-                   ("negatives", args.negatives or "-"),
-                   ("seed", args.seed)] if v not in (None, "-"))
-               + f" --out \"{args.out}\"")
+    # Keep the working paper portable and avoid exposing local directory names.
+    replay = ["python3", "scripts/cpa.py", "audit-sampling", "--population", pop_path.name]
+    for field in ("control_total", "method", "tolerable_misstatement", "expected_misstatement",
+                  "expansion_factor", "risk", "sample_size", "strata_bounds", "strata_sizes",
+                  "negatives", "seed"):
+        value = getattr(args, field)
+        if value is not None and value != "":
+            replay.extend(["--" + field.replace("_", "-"), str(value)])
+    command = shlex.join([*replay, "--out", Path(args.out).stem + ".replay.xlsx"])
 
     print()
     print("=" * 74)
