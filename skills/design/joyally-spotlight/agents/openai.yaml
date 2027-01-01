@@ -1,4 +1,0 @@
-interface:
-  display_name: "Joyally Spotlight"
-  short_description: "本地截图脱敏归档，并写入可检索的写作台账"
-  default_prompt: "Use $joyally-spotlight to process UI screenshots with the local privacy pipeline, record their writing context in SQLite, and inspect images only when it returns review_required."
