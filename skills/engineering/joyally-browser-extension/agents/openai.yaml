@@ -1,6 +1,0 @@
-interface:
-  display_name: "Joyally Browser Extension"
-  short_description: "开发、排查和验收浏览器扩展，覆盖 Chrome MV3 与 Agent 扩展的工具边界"
-  default_prompt: "Use $joyally-browser-extension to design, implement, troubleshoot, or review this browser extension change."
-policy:
-  allow_implicit_invocation: true

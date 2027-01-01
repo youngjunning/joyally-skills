@@ -1,4 +1,0 @@
-interface:
-  display_name: "Joyally Ubuntu"
-  short_description: "管理 Ubuntu 桌面和搜狗输入法，排查锁屏、网络与后台任务，提供分步教学"
-  default_prompt: "用 $joyally-ubuntu 检查这台 Ubuntu 的当前设置，解释结果并验证需要的修复。"

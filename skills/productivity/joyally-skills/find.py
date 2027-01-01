@@ -8,8 +8,18 @@ def key(text):
     return ''.join(text.casefold().split())
 
 
-def candidates(entries, query):
+def lookup_key(query):
     term = key(query)
+    return 'joyally-design' if term in ('theme', 'joyally-theme') else term
+
+
+def group_matches(entries, term):
+    groups = ('audio', 'video') if term in ('studio', '音视频') else (term,)
+    return [row for row in entries if key(row['group']) in groups]
+
+
+def candidates(entries, query):
+    term = lookup_key(query)
     if not term:
         return []
     exact = [row for row in entries if key(row['name']) == term]
@@ -35,7 +45,7 @@ def overview(entries):
     print('Joyally Skills · 按成果找主导技能，按缺口找协作者')
     for group, names in groups.items():
         print(f"{group} · " + '、'.join(names))
-    print('浏览  python3 find.py --group Audio  ·  搜索  python3 find.py 仪表盘')
+    print('浏览  python3 find.py --group Studio  ·  搜索  python3 find.py 仪表盘')
     print('分工  python3 find.py --task 网页 --have 配音 --need 背景音乐')
     print('用 --all 查看全部详情。候选来自目录，使用前核对宿主实际可用的技能。')
 
@@ -104,7 +114,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('query', nargs='?', help='技能名或短关键词')
-    mode.add_argument('--group', help='按专业分组列出技能')
+    mode.add_argument('--group', help='按专业分组列出技能，Studio 合并浏览 Audio 和 Video')
     mode.add_argument('--all', action='store_true', help='列出全部技能的详情')
     mode.add_argument('--task', help='最终成果的能力词或主导技能全名')
     parser.add_argument('--need', action='append', default=[], help='仍缺的能力，可重复')
@@ -129,9 +139,11 @@ def main():
         overview(entries)
         return 0
     if args.group is not None:
-        matches = [item for item in entries if key(item['group']) == key(args.group)]
+        matches = group_matches(entries, key(args.group))
+    elif key(args.query or '') in ('studio', '音视频'):
+        matches = group_matches(entries, key(args.query))
     else:
-        term = key(args.query or '')
+        term = lookup_key(args.query or '')
         exact = [item for item in entries if key(item['name']) == term]
         matches = exact or [
             item for item in entries

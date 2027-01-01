@@ -36,18 +36,18 @@ Image 负责风格化像素，3D 负责可编辑几何、材质与形变。Icons
 
 ## Joyally Studio 的五个入口
 
-[音视频系列](https://github.com/youngjunning/joyally-studio)共用一个维护仓库。按 Audio 查找配乐（Music）和人声（Voice），按 Video 查找成片（Video）、角色表演（Avatar）和已有音视频的内容提取（Media）。例如播客可以只调用 Voice 和 Music，网页也可以单独调用 Avatar。需要成片时，由 Video 负责最终声画验收。
+[音视频系列](https://github.com/youngjunning/joyally-studio)共用一个维护仓库。用 `--group Studio` 浏览全部五项。按 Audio 查找配乐（Music）和人声（Voice），按 Video 查找成片（Video）、角色表演（Avatar）和已有音视频的内容提取（Media）。例如播客可以只调用 Voice 和 Music，网页也可以单独调用 Avatar。需要成片时，由 Video 负责最终声画验收。
 
 ## 其他容易重复负责的任务
 
 | 情况 | 选谁负责 | 维护建议 |
 | --- | --- | --- |
-| 设计平台页面、制作全套主题、交付一个按钮图标 | Design 管页面与平台，Theme 管同一产品的成套差异，Icons 管图标语义和尺寸 | 优先评估 Theme 与 Design 同仓，先核对组件、示例与授权边界。Icons 保持独立入口 |
+| 设计平台页面、制作全套主题、交付一个按钮图标 | Design 管页面与整套主题，Icons 管图标语义和尺寸 | 在 Design 内按需读取[主题制作指南](https://github.com/youngjunning/joyally-design/blob/main/references/theme-creation.md)，用相同内容验证各个主题 |
 | 做图表、做仪表盘、做一页决策说明 | Charts 管数据图内表达，Design 管整页操作，Page 管答复论证与一页结构 | 复用 Design 的版式与组件，避免派生三套页面规范 |
 | 生成角色、驱动角色、输出视频、分析原片 | Image 交原画，3D 交模型与骨骼、脸部绑定，Avatar 负责 Live2D Cubism 绑定、3D 接入和口播表演，Video 收口声画，Media 提取证据 | Video 与 Avatar 可按共同短样组织。Media、Music、Voice 保留可独立使用的入口 |
 | 设计动效、设置反馈、制作动画镜头 | Design 判断何时反馈，Motion 处理交互与物体运动，Video 制定并验收镜头运动与时间线，3D 实现 Blender 相机路径 | 通过时间、状态和输出规格交接，避免让 Design 或 Video 各养一份运动指南 |
 | 写文章和连载小说 | Writing 管事实、结构与表达，Fiction 管人物、世界观和章节连续性 | 可共用编辑检查。阅读站实现仍按工程验收 |
-| 开发普通扩展或 Agent 驱动的扩展 | [Browser Extension](../skills/engineering/joyally-browser-extension/SKILL.md) 统一处理平台生命周期、打包和验收 | 仅在 Agent 操作网页时读取[运行时与工具边界](../skills/engineering/joyally-browser-extension/references/agent-runtime.md)，业务决策留在业务 Skill |
+| 开发普通扩展或 Agent 驱动的扩展 | [Browser Extension](https://github.com/youngjunning/joyally-tools/blob/main/skills/joyally-browser-extension/SKILL.md) 统一处理平台生命周期、打包和验收 | 仅在 Agent 操作网页时读取[运行时与工具边界](https://github.com/youngjunning/joyally-tools/blob/main/skills/joyally-browser-extension/references/agent-runtime.md)，业务决策留在业务 Skill |
 | 财会底稿、可视化与工程交付 | CPA 对数据来源、勾稽关系和底稿负责。Charts 管图，JoyStack 管工程交付 | CPA 保留独立模板、评测与发行周期。npm 版本核对由 Package 提供，发布验收由 JoyStack 负责 |
 
-以上是分工与归并评估，不改变仓库、安装或发布归属。迁移时先在新源验证独立安装，再切换登记和调用方，最后处理旧入口。对照同一案例验证新旧用户都能找到正确版本。
+迁移时先在新源验证独立安装，再切换登记和调用方，最后处理旧入口。对照同一案例验证新旧用户都能找到正确版本。

@@ -36,11 +36,12 @@ metadata:
 ```sh
 python3 find.py
 python3 find.py 仪表盘
-python3 find.py --group Audio
+python3 find.py --group Studio
 python3 find.py --task 网页 --have 配音 --need 背景音乐
 python3 find.py --task 视频 --need 运动规律 --need Blender动画 --json
 ```
 
+- `Studio` 或「音视频」合并浏览 Audio 和 Video。角色表演选 Avatar，口播成片选 Video。整套主题和局部界面都由 Design 负责。
 - 关键词用于宽泛检索。`--task` 与 `--need` 按能力词或技能全名匹配。`--have` 只登记明确可复用的输入，忽略空白和大小写后与缺口同名才抵扣，不替代主导。使用不同名称的同一素材由 Agent 先核实。
 - 关键词和分组浏览有结果就返回 0。任务模式下，主导或缺口有多个候选时返回 1，需逐项对照验收条件。两种模式查不到时都返回 1。无参数浏览分组，`--all` 查看详情，`--json` 获取结构化结果。
 - 目录只提供候选。核对宿主实际可用的技能、版本、工具和权限。同名来源冲突时核实生效路径。`repository` 指向公开来源，`hostOnly` 为真时只核对宿主已有能力。缺少必需能力时说明影响，继续可独立完成的部分。仅在取得授权后安装。

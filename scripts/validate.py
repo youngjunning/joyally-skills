@@ -127,6 +127,8 @@ def validate(root=ROOT):
     errors = []
     catalog = json.loads((root / 'catalog.json').read_text())
     errors.extend(validate_registry(root, catalog))
+    if (root / 'skills/productivity/joyally-skills/registry.json').exists() and [r['name'] for r in catalog] != ['joyally-skills']:
+        errors.append('only joyally-skills belongs in the local catalog')
     names, paths = set(), set()
     for item in catalog:
         name, path = item['name'], item['path']
@@ -160,7 +162,7 @@ def validate(root=ROOT):
             local = (entry.parent / unquote(target.split('#')[0])).resolve()
             if not local.exists():
                 errors.append(f'broken entry link: {path}: {target}')
-    found = {str(p.parent.relative_to(root)) for p in (root / 'skills').glob('*/*/SKILL.md')}
+    found = {str(p.parent.relative_to(root)) for p in (root / 'skills').rglob('SKILL.md')}
     if paths != found:
         errors.append(f'catalog differs from skill tree: {sorted(paths ^ found)}')
     readme = (root / 'README.md').read_text()

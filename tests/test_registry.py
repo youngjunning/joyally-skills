@@ -6,6 +6,7 @@ import sys
 import tempfile
 import unittest
 
+from scripts.check_sources import check_sources
 from scripts.validate import validate_registry
 
 
@@ -40,7 +41,9 @@ class DirectoryTest(unittest.TestCase):
         self.assertIn('--skill joyally-charts', dashboard)
         self.assertIn('--skill joyally-3d', self.lookup('骨骼'))
         self.assertIn('--skill joyally-avatar', self.lookup('Cubism'))
-        self.assertNotIn('joyally-motion', self.lookup('joyally-video'))
+        video = self.lookup('joyally-video')
+        self.assertIn('joyally-motion', video.split('常见协作（可选）')[1])
+        self.assertEqual(video.count('--skill'), 1)
         self.assertIn('--skill joyally-video', self.lookup('镜头运动'))
         self.assertIn('youngjunning/joyally-motion --skill joyally-motion', self.lookup('动效'))
         self.assertEqual(self.lookup('JOYALLY-IMAGE').count('npx'), 1)
@@ -51,6 +54,32 @@ class DirectoryTest(unittest.TestCase):
                                 cwd=self.root, capture_output=True, text=True)
         self.assertEqual(result.returncode, code, result.stderr)
         return json.loads(result.stdout)
+
+    def test_delivery_terms_and_shared_helpers(self):
+        for skill, terms in {
+            'video': ('口播视频', '分镜'), 'avatar': ('口播', 'Live2D', 'Cubism'),
+            'diagrams': ('思维导图', '技术配图', '交互结构图', 'draw.io'),
+            'design': ('主题', '语义色', '主题设计', 'Theme', 'joyally-theme', 'HTML 报告', '演示稿'),
+            'image': ('3D 风格海报',), 'motion': ('网页动效',),
+            'cpa': ('银行对账',), 'clean': ('清理磁盘',),
+        }.items():
+            for term in terms:
+                with self.subTest(term=term):
+                    step, = self.query('--task', term)
+                    self.assertEqual([r['name'] for r in step['candidates']], ['joyally-' + skill])
+        for term in ('Theme', 'joyally-theme'):
+            self.assertEqual([r['name'] for r in self.query(term)], ['joyally-design'])
+        by_name = {r['name']: r['helpers'] for r in self.entries}
+        for owner in ('image', '3d', 'design', 'video', 'avatar'):
+            self.assertIn('joyally-motion', by_name['joyally-' + owner])
+        self.assertTrue({'joyally-3d', 'joyally-media'} <= set(by_name['joyally-video']))
+        self.assertIn('joyally-media', by_name['joyally-writing'])
+
+    def test_studio_browsing_does_not_create_a_lead(self):
+        for args in [('Studio',), ('音视频',), ('--group', 'STUDIO'), ('--group', '音视频')]:
+            self.assertEqual({r['name'] for r in self.query(*args)},
+                             {'joyally-' + n for n in ('video', 'avatar', 'media', 'voice', 'music')})
+        self.assertEqual(self.query('--task', 'Studio', code=1)[0]['status'], 'missing')
 
     def test_chrome_cleanup_routes(self):
         for command in ("clean tab", "clean tabs", "Clean Chrome", "清理 Chrome 标签页"):
@@ -126,20 +155,47 @@ class DirectoryTest(unittest.TestCase):
 
     def test_independent_sources_are_discoverable_without_local_copies(self):
         repos = {
+            'design': ('design',),
+            'cpa': ('cpa',),
+            'writing': ('writing', 'fiction'),
+            'tools': ('answer', 'page', 'clean', 'craft', 'browser-extension',
+                      'package', 'web-perf', 'macos', 'ubuntu', 'aliyun'),
             'motion': ('motion',),
             'images': ('image', 'charts', 'icons', 'diagrams', '3d'),
             'studio': ('music', 'voice', 'video', 'avatar', 'media'),
         }
+        self.assertEqual([r['name'] for r in self.catalog], ['joyally-skills'])
+        self.assertEqual({r['name'] for r in self.entries if r['repository']},
+                         {'joyally-skills'} | {'joyally-' + n for names in repos.values() for n in names})
         self.assertFalse(any('snapshot' in row for row in self.catalog))
         for repo, suffixes in repos.items():
             for suffix in suffixes:
                 name = 'joyally-' + suffix
                 with self.subTest(skill=name):
                     self.assertNotIn(name, {row['name'] for row in self.catalog})
-                    self.assertFalse(list((ROOT / 'skills').glob('*/' + name)))
+                    self.assertFalse(list((ROOT / 'skills').glob('*/' + name + '/SKILL.md')))
                     self.assertIn(f'youngjunning/joyally-{repo} --skill {name}', self.lookup(name))
         self.assertEqual({row['name'] for row in self.query('--group', 'Video')},
                          {'joyally-video', 'joyally-avatar', 'joyally-media'})
+
+    def test_source_checkout_detects_drift(self):
+        repo = self.root / 'joyally-test'
+        skill = repo / 'skills/joyally-test'
+        skill.mkdir(parents=True)
+        rows = [{'name': 'joyally-test', 'repository': 'youngjunning/joyally-test'}]
+        entry = skill / 'SKILL.md'
+        entry.write_text('---\nname: joyally-test\n---\n')
+        readme = repo / 'README.md'
+        readme.write_text('npx skills add youngjunning/joyally-test --skill joyally-test')
+        self.assertEqual(check_sources(self.root, rows), [])
+        entry.write_text('---\nname: wrong\n---\n')
+        (repo / 'catalog.json').write_text('[]')
+        readme.write_text(readme.read_text().replace('youngjunning/joyally-test', 'youngjunning/joyally-old'))
+        errors = '\n'.join(check_sources(self.root, rows))
+        for reason in ('catalog mismatch', 'name mismatch', 'wrong source'):
+            self.assertIn(reason, errors)
+        entry.unlink()
+        self.assertIn('registry mismatch', '\n'.join(check_sources(self.root, rows)))
 
     def test_sources_must_be_explicit(self):
         self.assertEqual(validate_registry(self.root, self.catalog), [])
@@ -185,7 +241,7 @@ class DirectoryTest(unittest.TestCase):
 
     def test_groups_are_independent_of_repositories(self):
         design = {row['name']: row for row in self.query('--group', 'Design')}
-        self.assertEqual(set(design), {'joyally-design', 'joyally-icons', 'joyally-theme'})
+        self.assertEqual(set(design), {'joyally-design', 'joyally-icons'})
         self.assertEqual(design['joyally-icons']['repository'], 'youngjunning/joyally-images')
         self.assertEqual({item['name'] for item in self.query('--group', 'audio')},
                          {'joyally-music', 'joyally-voice'})
@@ -217,19 +273,18 @@ class DirectoryTest(unittest.TestCase):
         by_name['joyally-image']['repository'] = 'youngjunning/joyally-skills'
         by_name['joyally-design']['helpers'].append('missing')
         self.entries.append(by_name['joyally-icons'])
-        self.entries.remove(by_name['joyally-theme'])
+        self.entries.remove(by_name['joyally-skills'])
         self.file.write_text(json.dumps(self.entries))
         errors = validate_registry(self.root, self.catalog)
         self.assertIn('local source mismatch: joyally-image', errors)
         self.assertIn('invalid helpers: joyally-design', errors)
         self.assertIn('duplicate registry name', errors)
-        self.assertIn('unregistered local skill: joyally-theme', errors)
+        self.assertIn('unregistered local skill: joyally-skills', errors)
 
     def test_linker_preserves_existing_installations_even_on_replace(self):
         dest = self.root / 'installed'
         dest.mkdir()
-        legacy = ['image', 'charts', 'diagrams', 'icons', 'motion',
-                  'music', 'voice', 'video', 'avatar', 'media']
+        legacy = [r['name'][8:] for r in self.entries if r['name'] != 'joyally-skills'] + ['theme']
         for suffix in legacy:
             (dest / ('joyally-' + suffix)).write_text('keep')
         subprocess.run([sys.executable, ROOT / 'scripts/link-skills.py',
@@ -238,7 +293,3 @@ class DirectoryTest(unittest.TestCase):
         for suffix in legacy:
             self.assertEqual((dest / ('joyally-' + suffix)).read_text(), 'keep')
         self.assertEqual((dest / 'joyally-skills').resolve(), ROOT / DIRECTORY)
-        extension = 'joyally-browser-extension'
-        self.assertEqual((dest / extension).resolve(), ROOT / 'skills/engineering' / extension)
-        self.assertTrue((dest / extension / 'references/agent-runtime.md').is_file())
-        self.assertTrue((dest / extension / 'vendor/modern-web-guidance/chrome-extensions/SKILL.md').is_file())

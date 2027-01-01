@@ -2,6 +2,8 @@
 
 ## 2027-01-02
 
+10. **安装源变更**。本仓仅分发 `joyally-skills`。写作与小说迁入 [Writing](https://github.com/youngjunning/joyally-writing)，十项通用工具和工程专项迁入 [Tools](https://github.com/youngjunning/joyally-tools)。主题制作并入 [Design](https://github.com/youngjunning/joyally-design)，不再单独安装。新增 Studio 联合查询、常用任务词及跨仓来源核对。升级见 [迁移说明](README.md#从旧版迁移)。
+
 9. 音视频仓库更名为 [Joyally Studio](https://github.com/youngjunning/joyally-studio)。五个技能的名称与职责不变，新安装和更新使用 `youngjunning/joyally-studio`。
 
 8. `joyally-clean` 支持 `clean tab` 和 `clean chrome`。在当前 Chrome 中按窗口筛选重复页和空白页，确认具体批次后逐页复查、关闭并回验。整机清理保留大文件盘点。
@@ -12,7 +14,7 @@
 
 5. 明确 `joyally-skills` 主入口在选型、复用、分工和验收中的职责。查询新增 `--have` 标记已有材料，输入「仪表盘」时按整页与图表区分主导。无参数文本改为分组概览，完整详情用 `--all`，无参数 JSON 保留完整目录。
 
-4. `joyally-chrome-extensions` 与 `joyally-aice` 合并为 [joyally-browser-extension](skills/engineering/joyally-browser-extension/SKILL.md)。旧安装需切换到新名称，Agent 扩展指南随包提供。移除主仓的 Motion 兼容快照，目录仍能发现宿主已有的 Motion。
+4. `joyally-chrome-extensions` 与 `joyally-aice` 合并为 [joyally-browser-extension](https://github.com/youngjunning/joyally-tools/tree/main/skills/joyally-browser-extension)。旧安装需切换到新名称，Agent 扩展指南随包提供。移除主仓的 Motion 兼容快照，目录仍能发现宿主已有的 Motion。
 
 3. Blender 实现迁至 [Joyally 3D](https://github.com/youngjunning/joyally-images/blob/main/skills/joyally-3d/references/blender-animation.md)。旧命令需安装 `joyally-3d` 并把 `meadow.py`、`breeze.py`、`botanical_motion.py`、`garden_camera.py` 的脚本目录和模块搜索路径从 `joyally-video/scripts/` 改为 `joyally-3d/scripts/`。Video 保留分镜、剪辑与成片验收。
 

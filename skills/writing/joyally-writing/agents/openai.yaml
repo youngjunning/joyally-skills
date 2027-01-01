@@ -1,4 +1,0 @@
-interface:
-  display_name: "Joyally Writing"
-  short_description: "撰写和审校中英文论文、文章、书稿与报告，核对证据、引文和论证"
-  default_prompt: "使用 $joyally-writing 按读者和交付形式写作或审校。论文请核对贡献、证据与引文，只修改指定范围，保留需要作者判断的问题。"

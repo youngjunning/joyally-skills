@@ -1,6 +1,0 @@
-interface:
-  display_name: "Joyally Clean"
-  short_description: "安全清理 Chrome 标签页、Codex 上下文与本地资产或 Mac 磁盘"
-  default_prompt: "Use $joyally-clean for clean tab or clean chrome (Chrome tabs only), Codex or Mac cleanup. Confirm the proposed tab batch before closing and verify the result."
-policy:
-  allow_implicit_invocation: true
