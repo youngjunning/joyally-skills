@@ -6,12 +6,6 @@
     "summary": "Joyally 专业技能主入口，按成果选择主导、复用已有材料、协调跨仓交付与验收"
   },
   {
-    "name": "joyally-avatar",
-    "category": "design",
-    "path": "skills/design/joyally-avatar",
-    "summary": "Live2D 与 3D 口播主播：分层绑定、模型包检查、配音驱动、透明人物层及声画验收"
-  },
-  {
     "name": "joyally-craft",
     "category": "engineering",
     "path": "skills/engineering/joyally-craft",
@@ -22,34 +16,6 @@
     "category": "engineering",
     "path": "skills/engineering/joyally-ubuntu",
     "summary": "Ubuntu 桌面和本机配置基线、搜狗输入法、锁屏与后台任务的配置、排障和教学"
-  },
-  {
-    "name": "joyally-image",
-    "snapshot": true,
-    "category": "design",
-    "path": "skills/design/joyally-image",
-    "summary": "图像与漫画制作及真实 3D 资产。兼容快照，现行版本在 Joyally Images 维护"
-  },
-  {
-    "name": "joyally-icons",
-    "snapshot": true,
-    "category": "design",
-    "path": "skills/design/joyally-icons",
-    "summary": "产品、导航、品牌和平台图标。兼容快照，现行版本在 Joyally Images 维护"
-  },
-  {
-    "name": "joyally-charts",
-    "snapshot": true,
-    "category": "design",
-    "path": "skills/design/joyally-charts",
-    "summary": "数据图表选型和验收。兼容快照，现行版本在 Joyally Images 维护"
-  },
-  {
-    "name": "joyally-diagrams",
-    "snapshot": true,
-    "category": "design",
-    "path": "skills/design/joyally-diagrams",
-    "summary": "技术配图和可编辑结构图。兼容快照，现行版本在 Joyally Images 维护"
   },
   {
     "name": "joyally-answer",
@@ -112,24 +78,6 @@
     "summary": "用阿里云官方 Domain CLI 查询、变更与回验托管 DNS 解析记录"
   },
   {
-    "name": "joyally-voice",
-    "category": "design",
-    "summary": "人声录制、修复、合成、配音、克隆、音色转换、转写对齐与授权验收",
-    "path": "skills/design/joyally-voice"
-  },
-  {
-    "name": "joyally-music",
-    "category": "design",
-    "summary": "音乐创作、生成、歌声合成、分轨、音频转 MIDI、混音与母带验收",
-    "path": "skills/design/joyally-music"
-  },
-  {
-    "name": "joyally-video",
-    "category": "design",
-    "summary": "统筹视频脚本、美术、动画、人声、配乐与合成，规划运镜与自然环境循环，按短样和成片验收",
-    "path": "skills/design/joyally-video"
-  },
-  {
     "name": "joyally-theme",
     "category": "design",
     "summary": "从参考素材制作有结构差异的主题，完成语义 token、自有组件与同内容验收",
@@ -140,12 +88,6 @@
     "category": "engineering",
     "path": "skills/engineering/joyally-macos",
     "summary": "原生 macOS、SwiftUI 与 Instruments 工作流（含许可改编）"
-  },
-  {
-    "name": "joyally-media",
-    "category": "productivity",
-    "path": "skills/productivity/joyally-media",
-    "summary": "从 B 站、微信等视频链接或本地音视频提取字幕、时间线、关键画面和带证据边界的结构化内容"
   },
   {
     "name": "joyally-page",

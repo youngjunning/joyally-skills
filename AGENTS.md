@@ -4,9 +4,9 @@ Joyally Skills 按专业成果组织技能。领域判断和验收归专业技�
 
 按交付成果和实际缺口从全目录选技能，具体输入与验收规则见[维护指南](CONTRIBUTING.md)。专业分组只用于查找，helpers 只提供可选提示，禁止据此限制协作范围或递归加载。
 
-维护[专业目录](skills/productivity/joyally-skills/registry.json)时，每个技能只登记一个现行公开来源。仅由宿主提供的技能填 `repository: null` 和 `hostOnly: true`，不放入本仓清单，禁止披露非公开地址。主仓保留的四个图像技能历史副本在 catalog.json 标为 snapshot。调整职责时按[协作入口](skills/productivity/joyally-skills/SKILL.md)检查调用方与验收方，兼容副本不接收功能更新。
+维护[专业目录](skills/productivity/joyally-skills/registry.json)时，每个技能只登记一个现行公开来源。仅由宿主提供的技能填 `repository: null` 和 `hostOnly: true`，不放入本仓清单，禁止披露非公开地址。本仓清单只登记本仓维护的技能。调整职责时按[协作入口](skills/productivity/joyally-skills/SKILL.md)检查调用方与验收方。
 
-1. `skills/<category>/<name>/` 是本仓库仍维护的公开技能的唯一维护源。保持技能名和相对引用稳定。`joyally-cpa` 只在独立仓库 `youngjunning/joyally-cpa` 维护和分发。`joyally-design` 只在独立仓库 `youngjunning/joyally-design` 维护。本仓库中的 `joyally-image`、`joyally-diagrams`、`joyally-charts`、`joyally-icons` 是兼容快照，新改动和跨技能协作规则统一维护在 [Joyally Images](https://github.com/youngjunning/joyally-images)。
+1. `skills/<category>/<name>/` 是本仓库仍维护的公开技能的唯一维护源。保持技能名和相对引用稳定。`joyally-cpa` 只在独立仓库 `youngjunning/joyally-cpa` 维护和分发。`joyally-design` 只在独立仓库 `youngjunning/joyally-design` 维护。图像与 3D 由 [Joyally Images](https://github.com/youngjunning/joyally-images) 维护，运动与反馈由 [Joyally Motion](https://github.com/youngjunning/joyally-motion) 维护，Music、Voice、Video、Avatar 和 Media 由 [Joyally Audiovisual](https://github.com/youngjunning/joyally-audiovisual) 维护。独立技能只在主入口登记，不保留源码副本。
 2. 只维护任务范围。迁移或更新不得覆盖未提交内容，不提交缓存、凭证、个人配置和安装证据。
 3. 新技能同步更新 `catalog.json` 与 README；保留源许可证与第三方署名。第三方安装不等于原创。
 4. 通用能力默认可公开；内部协议、业务信息、账号与私有目标配置留在私有维护源。公开前检查正文、脚本、测试夹具、元数据与附件。

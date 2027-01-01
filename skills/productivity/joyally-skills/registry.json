@@ -81,8 +81,7 @@
   },
   {
     "name": "joyally-motion",
-    "repository": null,
-    "hostOnly": true,
+    "repository": "youngjunning/joyally-motion",
     "group": "Motion",
     "provides": ["动效", "交互动效", "物体运动", "角色步态", "动态插画", "运动约束", "运动规律", "运动", "动画"],
     "inputs": "对象、起止状态、约束、触发条件与时钟",
@@ -92,7 +91,7 @@
   },
   {
     "name": "joyally-video",
-    "repository": "youngjunning/joyally-skills",
+    "repository": "youngjunning/joyally-audiovisual",
     "group": "Video",
     "provides": ["视频", "成片", "运镜", "运镜设计", "镜头运动", "剪辑"],
     "inputs": "受众、脚本、已有素材、画幅与时长",
@@ -102,7 +101,7 @@
   },
   {
     "name": "joyally-avatar",
-    "repository": "youngjunning/joyally-skills",
+    "repository": "youngjunning/joyally-audiovisual",
     "group": "Video",
     "provides": ["数字人", "口播", "人物层", "Live2D", "虚拟主播"],
     "inputs": "批准的角色、绑定信息、干声与对齐时间",
@@ -112,7 +111,7 @@
   },
   {
     "name": "joyally-voice",
-    "repository": "youngjunning/joyally-skills",
+    "repository": "youngjunning/joyally-audiovisual",
     "group": "Audio",
     "provides": ["配音", "语音", "旁白", "人声", "TTS", "语音合成", "人声修复", "语音讲解"],
     "inputs": "获准声源或文稿、语言、时长与同步点",
@@ -122,7 +121,7 @@
   },
   {
     "name": "joyally-music",
-    "repository": "youngjunning/joyally-skills",
+    "repository": "youngjunning/joyally-audiovisual",
     "group": "Audio",
     "provides": ["音乐", "配乐", "背景音乐", "作曲", "音效", "混音", "BGM"],
     "inputs": "用途、时长、情绪、循环与同步点",
@@ -132,7 +131,7 @@
   },
   {
     "name": "joyally-media",
-    "repository": "youngjunning/joyally-skills",
+    "repository": "youngjunning/joyally-audiovisual",
     "group": "Video",
     "provides": ["媒体分析", "提取字幕", "视频取材"],
     "inputs": "获准使用的音视频、提取目标与时间范围",

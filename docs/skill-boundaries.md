@@ -34,6 +34,10 @@
 
 Image 负责风格化像素，3D 负责可编辑几何、材质与形变。Icons 按产品设计归入 Design，保持 Images 的安装来源。五个入口共享[协作约定](https://github.com/youngjunning/joyally-images/blob/main/docs/collaboration.md)，没有一套共同的制作引擎。Charts 的[旧命令](https://github.com/youngjunning/joyally-images/blob/main/docs/migration.md)需要同级的 Diagrams，这是一项兼容成本。若数据图与结构图开始独立发布、图像依赖持续拖累两者验证，再优先评估将信息可视化一组拆出。拆前先验证旧命令的替代入口、独立安装和原用户升级。
 
+## Joyally Audiovisual 的五个入口
+
+[音视频系列](https://github.com/youngjunning/joyally-audiovisual)共用一个维护仓库。按 Audio 查找配乐（Music）和人声（Voice），按 Video 查找成片（Video）、角色表演（Avatar）和已有音视频的内容提取（Media）。例如播客可以只调用 Voice 和 Music，网页也可以单独调用 Avatar。需要成片时，由 Video 负责最终声画验收。
+
 ## 其他容易重复负责的任务
 
 | 情况 | 选谁负责 | 维护建议 |

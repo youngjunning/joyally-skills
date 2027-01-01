@@ -90,6 +90,9 @@ def validate_registry(root, catalog):
     if len(registered) != len(entries):
         errors.append('duplicate registry name')
     local = {item['name']: item for item in catalog}
+    for item in catalog:
+        if 'snapshot' in item:
+            errors.append(f"snapshot not allowed in local catalog: {item['name']}")
     for missing in sorted(local.keys() - registered.keys()):
         errors.append(f'unregistered local skill: {missing}')
     for name, item in registered.items():
@@ -98,13 +101,12 @@ def validate_registry(root, catalog):
             errors.append(f'invalid registry entry: {name}')
         if repo is not None and not re.fullmatch(r'youngjunning/[a-z0-9-]+', repo):
             errors.append(f'invalid repository: {name}')
-        if (repo == 'youngjunning/joyally-skills') != (
-                name in local and not local[name].get('snapshot')):
+        if (repo == 'youngjunning/joyally-skills') != (name in local):
             errors.append(f'local source mismatch: {name}')
         if item.get('hostOnly') is True:
             if repo is not None or name in local:
                 errors.append(f'invalid host-only entry: {name}')
-        elif repo is None and not local.get(name, {}).get('snapshot'):
+        elif repo is None:
             errors.append(f'missing public source: {name}')
         for field in ('group', 'inputs', 'acceptance'):
             if not isinstance(item.get(field), str) or not item[field].strip():

@@ -1,6 +1,0 @@
-interface:
-  display_name: "Joyally Video"
-  short_description: "用 GPT-6.3 Astra 统筹视频制作，按工程选工具并验收声画"
-  default_prompt: "使用 $joyally-video 接续视频制作。先核对已确认版本和工具链，按镜头选择实现，导出后核对画面、实际音轨和字幕同步。"
-policy:
-  allow_implicit_invocation: true

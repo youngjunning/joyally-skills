@@ -42,7 +42,7 @@ class DirectoryTest(unittest.TestCase):
         self.assertIn('--skill joyally-avatar', self.lookup('Cubism'))
         self.assertNotIn('joyally-motion', self.lookup('joyally-video'))
         self.assertIn('--skill joyally-video', self.lookup('镜头运动'))
-        self.assertNotIn('npx', self.lookup('joyally-motion'))
+        self.assertIn('youngjunning/joyally-motion --skill joyally-motion', self.lookup('动效'))
         self.assertEqual(self.lookup('JOYALLY-IMAGE').count('npx'), 1)
         self.assertEqual(self.lookup('no-such-skill', 1), '')
 
@@ -119,18 +119,33 @@ class DirectoryTest(unittest.TestCase):
         for old in ('joyally-chrome-extensions', 'joyally-aice'):
             self.assertNotIn(old, {row['name'] for row in self.catalog + self.entries})
 
-    def test_host_only_motion_is_discoverable_without_bundling_it(self):
-        name = 'joyally-motion'
-        self.assertNotIn(name, {row['name'] for row in self.catalog})
-        self.assertFalse((ROOT / 'skills/design' / name / 'SKILL.md').exists())
-        motion, = self.query('joyally-motion')
-        self.assertIsNone(motion['repository'])
-        self.assertIs(motion['hostOnly'], True)
+    def test_independent_sources_are_discoverable_without_local_copies(self):
+        repos = {
+            'motion': ('motion',),
+            'images': ('image', 'charts', 'icons', 'diagrams', '3d'),
+            'audiovisual': ('music', 'voice', 'video', 'avatar', 'media'),
+        }
+        self.assertFalse(any('snapshot' in row for row in self.catalog))
+        for repo, suffixes in repos.items():
+            for suffix in suffixes:
+                name = 'joyally-' + suffix
+                with self.subTest(skill=name):
+                    self.assertNotIn(name, {row['name'] for row in self.catalog})
+                    self.assertFalse(list((ROOT / 'skills').glob('*/' + name)))
+                    self.assertIn(f'youngjunning/joyally-{repo} --skill {name}', self.lookup(name))
+        self.assertEqual({row['name'] for row in self.query('--group', 'Video')},
+                         {'joyally-video', 'joyally-avatar', 'joyally-media'})
+
+    def test_sources_must_be_explicit(self):
         self.assertEqual(validate_registry(self.root, self.catalog), [])
+        name = 'joyally-motion'
         entry = next(row for row in self.entries if row['name'] == name)
-        entry.pop('hostOnly')
+        entry['repository'] = None
         self.file.write_text(json.dumps(self.entries))
         self.assertIn('missing public source: ' + name, validate_registry(self.root, self.catalog))
+        entry['hostOnly'] = True
+        self.file.write_text(json.dumps(self.entries))
+        self.assertEqual(validate_registry(self.root, self.catalog), [])
         entry.update(hostOnly=True, repository='youngjunning/example')
         self.file.write_text(json.dumps(self.entries))
         self.assertIn('invalid host-only entry: ' + name, validate_registry(self.root, self.catalog))
@@ -197,18 +212,19 @@ class DirectoryTest(unittest.TestCase):
         by_name['joyally-image']['repository'] = 'youngjunning/joyally-skills'
         by_name['joyally-design']['helpers'].append('missing')
         self.entries.append(by_name['joyally-icons'])
-        self.entries.remove(by_name['joyally-video'])
+        self.entries.remove(by_name['joyally-theme'])
         self.file.write_text(json.dumps(self.entries))
         errors = validate_registry(self.root, self.catalog)
         self.assertIn('local source mismatch: joyally-image', errors)
         self.assertIn('invalid helpers: joyally-design', errors)
         self.assertIn('duplicate registry name', errors)
-        self.assertIn('unregistered local skill: joyally-video', errors)
+        self.assertIn('unregistered local skill: joyally-theme', errors)
 
     def test_linker_preserves_existing_installations_even_on_replace(self):
         dest = self.root / 'installed'
         dest.mkdir()
-        legacy = ['image', 'charts', 'diagrams', 'icons', 'motion']
+        legacy = ['image', 'charts', 'diagrams', 'icons', 'motion',
+                  'music', 'voice', 'video', 'avatar', 'media']
         for suffix in legacy:
             (dest / ('joyally-' + suffix)).write_text('keep')
         subprocess.run([sys.executable, ROOT / 'scripts/link-skills.py',

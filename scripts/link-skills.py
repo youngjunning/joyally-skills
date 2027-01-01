@@ -133,12 +133,7 @@ def main():
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()
     catalog = json.loads((ROOT / 'catalog.json').read_text())
-    sources = []
-    for item in catalog:
-        if item.get('snapshot'):
-            print(f"{item['name']}: skipped compatibility snapshot")
-            continue
-        sources.append((item['name'], ROOT / item['path']))
+    sources = [(item['name'], ROOT / item['path']) for item in catalog]
     codex_home = Path(os.environ.get('CODEX_HOME', Path.home() / '.codex')).expanduser().resolve()
     agents_file = codex_home / 'AGENTS.md' if args.dest.expanduser().resolve() == (codex_home / 'skills').resolve() else None
     try:
