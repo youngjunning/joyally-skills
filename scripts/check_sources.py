@@ -57,7 +57,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('parent', type=Path)
     args = parser.parse_args()
-    registry = ROOT / 'skills/productivity/joyally-skills/registry.json'
+    registry = ROOT / 'registry.json'
     entries = json.loads(registry.read_text(encoding='utf-8'))
     errors = check_sources(args.parent.resolve(), entries)
     if errors:

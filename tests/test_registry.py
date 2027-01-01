@@ -11,7 +11,6 @@ from scripts.validate import validate_registry
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DIRECTORY = Path('skills/productivity/joyally-skills')
 
 
 class DirectoryTest(unittest.TestCase):
@@ -19,7 +18,11 @@ class DirectoryTest(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
-        self.skill = shutil.copytree(ROOT / DIRECTORY, self.root / DIRECTORY)
+        self.skill = self.root
+        for file in ('SKILL.md', 'find.py', 'registry.json'):
+            shutil.copy2(ROOT / file, self.skill / file)
+        for folder in ('references', 'agents'):
+            shutil.copytree(ROOT / folder, self.skill / folder)
         self.file = self.skill / 'registry.json'
         self.entries = json.loads(self.file.read_text())
         self.catalog = json.loads((ROOT / 'catalog.json').read_text())
@@ -164,7 +167,8 @@ class DirectoryTest(unittest.TestCase):
             'images': ('image', 'charts', 'icons', 'diagrams', '3d'),
             'studio': ('music', 'voice', 'video', 'avatar', 'media'),
         }
-        self.assertEqual([r['name'] for r in self.catalog], ['joyally-skills'])
+        self.assertEqual([(r['name'], r['path']) for r in self.catalog], [('joyally-skills', '.')])
+        self.assertFalse((ROOT / 'skills').exists())
         self.assertEqual({r['name'] for r in self.entries if r['repository']},
                          {'joyally-skills'} | {'joyally-' + n for names in repos.values() for n in names})
         self.assertFalse(any('snapshot' in row for row in self.catalog))
@@ -173,7 +177,6 @@ class DirectoryTest(unittest.TestCase):
                 name = 'joyally-' + suffix
                 with self.subTest(skill=name):
                     self.assertNotIn(name, {row['name'] for row in self.catalog})
-                    self.assertFalse(list((ROOT / 'skills').glob('*/' + name + '/SKILL.md')))
                     self.assertIn(f'youngjunning/joyally-{repo} --skill {name}', self.lookup(name))
         self.assertEqual({row['name'] for row in self.query('--group', 'Video')},
                          {'joyally-video', 'joyally-avatar', 'joyally-media'})
@@ -292,4 +295,4 @@ class DirectoryTest(unittest.TestCase):
                        capture_output=True, check=True)
         for suffix in legacy:
             self.assertEqual((dest / ('joyally-' + suffix)).read_text(), 'keep')
-        self.assertEqual((dest / 'joyally-skills').resolve(), ROOT / DIRECTORY)
+        self.assertEqual((dest / 'joyally-skills').resolve(), ROOT)

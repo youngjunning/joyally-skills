@@ -1,6 +1,6 @@
 # Joyally Skills
 
-先说要交付什么、手头有什么。主入口 [joyally-skills](skills/productivity/joyally-skills/SKILL.md) 帮你找负责最终结果的技能，列出仍缺的能力、安装来源和验收条件。明确只做一件事时，可以直接使用下表的专业技能。
+先说要交付什么、手头有什么。主入口 [joyally-skills](SKILL.md) 帮你找负责最终结果的技能，列出仍缺的能力、安装来源和验收条件。明确只做一件事时，可以直接使用下表的专业技能。
 
 例如，做一页已有旁白的产品介绍。Design 负责页面和播放体验，旁白直接复用。需要新配乐时再找 Music，需要设计交互节奏时再找 Motion。最终在页面上检查播放、暂停、音量和反馈。涉及工程开发、测试与发布时，按项目协议使用 [JoyStack](https://github.com/youngjunning/joystack)。
 
@@ -10,7 +10,7 @@
 npx skills add youngjunning/joyally-skills --skill joyally-skills
 ```
 
-本仓只安装主入口。在已安装的技能目录或源码的 `skills/productivity/joyally-skills/` 中运行以下离线查询。也可以直接阅读[专业目录](skills/productivity/joyally-skills/registry.json)。
+本仓只安装主入口。在已安装的技能目录或仓库根目录中运行以下离线查询。也可以直接阅读[专业目录](registry.json)。
 
 ```sh
 python3 find.py 仪表盘
@@ -28,7 +28,7 @@ python3 find.py --task 口播视频 --need 角色表演 --need Blender动画 --j
 
 | 需要交付什么 | 技能 | 安装源 |
 | --- | --- | --- |
-| 找技能、核对安装源、按已有材料分工并明确验收人 | [joyally-skills](skills/productivity/joyally-skills/SKILL.md) | [skills](https://github.com/youngjunning/joyally-skills) |
+| 找技能、核对安装源、按已有材料分工并明确验收人 | [joyally-skills](SKILL.md) | [skills](https://github.com/youngjunning/joyally-skills) |
 | 设计网页、产品界面、整套主题、HTML 报告或演示稿 | [joyally-design](https://github.com/youngjunning/joyally-design) | [design](https://github.com/youngjunning/joyally-design) |
 | 生成、编辑图片，画漫画或 3D 风格海报 | [joyally-image](https://github.com/youngjunning/joyally-images/tree/main/skills/joyally-image) | [images](https://github.com/youngjunning/joyally-images) |
 | 制作模型、骨骼、材质、Blender 场景、相机动画和渲染序列 | [joyally-3d](https://github.com/youngjunning/joyally-images/tree/main/skills/joyally-3d) | [images](https://github.com/youngjunning/joyally-images) |
@@ -55,11 +55,13 @@ python3 find.py --task 口播视频 --need 角色表演 --need Blender动画 --j
 | 核对 npm 版本、标签、依赖锁定和实际安装 | [joyally-package](https://github.com/youngjunning/joyally-tools/tree/main/skills/joyally-package) | [tools](https://github.com/youngjunning/joyally-tools) |
 | 查询、变更并回验阿里云 DNS 解析 | [joyally-aliyun](https://github.com/youngjunning/joyally-tools/tree/main/skills/joyally-aliyun) | [tools](https://github.com/youngjunning/joyally-tools) |
 
-更多交接案例见[选择示例](skills/productivity/joyally-skills/references/selection.md)和[领域分工](docs/skill-boundaries.md)。
+更多交接案例见[选择示例](references/selection.md)和[领域分工](docs/skill-boundaries.md)。
 
 ## 从旧版迁移
 
-从 [v6.1.1](https://github.com/youngjunning/joyally-skills/tree/v6.1.1) 升级前，先核对安装位置并备份本地修改。主入口路径保持不变。
+主入口现位于仓库根目录。通过 `npx skills` 安装时命令不变。使用旧软链接时，先确认目标仓库根目录有 `SKILL.md` 和 `registry.json`，再把 `joyally-skills` 链接从原来的三级子目录切到根目录。
+
+从 [v6.1.1](https://github.com/youngjunning/joyally-skills/tree/v6.1.1) 升级前，先核对安装位置并备份本地修改。
 
 1. 写作、小说改从 `youngjunning/joyally-writing` 安装。答复、一页回答、清理及工程专项改从 `youngjunning/joyally-tools` 安装。原技能名保留。用旧软链接的用户，先验证新仓的 `skills/<技能名>/SKILL.md`，再将链接切到对应目录。
 2. 主题制作并入 [Design 的主题制作指南](https://github.com/youngjunning/joyally-design/blob/main/references/theme-creation.md)。更新 Design 并确认指南可用后，才移除旧的 `joyally-theme` 入口。

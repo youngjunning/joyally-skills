@@ -81,7 +81,7 @@ def validate_workflow_paths(root):
 
 
 def validate_registry(root, catalog):
-    registry = root / 'skills/productivity/joyally-skills/registry.json'
+    registry = root / 'registry.json'
     if not registry.is_file():
         return ['missing public registry'] if catalog else []
     entries = json.loads(registry.read_text())
@@ -127,57 +127,42 @@ def validate(root=ROOT):
     errors = []
     catalog = json.loads((root / 'catalog.json').read_text())
     errors.extend(validate_registry(root, catalog))
-    if (root / 'skills/productivity/joyally-skills/registry.json').exists() and [r['name'] for r in catalog] != ['joyally-skills']:
-        errors.append('only joyally-skills belongs in the local catalog')
-    names, paths = set(), set()
-    for item in catalog:
-        name, path = item['name'], item['path']
-        if name in names or path in paths:
-            errors.append(f'duplicate catalog entry: {name}')
-        names.add(name)
-        paths.add(path)
-        if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', name):
-            errors.append(f'invalid skill name: {name}')
-        if path != f"skills/{item['category']}/{name}":
-            errors.append(f'category/path mismatch: {path}')
-        entry = root / path / 'SKILL.md'
-        if not entry.is_file():
-            errors.append(f'missing entry: {entry}')
-            continue
+    if [(r['name'], r['path']) for r in catalog] != [('joyally-skills', '.')]:
+        errors.append('catalog must contain only joyally-skills at the repository root')
+    entry = root / 'SKILL.md'
+    if not entry.is_file():
+        errors.append('missing entry: SKILL.md')
+    else:
         text = entry.read_text()
         front = re.match(r'\A---\n(.*?)\n---\n', text, re.S)
-        if not front or not re.search(r'^name:\s*' + re.escape(name) + r'\s*$', front[1], re.M):
-            errors.append(f'frontmatter name mismatch: {path}')
+        if not front or not re.search(r'^name:\s*joyally-skills\s*$', front[1], re.M):
+            errors.append('frontmatter name mismatch: SKILL.md')
         if not front or not re.search(r'^description:\s*\S', front[1], re.M):
-            errors.append(f'missing description: {path}')
+            errors.append('missing description: SKILL.md')
         metadata = re.search(r'^metadata:\s*\n((?:[ \t]+[^\n]*\n?)*)', front[1], re.M) if front else None
         metadata_text = metadata.group(1) if metadata else ''
         if not re.search(r'^  author:\s*杨俊宁\s*$', metadata_text, re.M):
-            errors.append(f'missing or invalid author metadata: {path}')
+            errors.append('missing or invalid author metadata: SKILL.md')
         if not re.search(r'^  email:\s*luozhu2021@gmail\.com\s*$', metadata_text, re.M):
-            errors.append(f'missing or invalid author email: {path}')
+            errors.append('missing or invalid author email: SKILL.md')
         for target in re.findall(r'\]\(([^\s)]+)\)', text):
             if target.startswith(('#', '~', '/')) or '://' in target or '<' in target:
                 continue
             local = (entry.parent / unquote(target.split('#')[0])).resolve()
             if not local.exists():
-                errors.append(f'broken entry link: {path}: {target}')
-    found = {str(p.parent.relative_to(root)) for p in (root / 'skills').rglob('SKILL.md')}
-    if paths != found:
-        errors.append(f'catalog differs from skill tree: {sorted(paths ^ found)}')
+                errors.append(f'broken entry link: SKILL.md: {target}')
     readme = (root / 'README.md').read_text()
-    for path in paths:
-        if path + '/SKILL.md' not in readme:
-            errors.append(f'missing README catalog link: {path}')
-    readme_paths = set(re.findall(r'skills/[a-z0-9-]+/[a-z0-9-]+/SKILL\.md', readme))
-    stale_paths = readme_paths - {path + '/SKILL.md' for path in paths}
-    if stale_paths:
-        errors.append(f'stale README skill links: {sorted(stale_paths)}')
+    if '](SKILL.md)' not in readme:
+        errors.append('missing README link to SKILL.md')
+    if re.search(r'\]\((?:\./)?skills/', readme):
+        errors.append('stale README link to nested skills')
     errors.extend(validate_workflow_paths(root))
     for p in root.rglob('*'):
         rel = p.relative_to(root)
         if any(part in SKIP for part in rel.parts):
             continue
+        if p.name == 'SKILL.md' and p != entry:
+            errors.append(f'unexpected nested skill: {rel}')
         if p.is_symlink():
             errors.append(f'public source contains symlink: {rel}')
             continue
@@ -216,8 +201,4 @@ if __name__ == '__main__':
     if problems:
         print('\n'.join(problems), file=sys.stderr)
         sys.exit(1)
-    count = len(json.loads((ROOT / 'catalog.json').read_text()))
-    print(
-        f'Validated {count} public skills, catalog, entry links, CI paths, '
-        'Python/JSON, and disclosure patterns.'
-    )
+    print('Validated the root skill, registry, catalog, entry links, CI paths, Python/JSON, and disclosure patterns.')

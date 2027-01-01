@@ -2,6 +2,8 @@
 
 ## 2027-01-02
 
+11. 主入口从 `skills/productivity/joyally-skills/` 移到仓库根目录，技能名和安装命令保持不变。旧软链接需改指根目录。清除并忽略 `.codex-tmp/` 临时文件。
+
 10. **安装源变更**。本仓仅分发 `joyally-skills`。写作与小说迁入 [Writing](https://github.com/youngjunning/joyally-writing)，十项通用工具和工程专项迁入 [Tools](https://github.com/youngjunning/joyally-tools)。主题制作并入 [Design](https://github.com/youngjunning/joyally-design)，不再单独安装。新增 Studio 联合查询、常用任务词及跨仓来源核对。升级见 [迁移说明](README.md#从旧版迁移)。
 
 9. 音视频仓库更名为 [Joyally Studio](https://github.com/youngjunning/joyally-studio)。五个技能的名称与职责不变，新安装和更新使用 `youngjunning/joyally-studio`。
