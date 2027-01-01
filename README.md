@@ -1,15 +1,17 @@
-# 俊宁的 Agent Skills
+# Joyally Skills
 
-集中维护日常使用的工程、设计、写作与站点建设技能。每个技能保留独立的 `SKILL.md`、参考资料和辅助脚本，可按需安装，更新集中在一个仓库。
+Joyally Skills 帮助 Agent 按专业标准交付界面、图表、文章、视频、审计底稿等成果。各领域可以独立安装和演进。本仓库提供[技能发现与协作入口](skills/productivity/joyally-skills/SKILL.md)，也维护部分专业技能。[JoyStack](https://github.com/youngjunning/joystack) 负责工程实现、验证和交付流程。
+
+先看要验收什么。例如整页仪表盘找 Design，图中单位与读数找 Charts，解释服务调用关系找 Diagrams。即使最后都导出 PNG，专业验收的依据也不同。见[领域分工与仓库边界](docs/skill-boundaries.md)。
 
 俊宁，阿里高级工程师、AI 开发者，拥有 10 年研发经验，现专注 AI 应用、AI 浏览器、Agent、AI Infra 与软件工程。
 
 ## 安装
 
-选择需要的技能：
+只安装发现入口。它提供随包目录和分工指南，不会自动安装其他技能。
 
 ```bash
-npx skills add youngjunning/joyally-skills
+npx skills add youngjunning/joyally-skills --skill joyally-skills
 ```
 
 Joyally CPA 已迁到[独立仓库](https://github.com/youngjunning/joyally-cpa)。新安装使用下方的独立来源。旧安装不会自动切换，更新前请核对来源，避免同名副本。原仓库的 [v1.1.0](https://github.com/youngjunning/joyally-skills/tree/v1.1.0/skills/productivity/joyally-cpa) 保留迁移前的版本。
@@ -18,7 +20,7 @@ Joyally CPA 已迁到[独立仓库](https://github.com/youngjunning/joyally-cpa)
 npx skills add youngjunning/joyally-cpa -g
 ```
 
-安装单个技能：
+已知目标时可直接安装单项技能。不要从主仓批量选择兼容快照。
 
 ```bash
 npx skills add youngjunning/joyally-design -g
@@ -32,11 +34,12 @@ npx skills add youngjunning/joyally-images --skill joyally-image -g
 
 `skills` CLI 的 Agent 选择与目标位置以安装时显示的选项为准。安装第三方工具不代表本仓库提供其服务、账号或额度。
 
-维护者也可以使用同一个 checkout，通过软链接安装；以后 `git pull` 即可更新源文件：
+维护者可以在主仓检索所有登记项，或通过软链接安装本仓维护的技能。链接脚本跳过兼容快照，即使指定 `--replace` 也保留这些技能原有的安装。独立来源需另行安装或更新。
 
 ```bash
 git clone https://github.com/youngjunning/joyally-skills.git
-cd skills
+cd joyally-skills
+python3 skills/productivity/joyally-skills/find.py 仪表盘
 python3 scripts/link-skills.py --dest ~/.codex/skills --dry-run
 python3 scripts/link-skills.py --dest ~/.codex/skills
 ```
@@ -78,11 +81,11 @@ git clone --branch v0.1.0 https://github.com/youngjunning/joyally-skills.git
 | 用阿里云官方 CLI 查询、变更和回验域名 DNS 解析 | [joyally-aliyun](skills/engineering/joyally-aliyun/SKILL.md) |
 | 生成图像、漫画或真实 3D 资产 | [Joyally Image](https://github.com/youngjunning/joyally-images/tree/main/skills/joyally-image) |
 | 设计产品图标、导航图标或 App 图标 | [Joyally Icons](https://github.com/youngjunning/joyally-images/tree/main/skills/joyally-icons) |
-| 制作统计图、仪表盘或交互数据图表 | [Joyally Charts](https://github.com/youngjunning/joyally-images/tree/main/skills/joyally-charts) |
+| 制作统计图、仪表盘中的数据图表或交互数据图表 | [Joyally Charts](https://github.com/youngjunning/joyally-images/tree/main/skills/joyally-charts) |
 | 选技术文章配图，制作 draw.io、架构图、流程图、思维导图或交互结构图 | [Joyally Diagrams](https://github.com/youngjunning/joyally-images/tree/main/skills/joyally-diagrams) |
 | 自动留存关键操作截图、找回写作素材或制作脱敏演示 | [JoyStack Spotlight](https://github.com/youngjunning/joystack/tree/main/skills/joy-spotlight) |
-| 统一设计、制作 HTML 报告或 HTML PPT | [Joyally Design 独立仓库](https://github.com/youngjunning/joyally-design) |
-| 设计、实现或评审 Web、产品界面与实时交互动效 | [Joyally Motion](skills/design/joyally-motion/SKILL.md) |
+| 设计完整仪表盘页面、统一产品设计、制作 HTML 报告或 HTML PPT | [Joyally Design 独立仓库](https://github.com/youngjunning/joyally-design) |
+| 回看产品界面与实时交互动效的历史方法 | [Joyally Motion 兼容快照](skills/design/joyally-motion/SKILL.md)，未登记现行公开安装源 |
 | 制作或整改视频，统筹脚本、美术、动画与音频，以短样和成片视听验收驱动交付 | [Joyally Video](skills/design/joyally-video/SKILL.md) |
 | 制作 Live2D 或 3D 口播主播，让角色随配音说话并输出可合成人物层 | [Joyally Avatar](skills/design/joyally-avatar/SKILL.md) |
 | 录音、配音、人声修复、TTS、声音克隆、音色转换或转写对齐 | [Joyally Voice](skills/design/joyally-voice/SKILL.md) |
@@ -126,7 +129,7 @@ Joyally Design 只在[独立仓库](https://github.com/youngjunning/joyally-desi
 | [Joyally Charts 兼容快照](skills/design/joyally-charts/SKILL.md) | 数据图表的选型、实现与逐图验收 |
 | [Joyally Diagrams 兼容快照](skills/design/joyally-diagrams/SKILL.md) | 技术配图选型、可编辑 draw.io、静态架构图、交互结构图与思维导图 |
 | [Joyally Design](https://github.com/youngjunning/joyally-design) | 独立维护的统一设计、HTML 报告与 HTML PPT 能力 |
-| [Joyally Motion](skills/design/joyally-motion/SKILL.md) | Web 与产品界面动效、交互角色、实时 2D/3D 与物理效果的意图、选型、实现和验收 |
+| [Joyally Motion 兼容快照](skills/design/joyally-motion/SKILL.md) | 历史动效与交互角色指南，仅供兼容 |
 | [Joyally Video](skills/design/joyally-video/SKILL.md) | 视频总流程：专项交接、组合短样确认、成片实际音轨与观看验收、可追溯交付 |
 | [Joyally Avatar](skills/design/joyally-avatar/SKILL.md) | Live2D 分层绑定与模型包检查、3D 角色接入、配音驱动的口型表情与手势，交付人物层及带声短样 |
 | [Joyally Voice](skills/design/joyally-voice/SKILL.md) | 人声录制、修复、合成、配音、克隆、音色转换、转写对齐与授权验收 |
@@ -156,7 +159,7 @@ Joyally Design 只在[独立仓库](https://github.com/youngjunning/joyally-desi
 | [distill-me](https://github.com/youngjunning/distill-me) | 用零部署本地工作台整理材料与草稿，栏目可自由取舍 |
 | [distill-zisheng](https://github.com/youngjunning/distill-zisheng) | 独立维护硅基紫升与硅基俊宁的资料、项目方案、工作脉络与定向内容同步 |
 
-Joyally Design、Joyally Charts、Joyally Diagrams、Joyally Motion、Joyally Voice、Joyally Music、Joyally 主题制作、Joyally image、Joyally Writing、Joyally Fiction、Joyally Media、Joyally Page 和 Joyally Clean 的安装与调用标识分别为 `joyally-design`、`joyally-charts`、`joyally-diagrams`、`joyally-motion`、`joyally-voice`、`joyally-music`、`joyally-theme`、`joyally-image`、`joyally-writing`、`joyally-fiction`、`joyally-media`、`joyally-page` 和 `joyally-clean`。机器可读目录见 [catalog.json](catalog.json)。
+[专业目录](skills/productivity/joyally-skills/registry.json)列出跨仓技能名、成果、公开来源和可选协作者。[本仓清单](catalog.json)只描述本地目录，`snapshot: true` 表示兼容副本。实际版本以各来源安装时的提交或发行标签为准。
 
 整片制作与质量整改用 `joyally-video`。GPT-6.3 Astra 按现有工程组织分镜、调用工具、检查导出并返修。单一引擎能完成时沿用原工作流，指定双框架时由 Remotion 制作镜头、HyperFrames 总合成。单独配音、作曲或提取内容仍交原专项。
 

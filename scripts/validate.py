@@ -80,9 +80,39 @@ def validate_workflow_paths(root):
     return errors
 
 
+def validate_registry(root, catalog):
+    registry = root / 'skills/productivity/joyally-skills/registry.json'
+    if not registry.is_file():
+        return ['missing public registry'] if catalog else []
+    entries = json.loads(registry.read_text())
+    errors = []
+    registered = {item['name']: item for item in entries}
+    if len(registered) != len(entries):
+        errors.append('duplicate registry name')
+    local = {item['name']: item for item in catalog}
+    for missing in sorted(local.keys() - registered.keys()):
+        errors.append(f'unregistered local skill: {missing}')
+    for name, item in registered.items():
+        repo = item['repository']
+        if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', name) or not item['outcome'].strip():
+            errors.append(f'invalid registry entry: {name}')
+        if repo is not None and not re.fullmatch(r'youngjunning/[a-z0-9-]+', repo):
+            errors.append(f'invalid repository: {name}')
+        if (repo == 'youngjunning/joyally-skills') != (
+                name in local and not local[name].get('snapshot')):
+            errors.append(f'local source mismatch: {name}')
+        if repo is None and not local.get(name, {}).get('snapshot'):
+            errors.append(f'missing public source: {name}')
+        helpers = item['helpers']
+        if name in helpers or len(set(helpers)) != len(helpers) or set(helpers) - registered.keys():
+            errors.append(f'invalid helpers: {name}')
+    return errors
+
+
 def validate(root=ROOT):
     errors = []
     catalog = json.loads((root / 'catalog.json').read_text())
+    errors.extend(validate_registry(root, catalog))
     names, paths = set(), set()
     for item in catalog:
         name, path = item['name'], item['path']

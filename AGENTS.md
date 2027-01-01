@@ -1,6 +1,8 @@
 # 维护约定
 
-Joyally Skills 是 JoyStack 的候选库。维护或实际复用候选时，按 JoyStack 的 `joy-govern` 主动评估去向。Spotlight 只在 JoyStack 的 `joy-spotlight` 维护和分发。
+Joyally Skills 按专业成果组织技能。领域判断和验收归专业技能，跨项目通用的工程方法由 JoyStack 的 `joy-govern` 评估复用。Spotlight 只在 JoyStack 的 `joy-spotlight` 维护和分发。
+
+维护[专业目录](skills/productivity/joyally-skills/registry.json)时，每个技能只登记一个现行公开来源。仅有历史公开快照时来源填 null，禁止披露非公开地址。主仓保留的历史副本在 catalog.json 标为 snapshot，包含四个图像技能和 joyally-motion。调整职责时按[协作入口](skills/productivity/joyally-skills/SKILL.md)检查调用方与验收方，兼容副本不接收功能更新。
 
 1. `skills/<category>/<name>/` 是本仓库仍维护的公开技能的唯一维护源。保持技能名和相对引用稳定。`joyally-cpa` 只在独立仓库 `youngjunning/joyally-cpa` 维护和分发。`joyally-design` 只在独立仓库 `youngjunning/joyally-design` 维护。本仓库中的 `joyally-image`、`joyally-diagrams`、`joyally-charts`、`joyally-icons` 是兼容快照，新改动和跨技能协作规则统一维护在 [Joyally Images](https://github.com/youngjunning/joyally-images)。
 2. 只维护任务范围。迁移或更新不得覆盖未提交内容，不提交缓存、凭证、个人配置和安装证据。

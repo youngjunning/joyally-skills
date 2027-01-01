@@ -1,5 +1,11 @@
 [
   {
+    "name": "joyally-skills",
+    "category": "productivity",
+    "path": "skills/productivity/joyally-skills",
+    "summary": "按成果发现专业技能、核对现行来源与跨领域协作边界"
+  },
+  {
     "name": "joyally-avatar",
     "category": "design",
     "path": "skills/design/joyally-avatar",
@@ -19,24 +25,28 @@
   },
   {
     "name": "joyally-image",
+    "snapshot": true,
     "category": "design",
     "path": "skills/design/joyally-image",
     "summary": "图像与漫画制作及真实 3D 资产。兼容快照，现行版本在 Joyally Images 维护"
   },
   {
     "name": "joyally-icons",
+    "snapshot": true,
     "category": "design",
     "path": "skills/design/joyally-icons",
     "summary": "产品、导航、品牌和平台图标。兼容快照，现行版本在 Joyally Images 维护"
   },
   {
     "name": "joyally-charts",
+    "snapshot": true,
     "category": "design",
     "path": "skills/design/joyally-charts",
     "summary": "数据图表选型和验收。兼容快照，现行版本在 Joyally Images 维护"
   },
   {
     "name": "joyally-diagrams",
+    "snapshot": true,
     "category": "design",
     "path": "skills/design/joyally-diagrams",
     "summary": "技术配图和可编辑结构图。兼容快照，现行版本在 Joyally Images 维护"
@@ -109,8 +119,9 @@
   },
   {
     "name": "joyally-motion",
+    "snapshot": true,
     "category": "design",
-    "summary": "Web 与产品界面动效、交互角色、实时 2D/3D 与物理效果的意图、选型、实现和验收",
+    "summary": "动效与交互角色的历史公开快照，仅供兼容，不代表现行版本",
     "path": "skills/design/joyally-motion"
   },
   {

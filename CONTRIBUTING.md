@@ -9,4 +9,4 @@
 3. 运行 `python3 scripts/validate.py` 与受影响脚本的测试。需要联网、图像生成或目标设备的验收应单独说明实际结果。
 4. 描述具体触发场景、改前行为、改后行为和验证依据，不把安装或静态检查写成实际任务效果。
 
-版本以 Git commit 为准。当前没有包发布流程；合并到 `main` 后，源仓库安装可获取更新，本地链接使用 `git pull` 更新。
+新增或迁移时更新[专业目录](skills/productivity/joyally-skills/registry.json)中的技能名、公开仓库、交付物与可选协作者，核对源仓库的实际安装名称。主仓目录另登记在 [catalog.json](catalog.json)，历史副本标记 `snapshot: true`，不参与默认链接安装。校验通过后由各仓按自己的流程发布，主仓遵循 [README](README.md#版本与发布)。
