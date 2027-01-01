@@ -2,6 +2,8 @@
 
 ## 2027-01-02
 
+15. 动态插画支持按创作技术、动画驱动和渲染方式查询。Illust 提供多维对照表与同源示例。
+
 14. 场景叙事型 Hero（Scenic Narrative Hero）由 `joyally-illust` 维护与主导，静态和动态均适用。完整落地页仍交给 `joyally-design`。
 
 13. 动态插画更名为 `joyally-illust`。旧名可在目录中查询新安装命令，见[迁移说明](README.md#从旧版迁移)。

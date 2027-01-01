@@ -89,6 +89,11 @@ class DirectoryTest(unittest.TestCase):
             lead = self.query('--task', term)[0]
             self.assertEqual([r['name'] for r in lead['candidates']], ['joyally-illust'])
 
+    def test_illustration_technique_and_delivery(self):
+        for term in ('动态插画创作技术', '动态插画动画驱动', '动态插画技术选型', '动态插画渲染方式'):
+            lead = self.query('--task', term)[0]
+            self.assertEqual([row['name'] for row in lead['candidates']], ['joyally-illust'])
+
     def test_scenic_hero_is_owned_by_illust(self):
         for hero in ('Scenic Narrative Hero', '场景叙事型 Hero', '场景叙事型首屏',
                      '静态场景叙事型 Hero', '动态场景叙事型 Hero'):
