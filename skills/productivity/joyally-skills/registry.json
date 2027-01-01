@@ -240,16 +240,6 @@
     "helpers": []
   },
   {
-    "name": "tauri-skills",
-    "repository": "youngjunning/joyally-skills",
-    "group": "Technology",
-    "provides": ["Tauri"],
-    "inputs": "运行环境、调用链和权限范围",
-    "outcome": "Tauri 2 应用与 Node.js sidecar",
-    "acceptance": "验证打包、进程退出与权限",
-    "helpers": []
-  },
-  {
     "name": "joyally-package",
     "repository": "youngjunning/joyally-skills",
     "group": "Technology",
@@ -277,16 +267,6 @@
     "inputs": "设备、清理范围和保留清单",
     "outcome": "本机磁盘、缓存和上下文审计与清理",
     "acceptance": "回读空间和保留项，不越权删除",
-    "helpers": []
-  },
-  {
-    "name": "adsense-site-builder",
-    "repository": "youngjunning/joyally-skills",
-    "group": "Technology",
-    "provides": ["AdSense"],
-    "inputs": "受众、站点内容和部署环境",
-    "outcome": "AdSense 站点规划、建设和就绪审查",
-    "acceptance": "检查页面可访问性和发布就绪状态",
     "helpers": []
   }
 ]

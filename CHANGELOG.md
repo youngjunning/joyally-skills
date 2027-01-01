@@ -2,6 +2,8 @@
 
 ## 2027-01-02
 
+7. 暂时退役 `tauri-skills` 与 `adsense-site-builder`，从技能发现与安装清单移除。需要恢复时可查阅 [v5.0.0 的 Tauri](https://github.com/youngjunning/joyally-skills/tree/v5.0.0/skills/engineering/tauri-skills) 和 [AdSense](https://github.com/youngjunning/joyally-skills/tree/v5.0.0/skills/publishing/adsense-site-builder) 原目录及许可。
+
 6. [Motion](https://github.com/youngjunning/joyally-motion) 开放安装。Music、Voice、Video、Avatar 和 Media 迁至 [Joyally Audiovisual](https://github.com/youngjunning/joyally-audiovisual)，保留原技能名与 Audio、Video 查询分组。移除 Image、Icons、Charts、Diagrams 四个兼容副本，统一从 [Joyally Images](https://github.com/youngjunning/joyally-images) 安装。升级前请备份本地改动，将原主仓目录的软链接切换到对应仓库的 `skills/<技能名>`。
 
 5. 明确 `joyally-skills` 主入口在选型、复用、分工和验收中的职责。查询新增 `--have` 标记已有材料，输入「仪表盘」时按整页与图表区分主导。无参数文本改为分组概览，完整详情用 `--all`，无参数 JSON 保留完整目录。

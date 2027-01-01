@@ -7,7 +7,6 @@
 | 技能 | 说明 |
 | --- | --- |
 | joyally-browser-extension | [第三方声明](skills/engineering/joyally-browser-extension/NOTICE.md)记录 Google Chrome 官方 `chrome-extensions` 子 Skill 的固定版本、Apache-2.0 许可证和更新方法 |
-| tauri-skills | [NOTICE](skills/engineering/tauri-skills/NOTICE) 记录社区参考与 MIT 来源；未许可的参考文本未复制 |
 | joyally-fiction | `references/*attribution.md` 保留小说写作与 deslop 参考的归属及使用说明；`story-human-drafting.md` 标注熊叔的茅草屋视频启发并独立改写工作流，未复制其完整提示词 |
 | joyally-writing | [attribution.md](skills/writing/joyally-writing/references/attribution.md) 保留写作规则来源 |
 | joyally-page | [QingYunA/answer-me-with-html](https://github.com/QingYunA/answer-me-with-html)（MIT）启发了简短内容稿与一页 HTML 回答的分工；本技能独立编写，复用 Joyally Design，不包含上游 CLI、模板或基准测试结论 |

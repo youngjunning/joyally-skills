@@ -48,22 +48,10 @@
     "summary": "中英文论文、文章、书稿、绘本与报告写作，核对事实、引文、论证和叙事"
   },
   {
-    "name": "tauri-skills",
-    "category": "engineering",
-    "path": "skills/engineering/tauri-skills",
-    "summary": "Tauri 2 安全边界与 Node.js sidecar"
-  },
-  {
     "name": "joyally-fiction",
     "category": "writing",
     "path": "skills/writing/joyally-fiction",
     "summary": "小说创作与阅读站点建设"
-  },
-  {
-    "name": "adsense-site-builder",
-    "category": "publishing",
-    "path": "skills/publishing/adsense-site-builder",
-    "summary": "AdSense 站点规划、建设与就绪审查"
   },
   {
     "name": "joyally-web-perf",

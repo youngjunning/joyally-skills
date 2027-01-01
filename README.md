@@ -132,7 +132,7 @@ git clone --branch v0.1.0 https://github.com/youngjunning/joyally-skills.git
 | 录音、配音、人声修复、TTS、声音克隆、音色转换或转写对齐 | [Joyally Voice](https://github.com/youngjunning/joyally-audiovisual/tree/main/skills/joyally-voice) |
 | 作曲、写歌、音乐生成、歌声合成、分轨、混音或母带 | [Joyally Music](https://github.com/youngjunning/joyally-audiovisual/tree/main/skills/joyally-music) |
 | 为产品制作或重做整套主题，避免只换配色 | [Joyally 主题制作](skills/design/joyally-theme/SKILL.md) |
-| 写论文、文章、绘本或建设内容站点 | [Joyally Writing](skills/writing/joyally-writing/SKILL.md)、[Joyally Fiction](skills/writing/joyally-fiction/SKILL.md)、[adsense-site-builder](skills/publishing/adsense-site-builder/SKILL.md) |
+| 写论文、文章、小说或绘本 | [Joyally Writing](skills/writing/joyally-writing/SKILL.md)、[Joyally Fiction](skills/writing/joyally-fiction/SKILL.md) |
 | 编制货币资金审计底稿、[解析银行 PDF、批量对账、筛查异常流水、检查资金池及复算利息](https://github.com/youngjunning/joyally-cpa/blob/main/references/cash-analysis.md)、审计抽样与财务分析 | [Joyally CPA](https://github.com/youngjunning/joyally-cpa) |
 | 从 B 站、微信等视频链接或音视频文件提取字幕、时间点与结构化内容 | [Joyally Media](https://github.com/youngjunning/joyally-audiovisual/tree/main/skills/joyally-media) |
 | 把复杂解释、比较或决策做成可回看的一页 HTML 回答 | [Joyally Page](skills/productivity/joyally-page/SKILL.md) |
@@ -156,7 +156,6 @@ Joyally Design 只在[独立仓库](https://github.com/youngjunning/joyally-desi
 | [joyally-answer](skills/engineering/joyally-answer/SKILL.md) | 先判断用户问题与结果，再用证据、真实状态和责任闭环作答，按需保留蒸馏、技能与 Git 回执 |
 | [joyally-clean](skills/engineering/joyally-clean/SKILL.md) | Codex 常驻上下文与本地资产、Mac 磁盘缓存、应用残留及废弃目录的分支化盘点、授权清理和回验 |
 | [joyally-package](skills/engineering/joyally-package/SKILL.md) | npm 版本盘点、发布前后核验、dist-tag 检查与消费者锁版 |
-| [tauri-skills](skills/engineering/tauri-skills/SKILL.md) | Tauri 2 安全边界与 Node.js sidecar |
 | [joyally-macos](skills/engineering/joyally-macos/SKILL.md) | 原生 macOS、SwiftUI 与 Instruments 工作流（含许可改编） |
 | [joyally-ubuntu](skills/engineering/joyally-ubuntu/SKILL.md) | Ubuntu 桌面与本机配置基线、搜狗输入法、故障排查与操作教学 |
 
@@ -173,12 +172,6 @@ Joyally Design 只在[独立仓库](https://github.com/youngjunning/joyally-desi
 | --- | --- |
 | [Joyally Writing](skills/writing/joyally-writing/SKILL.md) | 中英文论文、文章、书稿、绘本与报告写作，核对事实、引文、论证和叙事 |
 | [Joyally Fiction](skills/writing/joyally-fiction/SKILL.md) | 小说创作与阅读站点建设 |
-
-### Publishing
-
-| 技能 | 用途 |
-| --- | --- |
-| [adsense-site-builder](skills/publishing/adsense-site-builder/SKILL.md) | AdSense 站点规划、建设与就绪审查 |
 
 ### Productivity
 
