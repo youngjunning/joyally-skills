@@ -1,8 +1,8 @@
 # Blog writing
 
-Use Blog mode for a persistent, reader-facing single piece: a blog post, technical article, ATA, tutorial, opinion essay, project introduction, product article, or public long-form post. Use [book-writing.md](book-writing.md) instead when the work has a book contract, chapter system, or cross-chapter continuity.
+For scholarly articles or academic abstracts use [research writing](research-writing.md). Use Blog mode for a persistent, reader-facing single piece: a blog post, technical article, ATA, tutorial, opinion essay, project introduction, product article, or public long-form post. Use [book-writing.md](book-writing.md) instead when the work has a book contract, chapter system, or cross-chapter continuity.
 
-Proposals, reports, product copy, speeches, and short transactional text can use the shared workflow in `SKILL.md` without being forced into Blog mode. They are utility deliverables, not a third publishing branch.
+For a local edit, apply only the relevant article guidance. Keep release checks for full publication work. Choose the destination format in [the writing entrypoint](../SKILL.md) when adapting a source into a different deliverable.
 
 ## Blog contract
 
@@ -22,7 +22,7 @@ Keep writing and image-generation tools out of the article's prose. Do not appen
 
 For Blog-mode articles, use a default ceiling of 40 minutes of estimated reading time unless the user specifies another limit. Apply the target publication's actual counting and rounding algorithm when available; otherwise state the estimation assumptions. Report the resulting length ceiling as a consequence of that algorithm: a reading-time limit is also an indirect character or word-count limit. Do not add a second, unrelated fixed word-count cap. When the user explicitly wants no length limit, do not enforce the 40-minute default.
 
-Before drafting or approving a Blog-mode artifact, run the mandatory [publication-value gate](publication-value.md). A polished article is not useful merely because its statements are correct: it must contribute a defensible judgment, evidence-bearing process, reusable mechanism, verified result, or clearly bounded lesson that the intended reader can take away.
+For a full article draft or publication review, run the mandatory [publication-value gate](publication-value.md). A polished article is not useful merely because its statements are correct: it must contribute a defensible judgment, evidence-bearing process, reusable mechanism, verified result, or clearly bounded lesson that the intended reader can take away.
 
 ### ATA Markdown title convention
 
@@ -54,10 +54,10 @@ For a tool or product comparison, define what “good” means before listing ca
 
 When one article mixes live product observation, a reproduced task, an illustrative scenario, and proposed design, classify each material claim before drafting. Keep these evidence roles distinct in prose, captions, diagrams, and conclusions:
 
-- **Observed:** directly visible in the cited page, screenshot, log, code, or response. State the account, version, date, task, or environment when it affects scope.
-- **Reproduced:** observed during a deliberately executed example. Say what was exercised and which result was not inspected or could not be verified.
-- **Illustrative:** a fictional task, comic scene, mockup, sample datum, or simplified sequence used to explain an idea. It may clarify a mechanism but cannot prove product behavior.
-- **Inferred or proposed:** an explanation, architecture, or recommendation derived from the evidence. Name the inference or proposal instead of attributing it to the observed product.
+- **Observed** directly visible in the cited page, screenshot, log, code, or response. State the account, version, date, task, or environment when it affects scope.
+- **Reproduced** observed during a deliberately executed example. Say what was exercised and which result was not inspected or could not be verified.
+- **Illustrative** a fictional task, comic scene, mockup, sample datum, or simplified sequence used to explain an idea. It may clarify a mechanism but cannot prove product behavior.
+- **Inferred or proposed** an explanation, architecture, or recommendation derived from the evidence. Name the inference or proposal instead of attributing it to the observed product.
 
 For multi-stage systems, write the result as an evidence chain rather than a single success label. Identify the relevant stages—such as tool return, runtime state, source-system feedback, screenshot review, downstream writeback, notification, or production acceptance—and claim only the furthest stage independently verified. A screenshot can support a visible-state claim without proving the underlying transaction; an internal success code can support control flow without proving the external outcome. When later evidence contradicts the initial framing, revise the claim and preserve the narrower boundary rather than adding prose that tries to reconcile incompatible versions.
 

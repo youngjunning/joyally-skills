@@ -91,7 +91,7 @@ git clone --branch v0.1.0 https://github.com/youngjunning/joyally-skills.git
 | 录音、配音、人声修复、TTS、声音克隆、音色转换或转写对齐 | [Joyally Voice](skills/design/joyally-voice/SKILL.md) |
 | 作曲、写歌、音乐生成、歌声合成、分轨、混音或母带 | [Joyally Music](skills/design/joyally-music/SKILL.md) |
 | 为产品制作或重做整套主题，避免只换配色 | [Joyally 主题制作](skills/design/joyally-theme/SKILL.md) |
-| 写文章、绘本或建设内容站点 | [Joyally Writing](skills/writing/joyally-writing/SKILL.md)、[Joyally Fiction](skills/writing/joyally-fiction/SKILL.md)、[adsense-site-builder](skills/publishing/adsense-site-builder/SKILL.md) |
+| 写论文、文章、绘本或建设内容站点 | [Joyally Writing](skills/writing/joyally-writing/SKILL.md)、[Joyally Fiction](skills/writing/joyally-fiction/SKILL.md)、[adsense-site-builder](skills/publishing/adsense-site-builder/SKILL.md) |
 | 编制货币资金审计底稿、[解析银行 PDF、批量对账、筛查异常流水、检查资金池及复算利息](https://github.com/youngjunning/joyally-cpa/blob/main/references/cash-analysis.md)、审计抽样与财务分析 | [Joyally CPA](https://github.com/youngjunning/joyally-cpa) |
 | 从 B 站、微信等视频链接或音视频文件提取字幕、时间点与结构化内容 | [Joyally Media](skills/productivity/joyally-media/SKILL.md) |
 | 把复杂解释、比较或决策做成可回看的一页 HTML 回答 | [Joyally Page](skills/productivity/joyally-page/SKILL.md) |
@@ -140,7 +140,7 @@ Joyally Design 只在[独立仓库](https://github.com/youngjunning/joyally-desi
 
 | 技能 | 用途 |
 | --- | --- |
-| [Joyally Writing](skills/writing/joyally-writing/SKILL.md) | 中英文章、书稿与绘本写作，主导读者、事实、论证、叙事与准确文案 |
+| [Joyally Writing](skills/writing/joyally-writing/SKILL.md) | 中英文论文、文章、书稿、绘本与报告写作，核对事实、引文、论证和叙事 |
 | [Joyally Fiction](skills/writing/joyally-fiction/SKILL.md) | 小说创作与阅读站点建设 |
 
 ### Publishing

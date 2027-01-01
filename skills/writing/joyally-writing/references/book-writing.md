@@ -1,6 +1,6 @@
 # Book writing
 
-Use this reference for fiction and nonfiction books, novels, memoirs, handbooks, ebooks, multi-chapter tutorials, and substantial manuscript revision. It extends the shared writing and voice rules in `SKILL.md`; it does not create a separate house style.
+Use this reference for fiction and nonfiction books, novels, memoirs, handbooks, ebooks, multi-chapter tutorials, and substantial book revision. For a research manuscript or thesis chapter use [research writing](research-writing.md). It extends the shared writing and voice rules in `SKILL.md`; it does not create a separate house style.
 
 Before using third-party material or calling a manuscript publish-ready, also read [copyright-gate.md](copyright-gate.md). For publisher-facing work, a print or ebook edition, public or commercial release, or any publish-ready claim, also read [publishing-requirements.md](publishing-requirements.md).
 
@@ -58,12 +58,12 @@ The manuscript is authoritative for what the reader has actually seen. If a summ
 
 Do not load a whole book by default. Expand context only when the task requires it:
 
-1. **Task:** the exact chapter, scene, revision, or review request.
-2. **Hard constraints:** book contract, local project rules, copyright ledger, voice profile.
-3. **Near field:** current chapter, adjacent chapters, directly linked research or canon.
-4. **Active state:** terminology, timeline, character or claim state, open loops, reader promises.
-5. **Far structure:** relevant outline slice, arc, part, or dependency map.
-6. **Cold text:** distant chapters and unused research, excluded until a concrete dependency appears.
+1. **Task** the exact chapter, scene, revision, or review request.
+2. **Hard constraints** book contract, local project rules, copyright ledger, voice profile.
+3. **Near field** current chapter, adjacent chapters, directly linked research or canon.
+4. **Active state** terminology, timeline, character or claim state, open loops, reader promises.
+5. **Far structure** relevant outline slice, arc, part, or dependency map.
+6. **Cold text** distant chapters and unused research, excluded until a concrete dependency appears.
 
 Read full prose, not summaries, when judging rhythm, dialogue, ambiguity, emotional progression, exact claims, quotation use, or style fidelity.
 

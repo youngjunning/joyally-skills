@@ -8,11 +8,11 @@ Read the complete source before proposing figures. Preserve the article's headin
 
 Choose the figure's primary job:
 
-- **Explain:** make a mechanism, sequence, relationship, boundary, state change, or abstract concept recoverable at a glance.
-- **Compare:** expose meaningful similarities, differences, tradeoffs, before/after states, or alternatives on a common basis.
-- **Resonate:** use a restrained scene, analogy, or humorous moment to make a genuine reader frustration recognizable without inventing facts or turning the article into decoration.
-- **Introduce:** open a major section with a scene or visual metaphor that orients the reader to the next question. Do not repeat the cover or merely restate the heading.
-- **Prove:** show verified data, a real product state, or an observed failure with a chart, table, screenshot, or recording rather than generated evidence.
+- **Explain** make a mechanism, sequence, relationship, boundary, state change, or abstract concept recoverable at a glance.
+- **Compare** expose meaningful similarities, differences, tradeoffs, before/after states, or alternatives on a common basis.
+- **Resonate** use a restrained scene, analogy, or humorous moment to make a genuine reader frustration recognizable without inventing facts or turning the article into decoration.
+- **Introduce** open a major section with a scene or visual metaphor that orients the reader to the next question. Do not repeat the cover or merely restate the heading.
+- **Prove** show verified data, a real product state, or an observed failure with a chart, table, screenshot, or recording rather than generated evidence.
 
 Do not assign a figure quota or illustrate every heading. Merge candidates that answer the same question. Prefer prose or a table when the relationship is already simple; prefer a figure when readers must recover several entities, three or more ordered steps, branches, dependencies, ownership, state, or spatial structure.
 
@@ -48,7 +48,7 @@ The manifest is a production contract, not a prompt dump. Do not copy the whole 
 
 For a multi-figure article, define one compact system before production: palette, material or rendering style, typography rules, line and icon treatment, background density, caption convention, and any recurring metaphor or character. Reuse it across the set while allowing composition to follow each figure's job. Consistency does not mean making every figure the same layout.
 
-For a new or changed system that spans several assets or channels, ask `joyally-design` to approve it, then give the approved system and each manifest row to `joyally-image`. For a self-contained figure set, use explicit user constraints, the destination's existing design language, or the image skill's documented default; disclose whether a separate design review occurred.
+For a new or changed system that spans several assets or channels, ask `joyally-design` to approve it, then send each row to the appropriate specialist in [visual routing](visual-routing.md). For a self-contained figure set, use explicit user constraints or the destination's visual language and disclose whether a separate design review occurred.
 
 ## Insert and continue
 

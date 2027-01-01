@@ -1,14 +1,14 @@
 # Joyally Writing
 
-A general-purpose Codex writing skill for Chinese and English prose. The entrypoint chooses one of four deliverable shapes: **Article**, **Book**, **Spoken script**, or **Report**; other bounded prose work uses the shared workflow. Each shape loads only its relevant reference and acceptance gates.
+Write or review Chinese and English research papers, articles, books, scripts, reports and shorter copy. First choose the operation, then follow the destination format. Audit-only requests leave the source intact.
 
-It can work independently or cooperate with Joyally Design and Joyally Image. A combined task keeps one overall lead: this skill owns the reader, facts, argument, narrative, and approved copy; Joyally Design owns visual direction and layout; Joyally Image owns image production and technical image QA.
+Writing owns the argument, evidence and exact wording. When visuals are needed, follow [visual routing](references/visual-routing.md) for layout, diagrams, data plots and artwork.
 
 It activates when the user asks for a writing deliverable, continuation, rewrite, polish, or editorial review. Natural requests such as “写一篇文章” are sufficient. Routine coding, explanations, progress replies, incidental documentation updates, automatic maintenance, and questions about the skill do not activate its writing workflow.
 
 **Blog mode** covers blog posts, technical articles, ATA, tutorials, product or project introductions, and opinion essays. It owns single-article structure, current-product evidence, and publication checks.
 
-Its **Comic article** shape owns prose, fact checks, approved dialogue and labels, sources, and page integration. `joyally-design` owns visual direction, storyboard presentation, panel system, composition, lettering layout, and design acceptance. `joyally-image` owns cast identity continuity, pixel art, generation and bounded edits, export, and technical image QA. Its [小界 and 小南 roster](../../design/joyally-image/references/comic-characters.md) includes portable portrait and full-body references. See [Comic articles](references/comic-articles.md).
+Its **Comic article** shape owns prose, fact checks, approved dialogue and labels, sources, and page integration. `joyally-design` owns visual direction, storyboard presentation, panel system, composition, lettering layout, and design acceptance. `joyally-image` owns cast identity continuity, pixel art, generation and bounded edits, export, and technical image QA. For recurring characters consult the installed image skill’s character roster when available. See [Comic articles](references/comic-articles.md).
 
 **Book mode** covers books, ebooks, handbooks, manuscripts, chapter planning, and cross-chapter revision. It keeps a durable book contract, chapter map, evidence or story state, and cross-chapter review cadence. Its AI technical-book profile adds minimally qualified reader design, executable examples, reproducible experiments, version snapshots, and operational boundaries.
 
@@ -18,19 +18,36 @@ Proposals, product copy, titles, and short copy use the shared workflow. Spoken 
 
 The first bundled profile is **紫升风格**, distilled from the author's public writing on `blog.zisheng.pro`. The profile system is extensible: each future voice lives in its own reference and is selected explicitly rather than becoming a global default.
 
-Public or commercial manuscripts must pass separate similarity and copyright gates backed by a source-rights ledger, local exact and near-overlap scans, targeted web or publisher-approved external checks, and named human review.
+Public or commercial book manuscripts must pass separate similarity and copyright gates backed by a source-rights ledger, local exact and near-overlap scans, targeted web or publisher-approved external checks, and named human review.
 
-When a book's technical方案 refers to open-source projects, the gate distinguishes ordinary citation, independent architectural explanation, dependency use, and actual expressive reuse. Only copied, adapted, screenshotted, vendored, or distributed material escalates to exact-commit, path-scoped License obligations; a project mention does not turn the book into a derivative work.
+When a book's technical discussion refers to open-source projects, the gate distinguishes ordinary citation, independent architectural explanation, dependency use, and actual expressive reuse. Only copied, adapted, screenshotted, vendored, or distributed material escalates to exact-commit, path-scoped License obligations; a project mention does not turn the book into a derivative work.
 
 ## Install
 
-Clone this repository into your Codex skills directory:
+Install the writing skill from this repository.
 
 ```bash
 npx skills add youngjunning/joyally-skills --skill joyally-writing -g
 ```
 
 Restart Codex if the skill does not appear immediately.
+
+## Research papers
+
+[Research writing](references/research-writing.md) covers contribution design, literature synthesis, drafting and revision. [Review and submission checks](references/paper-review.md) cover critical reading, revision letters and venue-specific checks. Start with the material you have. No upload, new project layout or auxiliary service is needed.
+
+```text
+用 $joyally-writing 先评估实验记录能支持什么论文，比较最接近的工作。只给审稿意见，别改原稿。
+```
+
+```text
+Use $joyally-writing to revise only the English abstract against Table 2.
+Keep the denominator and study design explicit. Flag missing support separately.
+```
+
+```text
+请逐条回应这份审稿意见，标明改动位置，分开写已完成的验证和计划中的补充实验。
+```
 
 ## Use Blog mode
 
@@ -152,10 +169,12 @@ The skill:
 4. checks premises, inference type, scope, causality, and counterexamples;
 5. applies a requested voice profile and drafts or revises in the author's voice;
 6. checks accuracy, logic, structure, voice-profile fidelity, and usability;
-7. runs a final AI-flavor audit;
+7. checks readability without changing claim strength or required disclosure,
 8. reports what changed and what still needs author judgment.
 
 See [Blog writing](references/blog-writing.md) for article structure, product reality, and publication checks. See [Book writing](references/book-writing.md) for long-form planning, context, chapter cycles, and continuity. See [AI technical book writing](references/ai-technical-book.md) for reader progression, executable artifacts, evidence, version drift, and technical review. See [Similarity gate](references/similarity-gate.md) for local duplicate detection, known-source comparison, Codex web discovery, optional unattended automation, and named dispositions. See the [Wanfang adapter](references/wanfang-similarity.md) for domestic report submission boundaries, report verification, and hash-bound evidence. See [Referencing open-source projects](references/open-source-book-sources.md) for proportional project citation and the escalated License gate for expressive reuse. See [Copyright gate](references/copyright-gate.md) for the blocking source-rights and release workflow. See [Logic and argumentation](references/logic.md) for the claim model, inference types, causal checks, fallacy audit, and genre-specific guidance. See the [voice profile registry](references/styles.md) and [紫升风格](references/style-zisheng.md) for style routing and the first profile.
+
+Use [editorial acceptance cases](tests/editorial-cases.md) to check scope, claim strength and genre selection after workflow changes.
 
 ## License
 

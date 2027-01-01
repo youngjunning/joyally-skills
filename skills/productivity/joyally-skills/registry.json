@@ -12,7 +12,7 @@
   {"name": "joyally-voice", "repository": "youngjunning/joyally-skills", "outcome": "人声录制、配音、修复与语音转写对齐", "helpers": []},
   {"name": "joyally-music", "repository": "youngjunning/joyally-skills", "outcome": "音乐创作、分轨、混音与母带", "helpers": []},
   {"name": "joyally-media", "repository": "youngjunning/joyally-skills", "outcome": "已有音视频的字幕、关键画面、时间线与内容证据", "helpers": ["joyally-voice"]},
-  {"name": "joyally-writing", "repository": "youngjunning/joyally-skills", "outcome": "文章、书稿、绘本的文案、论证和叙事", "helpers": ["joyally-image", "joyally-diagrams", "joyally-charts"]},
+  {"name": "joyally-writing", "repository": "youngjunning/joyally-skills", "outcome": "论文、文献综述、审稿回复、文章、书稿、绘本与报告的写作、证据和论证", "helpers": ["joyally-design", "joyally-image", "joyally-diagrams", "joyally-charts"]},
   {"name": "joyally-fiction", "repository": "youngjunning/joyally-skills", "outcome": "小说、人物设定、章节连续性和阅读站点", "helpers": ["joyally-writing", "joyally-design"]},
   {"name": "joyally-answer", "repository": "youngjunning/joyally-skills", "outcome": "聊天答复、工作汇报和交付回执", "helpers": []},
   {"name": "joyally-page", "repository": "youngjunning/joyally-skills", "outcome": "一页 HTML 回答、方案比较和决策说明", "helpers": ["joyally-answer", "joyally-design"]},
