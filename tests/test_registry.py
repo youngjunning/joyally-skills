@@ -48,6 +48,10 @@ class DirectoryTest(unittest.TestCase):
         self.assertIn('joyally-motion', video.split('常见协作（可选）')[1])
         self.assertEqual(video.count('--skill'), 1)
         self.assertIn('--skill joyally-video', self.lookup('镜头运动'))
+        for query in ('动态插画', 'Animated Illustration', '互动插画'):
+            self.assertIn('youngjunning/joyally-studio --skill joyally-animated-illustration',
+                          self.lookup(query))
+            self.assertEqual(self.lookup(query).count('--skill'), 1)
         self.assertIn('youngjunning/joyally-motion --skill joyally-motion', self.lookup('动效'))
         self.assertEqual(self.lookup('JOYALLY-IMAGE').count('npx'), 1)
         self.assertEqual(self.lookup('no-such-skill', 1), '')
@@ -81,7 +85,8 @@ class DirectoryTest(unittest.TestCase):
     def test_studio_browsing_does_not_create_a_lead(self):
         for args in [('Studio',), ('音视频',), ('--group', 'STUDIO'), ('--group', '音视频')]:
             self.assertEqual({r['name'] for r in self.query(*args)},
-                             {'joyally-' + n for n in ('video', 'avatar', 'media', 'voice', 'music')})
+                             {'joyally-' + n for n in ('video', 'avatar', 'media', 'voice', 'music',
+                                                       'animated-illustration')})
         self.assertEqual(self.query('--task', 'Studio', code=1)[0]['status'], 'missing')
 
     def test_chrome_cleanup_routes(self):
@@ -165,7 +170,7 @@ class DirectoryTest(unittest.TestCase):
                       'package', 'web-perf', 'macos', 'ubuntu', 'aliyun'),
             'motion': ('motion',),
             'images': ('image', 'charts', 'icons', 'diagrams', '3d'),
-            'studio': ('music', 'voice', 'video', 'avatar', 'media'),
+            'studio': ('music', 'voice', 'video', 'avatar', 'media', 'animated-illustration'),
         }
         self.assertEqual([(r['name'], r['path']) for r in self.catalog], [('joyally-skills', '.')])
         self.assertFalse((ROOT / 'skills').exists())
@@ -179,7 +184,7 @@ class DirectoryTest(unittest.TestCase):
                     self.assertNotIn(name, {row['name'] for row in self.catalog})
                     self.assertIn(f'youngjunning/joyally-{repo} --skill {name}', self.lookup(name))
         self.assertEqual({row['name'] for row in self.query('--group', 'Video')},
-                         {'joyally-video', 'joyally-avatar', 'joyally-media'})
+                         {'joyally-video', 'joyally-avatar', 'joyally-media', 'joyally-animated-illustration'})
 
     def test_source_checkout_detects_drift(self):
         repo = self.root / 'joyally-test'

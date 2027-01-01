@@ -73,11 +73,21 @@
     "name": "joyally-motion",
     "repository": "youngjunning/joyally-motion",
     "group": "Motion",
-    "provides": ["动效", "交互动效", "物体运动", "角色步态", "动态插画", "运动约束", "运动规律", "运动", "动画", "网页动效", "界面动效"],
+    "provides": ["动效", "交互动效", "物体运动", "角色步态", "运动约束", "运动规律", "运动", "动画", "网页动效", "界面动效"],
     "inputs": "对象、起止状态、约束、触发条件与时钟",
     "outcome": "交互与物体运动、角色步态、运动约束和反馈节奏",
     "acceptance": "检查接触、惯性、循环和中断恢复，区分物体与相机",
     "helpers": ["joyally-design"]
+  },
+  {
+    "name": "joyally-animated-illustration",
+    "repository": "youngjunning/joyally-studio",
+    "group": "Video",
+    "provides": ["动态插画", "Animated Illustration", "混合渲染插画", "插画动画", "互动插画", "2.5D 插画"],
+    "inputs": "场景、原画、动作与回应、交互条件和播放环境",
+    "outcome": "可播放或可交互的动态插画，含图层、时钟与静态替代",
+    "acceptance": "核对遮挡、交互响应、循环、裁切、暂停与故障回退",
+    "helpers": ["joyally-image", "joyally-motion", "joyally-design", "joyally-video"]
   },
   {
     "name": "joyally-video",
