@@ -103,8 +103,17 @@ def validate_registry(root, catalog):
             errors.append(f'local source mismatch: {name}')
         if repo is None and not local.get(name, {}).get('snapshot'):
             errors.append(f'missing public source: {name}')
-        helpers = item['helpers']
-        if name in helpers or len(set(helpers)) != len(helpers) or set(helpers) - registered.keys():
+        for field in ('group', 'inputs', 'acceptance'):
+            if not isinstance(item.get(field), str) or not item[field].strip():
+                errors.append(f'invalid {field}: {name}')
+        provides = item.get('provides')
+        if (not isinstance(provides, list) or not provides
+                or not all(isinstance(value, str) and value.strip() for value in provides)
+                or len({''.join(v.casefold().split()) for v in provides}) != len(provides)):
+            errors.append(f'invalid provides: {name}')
+        helpers = item.get('helpers', [])
+        if (not isinstance(helpers, list) or not all(isinstance(h, str) for h in helpers)
+                or name in helpers or len(set(helpers)) != len(helpers) or set(helpers) - registered.keys()):
             errors.append(f'invalid helpers: {name}')
     return errors
 

@@ -38,13 +38,71 @@ class DirectoryTest(unittest.TestCase):
         dashboard = self.lookup('仪表盘')
         self.assertIn('--skill joyally-design', dashboard)
         self.assertIn('--skill joyally-charts', dashboard)
-        self.assertIn('--skill joyally-image', self.lookup('骨骼'))
+        self.assertIn('--skill joyally-3d', self.lookup('骨骼'))
         self.assertIn('--skill joyally-avatar', self.lookup('Cubism'))
         self.assertNotIn('joyally-motion', self.lookup('joyally-video'))
         self.assertIn('--skill joyally-video', self.lookup('镜头运动'))
         self.assertNotIn('npx', self.lookup('joyally-motion'))
         self.assertEqual(self.lookup('JOYALLY-IMAGE').count('npx'), 1)
         self.assertEqual(self.lookup('no-such-skill', 1), '')
+
+    def query(self, *args, code=0):
+        result = subprocess.run([sys.executable, self.skill / 'find.py', '--json', *args],
+                                cwd=self.root, capture_output=True, text=True)
+        self.assertEqual(result.returncode, code, result.stderr)
+        return json.loads(result.stdout)
+
+    def test_keyword_search_stays_broad_when_a_capability_matches_exactly(self):
+        for keyword, expected in [('视频', {'joyally-video', 'joyally-media'}),
+                                  ('审计', {'joyally-cpa', 'joyally-web-perf', 'joyally-clean'}),
+                                  ('运动', {'joyally-video', 'joyally-motion'})]:
+            self.assertTrue(expected <= {row['name'] for row in self.query(keyword)})
+        plan = self.query('--task', '视频')
+        self.assertEqual([item['name'] for item in plan[0]['candidates']], ['joyally-video'])
+
+    def test_consumer_can_request_unlisted_specialists(self):
+        for target, needs, expected in [
+            ('网页', ['配乐', '配音', '动效'], ['design', 'music', 'voice', 'motion']),
+            ('网页', [], ['design']),
+            ('配音', ['界面'], ['voice', 'design']),
+            ('视频', ['物体运动', '建模', '美术指导'], ['video', 'motion', '3d', 'design']),
+            ('3D 风格插画', [], ['image']),
+            ('网页', ['3d 模型'], ['design', '3d']),
+        ]:
+            with self.subTest(target=target, needs=needs):
+                plan = self.query('--task', target, *(x for n in needs for x in ('--need', n)))
+                self.assertEqual([p['role'] for p in plan], ['lead'] + ['support'] * len(needs))
+                self.assertEqual([p['candidates'][0]['name'] for p in plan],
+                                 ['joyally-' + name for name in expected])
+                self.assertTrue(all(p['status'] == 'candidate' for p in plan))
+
+    def test_groups_are_independent_of_repositories(self):
+        design = {row['name']: row for row in self.query('--group', 'Design')}
+        self.assertEqual(set(design), {'joyally-design', 'joyally-icons', 'joyally-theme'})
+        self.assertEqual(design['joyally-icons']['repository'], 'youngjunning/joyally-images')
+        self.assertEqual({item['name'] for item in self.query('--group', 'audio')},
+                         {'joyally-music', 'joyally-voice'})
+
+    def test_directory_extensions_do_not_require_caller_changes(self):
+        extra = dict(self.entries[0], name='specialist', repository='youngjunning/example',
+                     provides=['新专项', '配音'])
+        extra.pop('helpers')
+        self.entries.append(extra)
+        self.file.write_text(json.dumps(self.entries))
+        self.assertEqual(validate_registry(self.root, self.catalog), [])
+        plan = self.query('--task', '界面', '--need', '网页', '--need', '新专项',
+                          '--need', '配音', '--need', '未知专项', code=1)
+        self.assertEqual([p['status'] for p in plan],
+                         ['candidate', 'covered', 'candidate', 'ambiguous', 'missing'])
+        self.assertEqual(plan[2]['candidates'][0]['name'], 'specialist')
+        self.assertEqual(len(plan[3]['candidates']), 2)
+        self.assertEqual(plan[-1]['candidates'], [])
+        extra['provides'] = []
+        extra.pop('inputs')
+        self.file.write_text(json.dumps(self.entries))
+        errors = validate_registry(self.root, self.catalog)
+        self.assertIn('invalid provides: specialist', errors)
+        self.assertIn('invalid inputs: specialist', errors)
 
     def test_wrong_source_dangling_helper_duplicate_and_missing(self):
         self.assertEqual(validate_registry(self.root, self.catalog), [])

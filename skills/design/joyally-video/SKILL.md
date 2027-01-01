@@ -39,7 +39,9 @@ Astra 负责读项目、定镜头、写代码、调用工具并根据输出返�
 | --- | --- |
 | 冷开场、叙事弧线、文案、事实组织 | joyally-writing：准确口播和转折；只读口播行做删句检查，制作说明与史料备注留在工程文档 |
 | 视觉方向、构图、信息层级 | joyally-design：分层画面和美术标准；可渲染不等于审美达标 |
-| 插画、地图、人物／道具或动画帧 | joyally-image：生成或绘制可复用素材，准确关系与标签由确定性层承担 |
+| 可编辑三维资产 | joyally-3d：模型、材质、骨骼、形变与运行时验收。只做风格插画时直接用 Image |
+| 物体运动 | 可按需由 joyally-motion 提供动作约束和可取帧的轨迹，角色口播交 Avatar。本技能保留运镜、剪辑与全片节奏 |
+| 插画、地图、角色原画或动画帧 | joyally-image：生成或绘制可复用素材，准确关系与标签由确定性层承担 |
 | 人声、TTS、克隆、表演、对齐 | joyally-voice：干声、身份与表演证据；配乐不塞进人声生成器 |
 | 口播数字人／虚拟主播 | joyally-avatar：接收角色资产与最终干声，制作口型、表情、视线与手势，交回可合成人物层和同步短样；本技能保留全片镜头与剪辑决策 |
 | 音乐方向、创作、编曲或音乐评审 | joyally-music：音乐素材与许可；素材获取复用媒体专项 |
@@ -47,7 +49,7 @@ Astra 负责读项目、定镜头、写代码、调用工具并根据输出返�
 | Remotion 镜头制作 | 沿用项目的 React 组件、帧率和渲染入口，按需用 remotion-best-practices 或 remotion-render，检查源镜头的动作和边界帧 |
 | HyperFrames 制作或重渲染 | 用可用的 hyperframes-core 和项目锁定的 CLI 接入媒体、编排时间线并渲染。双框架时按 remotion-to-hyperframes 判断 Native、Hosted 或 Media 的可编辑范围 |
 | 视频镜头运动的意图、路径、分层与质检 | 本技能制定镜头运动合同并验收短样；按需读运动叙事质检，不转交产品动效 Skill |
-| HyperFrames 动画、镜头或转场实现 | 用 hyperframes-animation 实现动作和相机。有可用的 hyperframes-registry 时可先查现成效果，按镜头目的取舍。画面资产交 joyally-image |
+| HyperFrames 动画、镜头或转场实现 | 用 hyperframes-animation 实现动作和相机。有可用的 hyperframes-registry 时可先查现成效果，按镜头目的取舍。平面素材交 joyally-image，可编辑模型交 joyally-3d |
 | HyperFrames已接入的音乐／旁白混音 | hyperframes-audio：增益、淡变、让位与效果；最终音轨另验 |
 | 用户指定其他制作框架 | 本技能仍负责视频镜头与视听验收，动画实现沿用该框架的专项或项目工作流；不强制迁移 |
 | 从参考视频提取证据 | joyally-media：实际读到的内容／时间点；复刻或样式专项按请求匹配 |

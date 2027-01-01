@@ -6,6 +6,22 @@ Joyally Skills 帮助 Agent 按专业标准交付界面、图表、文章、视�
 
 俊宁，阿里高级工程师、AI 开发者，拥有 10 年研发经验，现专注 AI 应用、AI 浏览器、Agent、AI Infra 与软件工程。
 
+## 按专业找能力
+
+| 专业分组 | 可独立使用的技能 |
+| --- | --- |
+| Design · 设计 | Design、Theme、Icons |
+| Images · 视觉资产与信息表达 | Image、3D、Charts、Diagrams |
+| Motion · 运动与反馈 | Motion（现行公开安装源未登记） |
+| Audio · 音频 | Music、Voice |
+| Video · 影音制作 | Video、Avatar、Media |
+| Writing · 写作 | Writing、Fiction |
+| CPA · 财会 | CPA |
+
+通用工具与专项技术仍可按 General、Technology 查询。专业分组用于查找，安装按[目录](skills/productivity/joyally-skills/registry.json)里的 repository。例如 Icons 在 Design 分组，安装源是 Joyally Images。
+
+用自然语言描述想拿到的成果与已有材料，Agent 按需找专业支持。例如做带旁白和新配乐的网页，Design 负责界面，Voice 和 Music 交音轨。已有音轨只做播放器时，直接复用素材。视频也可复用 Design 做美术指导、Motion 做物体运动，Video 保留运镜与剪辑决策。
+
 ## 安装
 
 只安装发现入口。它提供随包目录和分工指南，不会自动安装其他技能。
@@ -30,6 +46,8 @@ Image、Diagrams、Charts 和 Icons 的现行版本统一在 [Joyally Images](ht
 
 ```bash
 npx skills add youngjunning/joyally-images --skill joyally-image -g
+# 仅在需要可编辑三维资产时选择
+npx skills add youngjunning/joyally-images --skill joyally-3d -g
 ```
 
 `skills` CLI 的 Agent 选择与目标位置以安装时显示的选项为准。安装第三方工具不代表本仓库提供其服务、账号或额度。
@@ -40,6 +58,9 @@ npx skills add youngjunning/joyally-images --skill joyally-image -g
 git clone https://github.com/youngjunning/joyally-skills.git
 cd joyally-skills
 python3 skills/productivity/joyally-skills/find.py 仪表盘
+python3 skills/productivity/joyally-skills/find.py --group Audio
+python3 skills/productivity/joyally-skills/find.py --task 网页 --need 配音 --need 背景音乐
+python3 skills/productivity/joyally-skills/find.py --task 视频 --need 物体运动 --need 建模 --json
 python3 scripts/link-skills.py --dest ~/.codex/skills --dry-run
 python3 scripts/link-skills.py --dest ~/.codex/skills
 ```
@@ -79,7 +100,8 @@ git clone --branch v0.1.0 https://github.com/youngjunning/joyally-skills.git
 | 清理 Codex 上下文与本地资产，或盘点 Mac 磁盘、缓存、应用残留与废弃目录 | [joyally-clean](skills/engineering/joyally-clean/SKILL.md) |
 | 核对 npm 开发版本、registry 标签和消费者锁定版本 | [joyally-package](skills/engineering/joyally-package/SKILL.md) |
 | 用阿里云官方 CLI 查询、变更和回验域名 DNS 解析 | [joyally-aliyun](skills/engineering/joyally-aliyun/SKILL.md) |
-| 生成图像、漫画或真实 3D 资产 | [Joyally Image](https://github.com/youngjunning/joyally-images/tree/main/skills/joyally-image) |
+| 制作真实 3D 模型、材质、骨骼和可编辑 Blender 场景 | [Joyally 3D](https://github.com/youngjunning/joyally-images/tree/main/skills/joyally-3d) |
+| 生成图像、漫画或 3D 风格插画 | [Joyally Image](https://github.com/youngjunning/joyally-images/tree/main/skills/joyally-image) |
 | 设计产品图标、导航图标或 App 图标 | [Joyally Icons](https://github.com/youngjunning/joyally-images/tree/main/skills/joyally-icons) |
 | 制作统计图、仪表盘中的数据图表或交互数据图表 | [Joyally Charts](https://github.com/youngjunning/joyally-images/tree/main/skills/joyally-charts) |
 | 选技术文章配图，制作 draw.io、架构图、流程图、思维导图或交互结构图 | [Joyally Diagrams](https://github.com/youngjunning/joyally-images/tree/main/skills/joyally-diagrams) |
@@ -102,7 +124,7 @@ Joyally Writing、Joyally Design 和 Joyally image 可分别独立完成写作�
 
 Joyally Design 只在[独立仓库](https://github.com/youngjunning/joyally-design)维护和分发，本仓库不再保留兼容副本。已有的旧副本不会自动迁移；请按原安装方式移除或替换，并使用 `npx skills add youngjunning/joyally-design -g` 安装唯一维护源。
 
-## 分类索引
+## 按源码目录查找与迁移旧版
 
 ### Engineering
 
