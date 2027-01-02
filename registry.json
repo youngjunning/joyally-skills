@@ -81,7 +81,7 @@
   },
   {
     "name": "joyally-illust",
-    "repository": "youngjunning/joyally-studio",
+    "repository": "youngjunning/joyally-illust",
     "group": "Video",
     "provides": ["场景叙事型 Hero", "Scenic Narrative Hero", "场景叙事型首屏", "静态场景叙事型 Hero", "动态场景叙事型 Hero", "动态插画", "Animated Illustration", "混合渲染插画", "插画动画", "互动插画", "2.5D 插画", "2.5D 动态插画", "水彩绘本动态插画", "做一幅动态插画", "动态插画创作技术", "动态插画动画驱动", "动态插画技术选型", "动态插画渲染方式"],
     "inputs": "品牌材料、访客目标、首屏主行动或独立插画需求、可用原画和展示环境",

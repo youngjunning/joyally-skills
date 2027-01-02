@@ -2,6 +2,8 @@
 
 ## 2027-01-02
 
+17. [Joyally Illust](https://illust.youngjunning.com/) 从 Studio 迁至独立仓库。统一安装器按新版清单升级，保留旧名查询与按组浏览。
+
 16. 新增[统一版本清单和安装器](references/releases.md)，支持按技能选择、校验来源、整套升级和离线回滚。
 
 15. 动态插画支持按创作技术、动画驱动和渲染方式查询。Illust 提供多维对照表与同源示例。

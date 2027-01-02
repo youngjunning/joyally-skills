@@ -47,6 +47,11 @@ class BundleTest(unittest.TestCase):
         pin = {'tag': tag, 'commit': self.git('rev-parse', 'HEAD'), 'skills': {self.name: self.path}}
         return bundle.validate({'schema': 1, 'sources': {self.origin: pin}}, {self.name: self.origin})
 
+    def test_illust_snapshot_layout_depends_on_source(self):
+        name = 'joyally-illust'
+        self.assertEqual(bundle.entry_path('youngjunning/joyally-studio', name), 'skills/' + name)
+        self.assertEqual(bundle.entry_path('youngjunning/joyally-illust', name), '.')
+
     def test_install_upgrade_offline_rollback(self):
         bundle.apply('install', self.dest, self.one, [self.name])
         prior = self.dest.resolve()

@@ -16,7 +16,7 @@ TAG = re.compile(r"v(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)")
 
 
 def entry_path(repo, name):
-    if name in {'joyally-cpa', 'joyally-motion', 'joyally-design'} and repo.endswith('/' + name):
+    if name in {'joyally-cpa', 'joyally-motion', 'joyally-design', 'joyally-illust'} and repo.endswith('/' + name):
         return '.'
     return 'skills/' + name
 

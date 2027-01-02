@@ -7,7 +7,7 @@
 使用 macOS 或 Linux、Python 3.10+、Git 和可创建符号链接的文件系统。先从 [Releases](https://github.com/youngjunning/joyally-skills/releases) 选择带清单的版本。下例安装两个专业技能，目标目录必须尚不存在。
 
 ```sh
-git clone --depth 1 --branch v9.3.0 https://github.com/youngjunning/joyally-skills.git catalog
+git clone --depth 1 --branch v9.4.0 https://github.com/youngjunning/joyally-skills.git catalog
 python3 catalog/bundle.py list
 python3 catalog/bundle.py install --dest ./demo/.agents/skills --skill joyally-illust --skill joyally-motion
 python3 catalog/bundle.py status --dest ./demo/.agents/skills
@@ -16,6 +16,8 @@ python3 catalog/bundle.py status --dest ./demo/.agents/skills
 整套安装可把两个 `--skill 名称` 换成 `--all`。它覆盖清单里的专业技能，主入口仍从本仓单独安装。直接使用 find.py 提示的 npx 命令会跟随来源仓，适合单独试用。各技能沿用来源仓许可及依赖要求，安装器不运行专业仓的安装脚本。宿主须支持从指定目录发现符号链接。
 
 ## 升级和回滚
+
+从 v9.3.0 升级到 v9.4.0 时，已选的 `joyally-illust` 会从 Studio 子目录迁至独立仓库根目录。可在 status 的 sources 中检查 `youngjunning/joyally-illust`，回滚后仍能使用原有快照。
 
 取得另一组合版本后，从那一版运行升级命令。把下例中的 TAG 设置为选定的发布标签。
 

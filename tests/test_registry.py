@@ -50,7 +50,7 @@ class DirectoryTest(unittest.TestCase):
         self.assertIn('--skill joyally-video', self.lookup('镜头运动'))
         for query in ('动态插画', 'Animated Illustration', '互动插画',
                       'joyally-illust', 'joyally-animated-illustration'):
-            self.assertIn('youngjunning/joyally-studio --skill joyally-illust',
+            self.assertIn('youngjunning/joyally-illust --skill joyally-illust',
                           self.lookup(query))
             self.assertEqual(self.lookup(query).count('--skill'), 1)
         self.assertIn('youngjunning/joyally-motion --skill joyally-motion', self.lookup('动效'))
@@ -196,7 +196,8 @@ class DirectoryTest(unittest.TestCase):
                       'package', 'web-perf', 'macos', 'ubuntu', 'aliyun'),
             'motion': ('motion',),
             'images': ('image', 'charts', 'icons', 'diagrams', '3d'),
-            'studio': ('music', 'voice', 'video', 'avatar', 'media', 'illust'),
+            'studio': ('music', 'voice', 'video', 'avatar', 'media'),
+            'illust': ('illust',),
         }
         self.assertEqual([(r['name'], r['path']) for r in self.catalog], [('joyally-skills', '.')])
         self.assertFalse((ROOT / 'skills').exists())

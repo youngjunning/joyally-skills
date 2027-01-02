@@ -40,7 +40,7 @@ python3 find.py --task 口播视频 --need 角色表演 --need Blender动画 --j
 | 制作架构图、流程图、思维导图或交互结构图 | [joyally-diagrams](https://github.com/youngjunning/joyally-images/tree/main/skills/joyally-diagrams) | [images](https://github.com/youngjunning/joyally-images) |
 | 制作统计图、趋势图或仪表盘里的数据图 | [joyally-charts](https://github.com/youngjunning/joyally-images/tree/main/skills/joyally-charts) | [images](https://github.com/youngjunning/joyally-images) |
 | 设计网页动效、物体运动、角色步态和反馈节奏 | [joyally-motion](https://github.com/youngjunning/joyally-motion) | [motion](https://github.com/youngjunning/joyally-motion) |
-| 设计场景叙事型 Hero（含静态首屏），制作动态插画或比较创作技术与渲染方案 | [joyally-illust](https://github.com/youngjunning/joyally-studio/tree/main/skills/joyally-illust) | [studio](https://github.com/youngjunning/joyally-studio) |
+| 设计场景叙事型 Hero（含静态首屏），制作动态插画或比较创作技术与渲染方案 | [joyally-illust](https://github.com/youngjunning/joyally-illust) | [illust](https://github.com/youngjunning/joyally-illust) |
 | 做分镜、剪辑、合成，验收口播视频等成片 | [joyally-video](https://github.com/youngjunning/joyally-studio/tree/main/skills/joyally-video) | [studio](https://github.com/youngjunning/joyally-studio) |
 | 制作数字人和可合成的角色表演层，检查口型与姿态 | [joyally-avatar](https://github.com/youngjunning/joyally-studio/tree/main/skills/joyally-avatar) | [studio](https://github.com/youngjunning/joyally-studio) |
 | 录音、配音、语音合成、人声修复与对齐 | [joyally-voice](https://github.com/youngjunning/joyally-studio/tree/main/skills/joyally-voice) | [studio](https://github.com/youngjunning/joyally-studio) |
@@ -64,7 +64,7 @@ python3 find.py --task 口播视频 --need 角色表演 --need Blender动画 --j
 
 ## 从旧版迁移
 
-动态插画改用 `joyally-illust`。用旧名 `joyally-animated-illustration` 查询本目录仍能找到新安装命令。重新安装和显式调用请使用新名，先备份本地修改，验证新入口后再清理旧安装。
+动态插画已从 Studio 迁至[独立仓库](https://github.com/youngjunning/joyally-illust)，见[作品与技能指南](https://illust.youngjunning.com/)。直接安装使用 `npx skills add youngjunning/joyally-illust --skill joyally-illust`。使用版本清单安装时，按[升级步骤](references/releases.md)迁移。用旧名 `joyally-animated-illustration` 查询本目录仍能找到新安装命令。重新安装和显式调用请使用新名，先备份本地修改，验证新入口后再清理旧安装。
 
 主入口现位于仓库根目录。通过 `npx skills` 安装时命令不变。使用旧软链接时，先确认目标仓库根目录有 `SKILL.md` 和 `registry.json`，再把 `joyally-skills` 链接从原来的三级子目录切到根目录。
 

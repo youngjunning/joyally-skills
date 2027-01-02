@@ -15,6 +15,13 @@
         "joyally-design": "."
       }
     },
+    "youngjunning/joyally-illust": {
+      "tag": "v0.1.0",
+      "commit": "4fce3ca8388fc6b44ccfbf6077b2d17fdde7f390",
+      "skills": {
+        "joyally-illust": "."
+      }
+    },
     "youngjunning/joyally-images": {
       "tag": "v0.1.0",
       "commit": "098301abbddb7ef521b3988e8b9a885c3367410f",
@@ -34,11 +41,10 @@
       }
     },
     "youngjunning/joyally-studio": {
-      "tag": "v0.1.0",
-      "commit": "b0846a0c73772b51bf2361c54db95f912d4d52bd",
+      "tag": "v1.0.0",
+      "commit": "27cb9083b55353da34f9779ed407e0a40d412665",
       "skills": {
         "joyally-avatar": "skills/joyally-avatar",
-        "joyally-illust": "skills/joyally-illust",
         "joyally-media": "skills/joyally-media",
         "joyally-music": "skills/joyally-music",
         "joyally-video": "skills/joyally-video",
