@@ -2,6 +2,8 @@
 
 ## 2027-01-02
 
+16. 新增[统一版本清单和安装器](references/releases.md)，支持按技能选择、校验来源、整套升级和离线回滚。
+
 15. 动态插画支持按创作技术、动画驱动和渲染方式查询。Illust 提供多维对照表与同源示例。
 
 14. 场景叙事型 Hero（Scenic Narrative Hero）由 `joyally-illust` 维护与主导，静态和动态均适用。完整落地页仍交给 `joyally-design`。

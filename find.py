@@ -36,6 +36,8 @@ def show(item, hints=False):
     print("  验收  " + item['acceptance'])
     print(f"  公开来源  npx skills add {repo} --skill {name}" if repo else
           '  未登记公开安装源，请核对宿主已有的技能与版本。')
+    if repo and name != 'joyally-skills':
+        print('  版本  直接安装跟随来源仓。固定版本见 bundle.py list 与 versions.json。')
     if hints and item.get('helpers'):
         print("  常见协作（可选）  " + ", ".join(item['helpers']))
 

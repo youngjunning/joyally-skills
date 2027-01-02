@@ -20,6 +20,11 @@ jobs:
       - run: python3 scripts/validate.py
       - run: python3 -m unittest discover -s scripts -p 'test_release_*.py'
       - run: python3 -m unittest discover -s tests
+      - run: python3 scripts/pin_releases.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: python3 bundle.py install --all --dest "$RUNNER_TEMP/joyally-locked"
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
 
   publish:
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')

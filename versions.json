@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "sources": {
+    "youngjunning/joyally-cpa": {
+      "tag": "v0.33.0",
+      "commit": "d92bcb7ef556d14991ad62f349f165d8334db2e4",
+      "skills": {
+        "joyally-cpa": "."
+      }
+    },
+    "youngjunning/joyally-design": {
+      "tag": "v0.1.0",
+      "commit": "8bb331fd366af8d99b47dc60201ea18791df6298",
+      "skills": {
+        "joyally-design": "."
+      }
+    },
+    "youngjunning/joyally-images": {
+      "tag": "v0.1.0",
+      "commit": "098301abbddb7ef521b3988e8b9a885c3367410f",
+      "skills": {
+        "joyally-3d": "skills/joyally-3d",
+        "joyally-charts": "skills/joyally-charts",
+        "joyally-diagrams": "skills/joyally-diagrams",
+        "joyally-icons": "skills/joyally-icons",
+        "joyally-image": "skills/joyally-image"
+      }
+    },
+    "youngjunning/joyally-motion": {
+      "tag": "v0.1.0",
+      "commit": "697146edc950f4a0fee0ecb4986c2f9a4e319ffc",
+      "skills": {
+        "joyally-motion": "."
+      }
+    },
+    "youngjunning/joyally-studio": {
+      "tag": "v0.1.0",
+      "commit": "b0846a0c73772b51bf2361c54db95f912d4d52bd",
+      "skills": {
+        "joyally-avatar": "skills/joyally-avatar",
+        "joyally-illust": "skills/joyally-illust",
+        "joyally-media": "skills/joyally-media",
+        "joyally-music": "skills/joyally-music",
+        "joyally-video": "skills/joyally-video",
+        "joyally-voice": "skills/joyally-voice"
+      }
+    },
+    "youngjunning/joyally-tools": {
+      "tag": "v0.1.0",
+      "commit": "dc418e86c5eef5da38d1a5c2ded745c44983dc0b",
+      "skills": {
+        "joyally-aliyun": "skills/joyally-aliyun",
+        "joyally-answer": "skills/joyally-answer",
+        "joyally-browser-extension": "skills/joyally-browser-extension",
+        "joyally-clean": "skills/joyally-clean",
+        "joyally-craft": "skills/joyally-craft",
+        "joyally-macos": "skills/joyally-macos",
+        "joyally-package": "skills/joyally-package",
+        "joyally-page": "skills/joyally-page",
+        "joyally-ubuntu": "skills/joyally-ubuntu",
+        "joyally-web-perf": "skills/joyally-web-perf"
+      }
+    },
+    "youngjunning/joyally-writing": {
+      "tag": "v0.1.0",
+      "commit": "4a9a45e6eed4a63065da8f9d345899853c29c5df",
+      "skills": {
+        "joyally-fiction": "skills/joyally-fiction",
+        "joyally-writing": "skills/joyally-writing"
+      }
+    }
+  }
+}

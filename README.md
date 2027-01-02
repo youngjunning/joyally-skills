@@ -6,11 +6,15 @@
 
 ## 安装与查找
 
+**按版本安装**可从 [Joyally Skills Releases](https://github.com/youngjunning/joyally-skills/releases) 选择一个组合版本。每版的 [versions.json](versions.json) 记录专业仓标签、完整提交和技能路径。在对应标签的仓库根目录运行 `python3 bundle.py list`，按需安装或整套升级，详见[安装与回滚](references/releases.md)。
+
+**直接安装主入口**可用以下命令。
+
 ```sh
 npx skills add youngjunning/joyally-skills --skill joyally-skills
 ```
 
-本仓只安装主入口。在已安装的技能目录或仓库根目录中运行以下离线查询。也可以直接阅读[专业目录](registry.json)。
+上面的 npx 命令只安装主入口。在已安装的技能目录或仓库根目录中运行以下离线查询。也可以直接阅读[专业目录](registry.json)。
 
 ```sh
 python3 find.py 仪表盘
@@ -72,7 +76,7 @@ python3 find.py --task 口播视频 --need 角色表演 --need Blender动画 --j
 
 ## 版本与发布
 
-Joyally Skills 按仓库发布。稳定版本以 Git 标签 `vX.Y.Z` 为准，首版为 `v0.1.0`。[GitHub Releases](https://github.com/youngjunning/joyally-skills/releases) 提供发布记录，[CHANGELOG.md](CHANGELOG.md) 保留按日期整理的维护记录。本仓标签只固定主入口和目录。专业技能按各自来源的版本或提交固定。
+Joyally Skills 按仓库发布。稳定版本以 Git 标签 `vX.Y.Z` 为准，首版为 `v0.1.0`。[GitHub Releases](https://github.com/youngjunning/joyally-skills/releases) 提供发布记录，[CHANGELOG.md](CHANGELOG.md) 保留按日期整理的维护记录。从 v9.3.0 起，本仓标签固定主入口、目录和专业技能版本清单。专业仓独立发版，维护者按需[更新组合](references/releases.md)。
 
 [`main` 工作流](.github/workflows/validate.yml) 校验通过后才为通过验证的提交分配版本。Pull Request 只跑校验。首版之后，以最近稳定标签以来的提交决定最大升级幅度：
 
